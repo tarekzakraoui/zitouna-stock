@@ -1,2 +1,152 @@
-# zitouna-stock
-Zitouna stock
+# Zitouna Stock – standalone app (v2.1)
+
+This is the stock check app as its own app. It installs on iPhone, iPad, Android and Windows from one link, opens with no internet, and sends every change to the shared stock list once the connection comes back.
+
+Your current stock check on claude.ai is not changed. Keep it as a backup until this one works.
+
+## What is in this folder
+
+| File | What it is |
+|---|---|
+| `public/index.html` | The app |
+| `public/sw.js` | Keeps the app on the device so it opens offline |
+| `public/manifest.webmanifest`, `public/icons/` | Name and icon used when it is installed |
+| `public/config.js` | Only needed if you host it somewhere other than Firebase. Leave it alone |
+| `firestore.rules` | Who is allowed in. **You add your emails here (step 5)** |
+| `firebase.json` | Settings used by the publish command |
+
+## Setup (about 30 minutes, once, on your MacBook)
+
+### 1. Create the Firebase project
+1. Go to https://console.firebase.google.com and sign in with your Google account.
+2. Click **Create a project**. Name it, for example, `zitouna-stock`.
+3. You can turn Google Analytics off. Click **Create project**.
+4. The free plan ("Spark") is enough. Don't enter a card.
+
+Write down the **Project ID** shown under the name (for example `zitouna-stock-1a2b3`). You need it in step 6.
+
+### 2. Register the web app
+1. On the project home page, click the **</>** (Web) icon.
+2. Name it `Zitouna Stock` and click **Register app**. You don't need to copy the code it shows. Click **Continue to console**.
+
+### 3. Turn on sign-in and create the accounts
+1. In the left menu: **Build › Authentication › Get started**.
+2. Under **Sign-in method**, choose **Email/Password**, switch it on and click **Save**.
+3. Go to the **Users** tab and click **Add user** twice:
+   - **your manager account:** your own email and a password,
+   - **the shop account:** the shop phones and tablets sign in with this one, for example `boutique@zitouna-market.tn` with a strong password. It doesn't need to be a real mailbox. Keep the password for yourself.
+
+   Staff don't get their own accounts. They unlock the shop devices with a 4-digit PIN or a badge, which you set up in the app (see "The team" below).
+
+### 4. Create the database
+1. In the left menu: **Build › Firestore Database › Create database**.
+2. Location: choose a European one, for example **europe-west1 (Belgium)**. It can't be changed later.
+3. Choose **Start in production mode** and click **Create**.
+
+### 5. Put your emails in `firestore.rules`
+Open `firestore.rules` in TextEdit and change the two lists:
+
+```
+function managers() {
+  return ['your.email@gmail.com'];
+}
+function staff() {
+  return ['boutique@zitouna-market.tn'];
+}
+```
+
+- **Managers** see and change cost prices and the stock value, and manage the team.
+- **The shop account** can scan, add products, update stock and count, but never receives cost prices.
+- Write the emails in lowercase, exactly as you entered them in step 3.
+
+### 6. Publish the app (Terminal)
+1. Install Node.js: download the **LTS** installer from https://nodejs.org and run it.
+2. Open **Terminal** (Applications › Utilities) and type, pressing Enter after each line:
+
+```
+sudo npm install -g firebase-tools
+firebase login
+```
+
+   The first line asks for your Mac password. The second opens the browser so you can sign in with the same Google account.
+
+3. Type `cd ` (with a space), drag this `zitouna-stock` folder into the Terminal window, then press Enter.
+4. Publish, using your Project ID from step 1:
+
+```
+firebase deploy --project YOUR-PROJECT-ID
+```
+
+When it finishes it shows **Hosting URL: https://YOUR-PROJECT-ID.web.app**. That is the app's link.
+
+### 7. Install it on each device
+Open the link once with the internet on. Sign in with **the shop account** on shop devices, and with **your own account** on your phone or MacBook. Then:
+
+- **iPhone / iPad:** in **Safari**, tap Share › **Add to Home Screen**.
+- **Android:** in **Chrome**, tap ⋮ › **Install app** (or **Add to Home screen**).
+- **Windows:** in **Edge** or **Chrome**, click the install icon at the right of the address bar (or ⋯ › Apps › Install this site as an app).
+
+Open it once from the new icon while still online. From then on it opens with no internet.
+
+### 8. Bring in your products from the current stock check
+1. In the current stock check on claude.ai, open **Réglages** and tap **Copier le fichier de stock en texte**.
+2. In the new app, signed in as the **owner**, open **Réglages**, paste into the box and tap **Importer le texte collé**.
+
+Products, prices, cost prices and stock come across. **Photos and counts in progress don't**, so finish any count in the old app first.
+
+## The team: PIN and badges
+
+**Adding people** (on your manager account, with the internet on):
+1. Open **Réglages › Équipe**.
+2. Type the person's name and a 4-digit PIN, then tap **+ Ajouter**.
+3. Each person needs a different PIN.
+
+**Badges:**
+1. Tap **Badge** next to a person, then **Imprimer**.
+2. Print it and stick it on a card. Any barcode scanner or the phone camera can read it.
+3. The badge code is shown only at that moment. If a badge is lost, tap **Badge** again: a new one is made and the old one stops working.
+
+**Other changes:** tap **PIN** to change a PIN, or **✕** to remove someone. Shop devices pick up these changes the next time they're online.
+
+**On a shop device:**
+- The app opens on **Qui êtes-vous ?**. The person types their PIN on the keypad or scans their badge, and the app opens under their name.
+- That name is saved with every delivery, count and new product.
+- **Changer d'utilisateur** on the home screen goes back to the PIN screen.
+- The device locks by itself after 5 minutes without use. You can change that in **Réglages › Cet appareil** (2, 5, 15 or 30 minutes, or never).
+- After 5 wrong tries, the PIN screen waits 30 seconds.
+- All of this works offline, because PINs are checked on the device.
+- Your own device, signed in with your manager account, doesn't ask for a PIN.
+
+**Good to know:** a PIN is a lock on the shop devices, not a password. The real key is the shop account password, so don't give it out. Cost prices are protected by your manager account and never reach the shop devices, whatever PIN is used. PINs and badges are stored only as fingerprints, never as the codes themselves.
+
+## How offline works
+
+- The dot on the home screen shows the state:
+  - green **Synchronisé**: everything has been sent,
+  - yellow **Envoi des changements…**: changes are being sent,
+  - orange **Hors ligne**: no internet, and changes are kept on the device.
+- Everything still works offline: scanning, adding, updating and counting.
+- When the internet comes back, the changes are sent by themselves. Nobody has to press anything.
+- Deliveries and losses entered on two phones while offline both count: +5 on one phone and +10 on the other gives +15.
+- For a count, or an edit to a product's name or price made on two phones while offline, the last change sent wins.
+- Reading a barcode from a photo offline works on Android straight away. On iPhone it works once the app has been opened online at least once after installing.
+
+**Careful:**
+
+- Don't **sign out** or **delete the app** while it shows changes waiting (yellow or orange), or those changes are lost.
+- The first sign-in on each device needs the internet.
+
+## Publishing a new version later
+1. Replace the files in `public/` with the new ones.
+2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.1.0";` to a new number, for example `v2.1.1`.
+3. Run `firebase deploy --project YOUR-PROJECT-ID` again.
+
+Devices pick up the new version the next time they open the app online. It may take two openings.
+
+## Adding or removing people
+- **Staff:** add or remove them in the app, under **Réglages › Équipe**. Nothing to do in Firebase.
+- **Another manager:** create their account in **Authentication › Users**, add their email to `managers()` in `firestore.rules`, then run `firebase deploy --project YOUR-PROJECT-ID`. You can also paste the rules straight into **Firestore Database › Rules** in the console and click **Publish**.
+- **If the shop account password leaks:** change it in **Authentication › Users**, then sign the shop devices in again.
+
+## Cost
+The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.

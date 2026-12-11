@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zitouna Stock</title>
+<meta name="theme-color" content="#3f8f2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Zitouna Stock">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f0,#121510);--card:light-dark(#fff,#1d2219);--ink:light-dark(#18210f,#eef2e6);--mut:light-dark(#5d6655,#a8b09d);--line:light-dark(#dfe4d6,#323a2b);--g:#3f8f2c;--gd:light-dark(#2c6b1d,#8fd16b);--soft:light-dark(#e8f4df,#22321a);--blue:#2f6fd6;--orange:#e8862b;--purple:#6c45c4;--teal:#108489;--red:light-dark(#c0392b,#ff8a75)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:500}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #f2b632;outline-offset:2px}
+input,select,textarea{width:100%;min-height:48px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+label.f{display:block;font-size:15px;font-weight:500;margin:12px 0 4px}
+label.f i{color:var(--red);font-style:normal}
+.go{background:var(--g);color:#fff;border-color:var(--g);font-weight:700;width:100%;min-height:56px;font-size:18px}
+.view{max-width:760px;margin:0 auto;min-height:100vh;background:var(--bg)}
+.pad{padding:16px}
+.warn{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* login */
+.login{display:flex;flex-direction:column;justify-content:center;padding:24px 20px;gap:6px;min-height:100vh}
+.login .brand{text-align:center;margin-bottom:12px}
+.login form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.login .msg{color:var(--mut);font-size:15px;text-align:center;margin:10px 0 0}
+
+/* who-are-you screen */
+.lock{display:flex;flex-direction:column;align-items:center;padding:28px 20px;gap:8px;min-height:100vh}
+.lock h2{font-size:26px;color:var(--gd);margin-top:6px}
+.lock p{margin:0;color:var(--mut);text-align:center}
+.dots{display:flex;gap:16px;margin:14px 0 2px}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--gd)}
+.dots i.on{background:var(--gd)}
+.dots.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad3{display:grid;grid-template-columns:repeat(3,76px);gap:14px;margin:6px 0 10px}
+.pad3 button,.pad3 label{width:76px;height:76px;border-radius:50%;font-size:28px;font-weight:500;padding:0;display:grid;place-items:center}
+.pad3 label{background:var(--blue);border:0;cursor:pointer}
+.pad3 .del{font-size:22px;background:none;border:0}
+.lock .rowc{width:min(320px,100%)}
+.oprow{margin:8px 16px 0;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px}
+.oprow b{flex:1;font-weight:700}
+.oprow button{min-height:40px;font-size:14px}
+.trow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.trow span{flex:1}
+.trow small{display:block;color:var(--mut);font-size:13px}
+.trow button{min-height:40px;padding:0 12px;font-size:14px}
+
+/* badge */
+.badge{border:2px solid var(--g);border-radius:16px;padding:16px;text-align:center;background:#fff;color:#18210f}
+.badge h3{font-size:26px;margin:8px 0 4px}
+.badge small{color:#5d6655}
+@media print{
+  body{background:#fff;padding:0}
+  body > *:not(#badgeSheet){display:none!important}
+  #badgeSheet{position:static;background:none;padding:0;display:block}
+  #badgeSheet .panel{width:90mm;max-height:none;padding:0;box-shadow:none}
+  .noprint{display:none!important}
+}
+
+/* home */
+.homehead{display:flex;align-items:center;gap:12px;padding:22px 16px 10px}
+.logo{flex:none}
+.brand{flex:1}
+.brand h1{font-size:clamp(32px,8vw,46px);font-weight:800;color:var(--gd);line-height:.98}
+.brand em{display:block;font-style:italic;font-weight:700;color:var(--gd);font-size:clamp(18px,4.5vw,24px);margin-top:4px;border-bottom:3px solid var(--g);width:max-content;max-width:100%}
+.login .brand em{margin-inline:auto}
+.gear{width:52px;height:52px;border-radius:50%;padding:0;background:var(--soft);border:0;display:grid;place-items:center;color:var(--gd)}
+.status{margin:0 16px;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--g);flex:none}
+.dot.off{background:#e8862b}.dot.wait{background:#f2b632}
+.money{margin:12px 16px 0;background:var(--gd);color:#fff;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.money small{display:block;font-size:13px;opacity:.85}
+.money b{font-size:clamp(20px,5vw,28px);font-weight:800}
+.money p{grid-column:1/-1;margin:0;font-size:13px;opacity:.85}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px}
+.tile{border:0;border-radius:18px;color:#fff;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:clamp(17px,4.2vw,21px);font-weight:700;line-height:1.15;text-align:center;padding:14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.tile svg{width:58px;height:58px}
+.tile.wide{grid-column:1/-1;min-height:84px;flex-direction:row;gap:14px}
+.tile.wide svg{width:40px;height:40px}
+.tile small{display:block;font-weight:400;font-size:14px;opacity:.9}
+.footband{margin:6px 16px 20px;background:var(--soft);border-radius:14px;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.footband b{display:block;color:var(--gd)}
+.footband small{color:var(--mut);font-style:italic}
+.footband span:last-child{margin-inline-start:auto;color:var(--mut);font-size:14px}
+@media(min-width:620px){.tile{min-height:180px}}
+
+/* bars + scan */
+.bar{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:6px;padding:8px 8px;min-height:60px}
+.bar h2{flex:1;text-align:center;font-size:21px;font-weight:700;padding-inline-end:48px}
+.back{background:none;border:0;color:#fff;width:48px;padding:0;display:grid;place-items:center}
+[dir=rtl] .back svg{transform:scaleX(-1)}
+.finder{position:relative;background:#1b2216;border-radius:0 0 18px 18px;padding:26px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.frame{position:relative;width:min(340px,100%);aspect-ratio:2/1;display:grid;place-items:center;cursor:pointer;color:#fff;text-align:center;font-weight:700;font-size:18px;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 3px,transparent 3px 7px,rgba(255,255,255,.14) 7px 9px,transparent 9px 14px)}
+.frame::before,.frame::after,.frame i::before,.frame i::after{content:"";position:absolute;width:34px;height:34px;border:5px solid #5cb83a}
+.frame::before{top:0;left:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.frame::after{top:0;right:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.frame i::before{bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 8px}
+.frame i::after{bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.frame span{background:rgba(0,0,0,.55);padding:10px 16px;border-radius:12px;display:flex;align-items:center;gap:10px}
+.typer{display:flex;gap:8px;width:min(420px,100%)}
+.typer input{background:#fff;color:#18210f;border:0}
+.typer button{background:#5cb83a;color:#fff;border:0;font-weight:700}
+.finder small{color:#c9d3bf;font-size:14px;text-align:center}
+.result{margin:16px;background:var(--card);border-radius:18px;border:1px solid var(--line);padding:16px;text-align:center}
+.flag{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--soft);color:var(--gd);border-radius:12px;padding:10px;font-weight:700;font-size:19px;margin-bottom:12px}
+.flag.no{background:light-dark(#fdeee7,#3a1f16);color:var(--red)}
+.result h3{font-size:24px;margin:6px 0 2px}
+.result .pr{color:var(--mut);font-weight:500}
+.thumb{width:110px;height:110px;border-radius:14px;object-fit:cover;background:var(--soft);display:block;margin:0 auto 6px}
+.stockline{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0;font-weight:700;font-size:19px}
+.stockline b{background:var(--g);color:#fff;font-size:34px;border-radius:12px;padding:2px 28px;min-width:110px}
+.stockline b.low{background:#c0392b}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn-b{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.btn-t{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+.btns .full{grid-column:1/-1}
+
+/* add */
+.pform{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start}
+.photo{position:relative;aspect-ratio:3/4;border-radius:14px;background:var(--card);border:2px dashed var(--line);display:grid;place-items:center;cursor:pointer;overflow:hidden;color:var(--mut);text-align:center;font-size:14px;padding:6px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.has{border-style:solid}
+.rowc{display:flex;gap:8px;align-items:center}
+.link{background:none;border:0;color:var(--gd);text-decoration:underline;padding:0;min-height:36px;font-size:15px}
+details{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}
+.err{color:var(--red);min-height:24px;font-size:15px;margin:8px 0}
+.bc{display:block;max-width:100%;height:auto;background:#fff;border-radius:8px;margin:10px auto 0}
+@media(max-width:420px){.pform{grid-template-columns:110px minmax(0,1fr)}}
+
+/* update */
+.pcard{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.pcard img,.pcard .ph{width:130px;height:110px;border-radius:12px;object-fit:cover;background:var(--soft)}
+#uImg{display:block}
+.pcard .ph{display:grid;place-items:center;font-size:42px;font-weight:700;color:var(--gd)}
+.pcard h3{font-size:22px}
+.pcard .pr{color:var(--mut);margin:2px 0 8px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-weight:500}
+.kv .box{background:light-dark(#dde6f6,#22304a);border-radius:10px;min-width:110px;text-align:center;font-weight:700;font-size:22px;padding:6px 10px}
+.kv input{width:130px;text-align:center;font-weight:700;font-size:22px}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+.seg button{border:0;border-radius:0;font-size:15px}
+.seg button.on{background:var(--orange);color:#fff;font-weight:700}
+.steps{display:flex;gap:8px;margin-top:10px}
+.steps button{flex:1}
+.newst{margin-top:14px;background:var(--soft);border-radius:12px;display:flex;justify-content:center;align-items:center;gap:14px;padding:10px;font-weight:500}
+.newst b{font-size:34px;color:var(--gd)}
+.newst b.neg{color:var(--red)}
+.picker input{margin-bottom:10px}
+.plist{display:grid;gap:8px}
+.pitem{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;padding:8px 12px;min-height:72px;font-weight:400}
+.pitem img,.pitem .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--soft);display:grid;place-items:center;color:var(--gd);font-weight:700;font-size:20px}
+.pitem b{display:block;font-weight:500;overflow-wrap:anywhere}
+.pitem small{color:var(--mut);font-size:13px}
+.pitem .note{display:block;color:var(--orange);font-style:italic}
+.pitem .st{font-weight:700;font-size:20px;text-align:end}
+.pitem .st small{display:block;font-weight:400}
+.pitem .st.low{color:var(--red)}
+@media(max-width:420px){.pcard{grid-template-columns:96px minmax(0,1fr)}.pcard img,.pcard .ph{width:96px;height:90px}}
+
+/* list + count */
+.lhead{display:grid;gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:42px;border-radius:99px;padding:0 14px;font-size:15px}
+.chips button.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.sum{display:flex;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.empty{padding:30px 10px;text-align:center;color:var(--mut)}
+.prog{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--teal);width:0}
+.tog{display:flex;gap:10px;align-items:center;margin:12px 0;font-weight:500}
+.tog input{width:24px;height:24px;min-height:24px;accent-color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-size:24px;font-weight:700}
+.stats span{font-size:13px;color:var(--mut)}
+.d{display:inline-block;border-radius:99px;padding:1px 8px;font-size:14px;font-weight:700}
+.d.p{background:var(--soft);color:var(--gd)}.d.m{background:light-dark(#fdeee7,#3a1f16);color:var(--red)}
+.acts{display:grid;gap:10px;margin-top:14px}
+#v-count .chips button.on{background:var(--teal);border-color:var(--teal)}
+.btn-o{border-color:var(--teal);color:var(--teal);font-weight:700}
+h3.sec{font-size:18px;margin:18px 0 8px}
+
+/* settings */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15px;margin:0 0 10px}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.langs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.stack{display:grid;gap:10px}
+label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:48px;padding:0 16px;font-weight:500;cursor:pointer;text-align:center}
+
+/* sheets */
+.sheet{position:fixed;inset:0;background:rgba(10,12,6,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
+.panel{background:var(--card);border-radius:18px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:20px}
+.panel h2{font-size:22px;margin-bottom:6px}
+.pbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.pbtns .pri{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+#cQty{font-size:30px;font-weight:700;text-align:center;min-height:62px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:30;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
+.toast.on{opacity:1}
+@media(min-width:700px){.sheet{align-items:center}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 84 74"><path d="M4 10h12l9 36h40l9-26H22" fill="none" stroke="#2c6b1d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 28h44M31 37h37M40 22v24M52 22v24M63 22v24" stroke="#3f8f2c" stroke-width="3"/><circle cx="31" cy="60" r="6" fill="#2c6b1d"/><circle cx="62" cy="60" r="6" fill="#2c6b1d"/><path d="M52 18C52 6 62 2 74 2c0 12-8 17-22 16z" fill="#5cb83a"/><path d="M52 18c5-5 10-9 18-13" stroke="#fff" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="backI" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="barsI" viewBox="0 0 24 24"><path fill="#fff" d="M3 5h2v14H3zm4 0h1v14H7zm3 0h2v14h-2zm4 0h1v14h-1zm3 0h1v14h-1zm3 0h1v14h-1z"/></symbol>
+</defs></svg>
+
+<main class="view login" id="v-login">
+  <div class="brand"><svg width="96" height="84"><use href="#logo"/></svg><h1>Zitouna<br>Market</h1><em data-t="appSub">Gestion de Stock</em></div>
+  <form id="lgForm">
+    <label class="f" for="lgEmail" style="margin-top:0" data-t="email">Email</label><input id="lgEmail" type="email" autocomplete="username" inputmode="email">
+    <label class="f" for="lgPass" data-t="password">Mot de passe</label><input id="lgPass" type="password" autocomplete="current-password">
+    <div class="err" id="lgErr"></div>
+    <button class="go" type="submit" id="lgBtn" data-t="loginBtn" disabled>Se connecter</button>
+  </form>
+  <p class="msg" id="lgMsg"></p>
+  <div class="langs" style="margin-top:14px"><button data-l="fr">Français</button><button data-l="ar">العربية</button><button data-l="en">English</button></div>
+</main>
+
+<main class="view lock" id="v-lock" hidden>
+  <svg width="84" height="74" aria-hidden="true"><use href="#logo"/></svg>
+  <h2 data-t="whoAreYou">Qui êtes-vous ?</h2>
+  <p data-t="lockHelp">Tapez votre code PIN ou scannez votre badge</p>
+  <div class="dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="err" id="lockErr" role="alert"></div>
+  <div class="pad3" id="pinPad">
+    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+    <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+    <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+    <label data-ta="badgePhoto" aria-label="Photo du badge"><svg width="30" height="30"><use href="#barsI"/></svg><input type="file" id="badgePhoto" accept="image/*" capture="environment" hidden></label>
+    <button type="button" data-k="0">0</button>
+    <button type="button" class="del" data-k="del" data-ta="erase" aria-label="Effacer">⌫</button>
+  </div>
+  <form class="rowc" id="badgeForm"><input id="badgeIn" autocomplete="off" enterkeyhint="go" data-tp="badgePh" placeholder="Badge"><button type="submit" data-t="go">OK</button></form>
+  <p id="lockMsg" style="margin-top:10px"></p>
+</main>
+
+<main class="view" id="v-home" hidden>
+  <div class="homehead">
+    <svg class="logo" width="84" height="74" aria-hidden="true"><use href="#logo"/></svg>
+    <div class="brand"><h1>Zitouna<br>Market</h1><em data-t="appSub">Gestion de Stock</em></div>
+    <button class="gear" data-go="setup" data-ta="hSet" aria-label="Réglages"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+  </div>
+  <div class="status" role="status"><span class="dot" id="dot"></span><span id="status"></span></div>
+  <div class="oprow" id="opRow" hidden><span aria-hidden="true">👤</span><b id="opName"></b><button id="switchBtn" data-t="switchUser">Changer d'utilisateur</button></div>
+  <div class="money mo" hidden>
+    <div><small data-t="vCost">Valeur du stock au coût</small><b id="vCost">0.000 DT</b></div>
+    <div><small data-t="vSale">Au prix de vente</small><b id="vSale">0.000 DT</b></div>
+    <p id="noCost"></p>
+  </div>
+  <div class="tiles">
+    <button class="tile" style="background:var(--blue)" data-go="scan"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M6 16V8h8M34 8h8v8M42 32v8h-8M14 40H6v-8"/><path d="M14 16v16M19 16v16M24 16v16M29 16v16M34 16v16" stroke-width="3"/></svg><span data-t="tScan">Scanner Code-Barres</span></button>
+    <button class="tile" style="background:var(--g)" data-go="add"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><path d="M24 14v20M14 24h20" stroke="#3f8f2c" stroke-width="5" stroke-linecap="round"/></svg><span data-t="tAdd">Ajouter Nouveau Produit</span></button>
+    <button class="tile" style="background:var(--orange)" data-go="update"><svg viewBox="0 0 48 48"><path d="M24 6 42 14v20L24 42 6 34V14z" fill="#fff"/><path d="M6 14l18 8 18-8M24 22v20" stroke="#e8862b" stroke-width="2.5" fill="none"/><path d="M15 10l18 8" stroke="#e8862b" stroke-width="2.5"/></svg><span data-t="tUpd">Mettre à Jour Stock</span></button>
+    <button class="tile" style="background:var(--purple)" data-go="products"><svg viewBox="0 0 48 48" fill="#fff"><circle cx="9" cy="12" r="4"/><circle cx="9" cy="24" r="4"/><circle cx="9" cy="36" r="4"/><rect x="18" y="9" width="24" height="6" rx="3"/><rect x="18" y="21" width="24" height="6" rx="3"/><rect x="18" y="33" width="24" height="6" rx="3"/></svg><span data-t="tList">Voir Produits (Stock Actuel)</span></button>
+    <button class="tile wide" style="background:var(--teal)" data-go="count"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="38" rx="4"/><path d="M17 6v5h14V6M16 22l4 4 8-8M16 35h16"/></svg><span><span data-t="tCount">Inventaire (comptage)</span><small id="countSub"></small></span></button>
+  </div>
+  <div class="footband">
+    <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
+    <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
+    <span>v2.1</span>
+  </div>
+</main>
+
+<main class="view" id="v-scan" hidden>
+  <div class="bar"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hScan">Scanner Produit</h2></div>
+  <div class="finder">
+    <label class="frame"><i></i><span><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#fff" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4zm3 13a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><span data-t="takePhoto">Prendre une photo du code-barres</span></span><input type="file" class="photoIn" accept="image/*" capture="environment" hidden></label>
+    <form class="typer codeForm"><input class="codeIn" autocomplete="off" enterkeyhint="go" data-tp="codePh" placeholder="Code-barres"><button type="submit" data-t="go">OK</button></form>
+    <small data-t="orType">ou scannez avec un lecteur / tapez le code</small>
+  </div>
+  <div class="result" id="scanRes" hidden></div>
+</main>
+
+<main class="view" id="v-add" hidden>
+  <div class="bar"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 id="addTitle">Ajouter un Produit</h2></div>
+  <form class="pad" id="addForm">
+    <div class="pform">
+      <label class="photo" id="photoBox"><span data-t="pPhoto">Ajouter une photo</span><img id="photoImg" alt="" hidden><input type="file" id="prodPhoto" accept="image/*" hidden></label>
+      <div>
+        <label class="f" for="aFr" style="margin-top:0"><span data-t="pName">Nom du produit</span> <i>*</i></label><input id="aFr" autocomplete="off">
+        <label class="f" for="aPrice"><span data-t="pPrice">Prix (DT)</span> <i>*</i></label><input id="aPrice" type="number" step="0.001" min="0" inputmode="decimal">
+        <div id="initWrap"><label class="f" for="aStock"><span data-t="pInit">Stock initial</span> <i>*</i></label><input id="aStock" type="number" step="1" min="0" inputmode="numeric"></div>
+      </div>
+    </div>
+    <label class="f" for="aCode" data-t="code">Code-barres</label>
+    <div class="rowc"><input id="aCode" autocomplete="off"><label class="btn-b" style="display:grid;place-items:center;min-width:52px;min-height:48px;border-radius:10px;cursor:pointer" aria-label="Photo"><svg width="22" height="22"><use href="#barsI"/></svg><input type="file" id="aCodePhoto" accept="image/*" capture="environment" hidden></label></div>
+    <svg id="aBar" class="bc" hidden aria-hidden="true"></svg>
+    <button type="button" class="link" id="genBtn" data-t="gen">Pas de code-barres ? Créer un code</button>
+    <details>
+      <summary data-t="more">Plus de détails</summary>
+      <label class="f" for="aAr" data-t="ar">Nom (arabe)</label><input id="aAr" dir="rtl">
+      <label class="f" for="aEn" data-t="en">Nom (anglais)</label><input id="aEn">
+      <label class="f" for="aCat" data-t="cat">Catégorie</label><select id="aCat"></select>
+      <div class="mo" hidden><label class="f" for="aCost" data-t="cost">Prix d'achat (DT)</label><input id="aCost" type="number" step="0.001" min="0" inputmode="decimal"></div>
+    </details>
+    <div class="err" id="addErr"></div>
+    <button class="go" type="submit" id="addBtn"></button>
+    <button type="button" class="link warn" id="delBtn" data-t="del" style="margin-top:12px">Supprimer le produit</button>
+  </form>
+</main>
+
+<main class="view" id="v-update" hidden>
+  <div class="bar"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hUpd">Mettre à Jour Stock</h2></div>
+  <div class="pad picker" id="updPick">
+    <p data-t="pick" style="margin:0 0 10px;color:var(--mut)">Choisissez un produit ou scannez-le</p>
+    <form class="rowc codeForm" style="margin-bottom:10px"><input class="codeIn" autocomplete="off" enterkeyhint="go" data-tp="codePh" placeholder="Code-barres"><label class="btn-b" style="display:grid;place-items:center;min-width:52px;min-height:48px;border-radius:10px;cursor:pointer" aria-label="Photo"><svg width="22" height="22"><use href="#barsI"/></svg><input type="file" class="photoIn" accept="image/*" capture="environment" hidden></label></form>
+    <input type="search" id="updQ" data-tp="search" placeholder="Rechercher">
+    <div class="plist" id="updList"></div>
+  </div>
+  <form class="pad" id="updForm" hidden>
+    <div class="pcard"><span id="uImg"></span><div><h3 id="uName"></h3><div class="pr" id="uPrice"></div><button type="button" class="link" id="uEdit" data-t="editProd">Modifier le produit</button></div></div>
+    <svg id="uBar" class="bc" hidden aria-hidden="true"></svg>
+    <div class="kv"><span data-t="cur">Stock actuel</span><span class="box" id="uCur">0</span></div>
+    <div class="seg"><button type="button" data-op="add" class="on" data-t="opAdd">Ajouter (livraison)</button><button type="button" data-op="rem" data-t="opRem">Retirer (perte, casse)</button></div>
+    <div class="kv"><label for="uQty" id="uQtyL">Quantité à ajouter</label><input id="uQty" type="number" step="1" min="0" inputmode="numeric"></div>
+    <div class="steps"><button type="button" data-s="1">+1</button><button type="button" data-s="5">+5</button><button type="button" data-s="10">+10</button><button type="button" data-s="24">+24</button></div>
+    <div class="mo" id="uCostWrap" hidden><label class="f" for="uCost" data-t="newCost">Coût unitaire de cette livraison</label><input id="uCost" type="number" step="0.001" min="0" inputmode="decimal"></div>
+    <div class="newst"><span data-t="newStock">Nouveau stock</span><b id="uNew">0</b></div>
+    <div class="err" id="updErr"></div>
+    <button class="go" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-4px;margin-inline-end:8px"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><span data-t="validate">Valider Mise à Jour</span></button>
+  </form>
+</main>
+
+<main class="view" id="v-products" hidden>
+  <div class="bar" style="background:var(--purple)"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hList">Produits</h2></div>
+  <div class="pad lhead">
+    <input type="search" id="q" data-tp="search" placeholder="Rechercher">
+    <div class="chips"><button data-f="all" class="on" data-t="fAll">Tous</button><button data-f="low" data-t="fLow">Stock bas</button><button data-f="nophoto" data-t="fNoPhoto">Sans photo</button></div>
+    <div class="sum"><span id="sumTxt"></span></div>
+    <div class="plist" id="rows"></div>
+  </div>
+</main>
+
+<main class="view" id="v-count" hidden>
+  <div class="bar" style="background:var(--teal)"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hCount">Inventaire</h2></div>
+  <div class="pad">
+    <div class="prog"><i id="progBar"></i></div>
+    <div id="progT" style="color:var(--mut);font-size:14px"></div>
+    <form class="rowc codeForm" style="margin-top:12px"><input class="codeIn" autocomplete="off" enterkeyhint="go" data-tp="codePh" placeholder="Code-barres"><label class="btn-t" style="display:grid;place-items:center;min-width:52px;min-height:48px;border-radius:10px;cursor:pointer" aria-label="Photo"><svg width="22" height="22"><use href="#barsI"/></svg><input type="file" class="photoIn" accept="image/*" capture="environment" hidden></label></form>
+    <label class="tog"><input type="checkbox" id="quick"><span data-t="quick">Chaque scan ajoute 1</span></label>
+    <div class="stats">
+      <div><b id="rCounted">0</b><span data-t="rCounted">Comptés</span></div>
+      <div><b id="rDiffs">0</b><span data-t="rDiffs">Avec écart</span></div>
+      <div><b id="rUnits">0</b><span data-t="rUnits">Écart en unités</span></div>
+      <div class="mo" hidden><b id="rValue">0</b><span data-t="rValue">Écart en valeur (coût)</span></div>
+    </div>
+    <div class="acts">
+      <button class="go" id="applyBtn" style="background:var(--teal);border-color:var(--teal)" data-t="apply">Mettre le stock au compté</button>
+      <button class="btn-o" id="copyRep" data-t="copyRep">Copier le rapport</button>
+      <button id="clearBtn" data-t="clear">Effacer les comptages</button>
+    </div>
+    <h3 class="sec" data-t="toCount">Produits</h3>
+    <input type="search" id="cq" data-tp="search" placeholder="Rechercher">
+    <div class="chips" style="margin:10px 0"><button data-cf="todo" class="on" data-t="fTodo">Non comptés</button><button data-cf="diff" data-t="fDiff">Écarts</button><button data-cf="done" data-t="fDone">Comptés</button></div>
+    <div class="plist" id="cRows"></div>
+    <textarea id="outTxt" readonly hidden style="margin-top:12px;min-height:120px;font-size:14px"></textarea>
+  </div>
+</main>
+
+<main class="view" id="v-setup" hidden>
+  <div class="bar" style="background:#4b5a3c"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hSet">Réglages</h2></div>
+  <div class="pad">
+    <div class="card"><h3 data-t="lang">Langue</h3><div class="langs"><button data-l="fr">Français</button><button data-l="ar">العربية</button><button data-l="en">English</button></div></div>
+    <div class="card mo" hidden><h3 data-t="who">Votre nom</h3><input id="who" data-tp="whoPh" placeholder="Personne qui compte"></div>
+    <div class="card mo" hidden>
+      <h3 data-t="team">Équipe</h3>
+      <p data-t="teamHelp"></p>
+      <div id="teamList"></div>
+      <form id="memForm" style="margin-top:12px">
+        <label class="f" for="memName" data-t="addMember">Ajouter une personne</label>
+        <input id="memName" autocomplete="off" data-tp="memName" placeholder="Nom">
+        <input id="memPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" data-tp="memPin" placeholder="Code PIN (4 chiffres)" style="margin-top:8px">
+        <div class="err" id="memErr"></div>
+        <button class="go" type="submit" data-t="addMemBtn">+ Ajouter</button>
+      </form>
+    </div>
+    <div class="card"><h3 data-t="device">Cet appareil</h3>
+      <label class="f" for="lockMin" style="margin-top:0" data-t="autoLock">Verrouillage automatique</label>
+      <select id="lockMin"></select>
+    </div>
+    <div class="card">
+      <h3 data-t="ioTitle">Synchroniser avec la caisse</h3>
+      <p data-t="ioText"></p>
+      <div class="stack">
+        <button class="go" id="dlBtn" data-t="dl">Envoyer le fichier de stock</button>
+        <button id="copySync" data-t="copySync">Copier le fichier de stock en texte</button>
+        <label class="btn"><span data-t="imp">Charger sauvegarde caisse ou fichier de stock</span><input type="file" id="impFile" accept=".json,application/json,text/plain" hidden></label>
+        <textarea id="paste" data-tp="pastePh" style="min-height:90px;font-size:14px"></textarea>
+        <button id="impBtn" data-t="impBtn">Importer le texte collé</button>
+      </div>
+    </div>
+    <div class="card"><h3 data-t="account">Compte</h3><p id="acctTxt"></p><button id="outBtn" data-t="logout">Se déconnecter</button></div>
+  </div>
+</main>
+
+<div class="sheet" id="cSheet" hidden>
+  <form class="panel" id="cForm">
+    <h2 id="cName"></h2>
+    <div id="cSys" style="color:var(--mut)"></div>
+    <label class="f" for="cQty" data-t="qtyCount">Quantité comptée en rayon</label>
+    <input id="cQty" type="number" step="1" min="0" inputmode="numeric">
+    <div class="steps"><button type="button" data-cs="-1">−1</button><button type="button" data-cs="1">+1</button><button type="button" data-cs="5">+5</button><button type="button" data-cs="10">+10</button></div>
+    <label class="f" for="cNote" data-t="noteL">Remarque (facultatif)</label>
+    <textarea id="cNote" maxlength="300" rows="2" data-tp="notePh" style="min-height:64px"></textarea>
+    <div class="err" id="cErr"></div>
+    <div class="pbtns"><button type="button" id="cCancel" data-t="cancel">Annuler</button><button type="submit" class="pri" data-t="save">Enregistrer</button></div>
+  </form>
+</div>
+<div class="sheet" id="ask" hidden>
+  <div class="panel"><h2 id="askT" style="font-size:20px;margin-bottom:10px"></h2>
+    <div class="pbtns"><button type="button" id="askNo" data-t="no">Non</button><button type="button" class="pri" id="askYes" data-t="ok">Oui</button></div>
+  </div>
+</div>
+<div class="sheet" id="pinSheet" hidden>
+  <form class="panel" id="pinForm">
+    <h2 id="pinT" style="font-size:20px"></h2>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:28px;text-align:center;letter-spacing:10px;margin-top:10px">
+    <div class="err" id="pinErr"></div>
+    <div class="pbtns"><button type="button" id="pinNo" data-t="cancel">Annuler</button><button type="submit" class="pri" data-t="save">Enregistrer</button></div>
+  </form>
+</div>
+<div class="sheet" id="badgeSheet" hidden>
+  <div class="panel">
+    <div class="badge">
+      <svg width="84" height="74" viewBox="0 0 84 74" aria-hidden="true"><path d="M4 10h12l9 36h40l9-26H22" fill="none" stroke="#2c6b1d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 28h44M31 37h37M40 22v24M52 22v24M63 22v24" stroke="#3f8f2c" stroke-width="3"/><circle cx="31" cy="60" r="6" fill="#2c6b1d"/><circle cx="62" cy="60" r="6" fill="#2c6b1d"/><path d="M52 18C52 6 62 2 74 2c0 12-8 17-22 16z" fill="#5cb83a"/></svg>
+      <div style="font-weight:800;color:#2c6b1d">Zitouna Market</div>
+      <h3 id="badgeName"></h3>
+      <svg id="badgeBar" class="bc" hidden aria-hidden="true"></svg>
+      <small data-t="badgeNote">Badge personnel – ne pas prêter</small>
+    </div>
+    <div class="pbtns noprint"><button type="button" id="badgeClose" data-t="close">Fermer</button><button type="button" class="pri" id="badgePrint" data-t="print">Imprimer</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script type="module">
+const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = m => ((m || 0) / 1000).toFixed(3) + " DT";
+const toM = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? Math.round(n * 1000) : NaN; };
+const fromM = m => m ? (m / 1000).toFixed(3) : "";
+const LOW = 5;
+const fine = matchMedia("(pointer:fine)").matches;
+const ls = {
+  get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
+};
+const safeImg = s => typeof s === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s) ? s : "";
+
+// Same categories as Zitouna POS, so products come across unchanged
+const CATS = [
+  {id:"bread", en:"Bakery", fr:"Boulangerie", ar:"مخبزة", ic:"🥖"},
+  {id:"other", en:"Other (spices, grocery)", fr:"Autres (épices, épicerie)", ar:"أخرى (توابل، بقالة)", ic:"🛒"},
+  {id:"drink", en:"Drinks", fr:"Boissons", ar:"مشروبات", ic:"🥤"},
+  {id:"dairy", en:"Dairy", fr:"Produits laitiers", ar:"ألبان", ic:"🥛"},
+  {id:"fruit", en:"Fruit & veg", fr:"Fruits & légumes", ar:"خضر وفواكه", ic:"🍎"}
+];
+
+const TX = {
+fr:{appSub:"Gestion de Stock",tScan:"Scanner Code-Barres",tAdd:"Ajouter Nouveau Produit",tUpd:"Mettre à Jour Stock",tList:"Voir Produits (Stock Actuel)",tCount:"Inventaire (comptage)",foot:"Toujours à vos côtés",back:"Retour",
+mgr:"Responsable",vCost:"Valeur du stock au coût",vSale:"Au prix de vente",noCost:"{n} produits sans prix d'achat ne sont pas comptés au coût.",
+syncOk:"Synchronisé",syncSend:"Envoi des changements…",syncLoad:"Chargement…",offline:"Hors ligne · enregistré sur cet appareil",willSend:"sera envoyé au retour d'Internet",backOnline:"Internet revenu · synchronisation",wentOffline:"Hors ligne · vous pouvez continuer, tout est gardé",
+email:"Email",password:"Mot de passe",loginBtn:"Se connecter",loginErr:"Email ou mot de passe incorrect.",needNet:"La première connexion demande Internet.",noConfig:"Firebase n'est pas encore configuré. Suivez le guide d'installation.",loadErr:"L'application n'a pas pu se charger. Ouvrez-la une première fois avec Internet.",loading:"Chargement…",
+account:"Compte",logout:"Se déconnecter",logoutAsk:"Se déconnecter ? Les changements pas encore envoyés seront perdus.",logoutAskOk:"Se déconnecter de cet appareil ?",
+countSub:"{a} / {b} comptés",hScan:"Scanner Produit",hAdd:"Ajouter un Produit",hEdit:"Modifier le Produit",hUpd:"Mettre à Jour Stock",hList:"Produits",hCount:"Inventaire",hSet:"Réglages",
+takePhoto:"Prendre une photo du code-barres",codePh:"Code-barres",go:"OK",orType:"ou scannez avec un lecteur / tapez le code",reading:"Lecture du code-barres…",
+notFound:"Aucun code-barres trouvé sur la photo. Rapprochez-vous, avec une bonne lumière.",libErr:"Le lecteur n'a pas chargé. Tapez le code.",
+found:"Produit trouvé !",unknownP:"Produit inconnu",addThis:"Ajouter ce produit",priceL:"Prix : {p}",cur:"Stock actuel",modStock:"Modifier Stock",countIt:"Compter",cancel:"Annuler",editProd:"Modifier le produit",
+pName:"Nom du produit",pPrice:"Prix (DT)",pInit:"Stock initial",pPhoto:"Ajouter une photo",code:"Code-barres",gen:"Pas de code-barres ? Créer un code",more:"Plus de détails",ar:"Nom (arabe)",en:"Nom (anglais)",cat:"Catégorie",cost:"Prix d'achat (DT)",
+addBtn:"+ Ajouter le Produit",saveBtn:"Enregistrer",del:"Supprimer le produit",delAsk:"Supprimer {x} ? Impossible d'annuler.",
+errCode:"Le code-barres est obligatoire.",errDup:"Ce code-barres existe déjà.",errName:"Le nom du produit est obligatoire.",errPrice:"Prix invalide.",errQty:"Quantité invalide.",errNeg:"Le stock ne peut pas être négatif.",
+added:"Produit ajouté",saved:"Enregistré",pick:"Choisissez un produit ou scannez-le",opAdd:"Ajouter (livraison)",opRem:"Retirer (perte, casse)",qAdd:"Quantité à ajouter",qRem:"Quantité à retirer",
+newCost:"Coût unitaire de cette livraison (DT, facultatif)",newStock:"Nouveau stock",validate:"Valider Mise à Jour",updated:"Stock mis à jour",
+search:"Rechercher nom ou code",fAll:"Tous",fLow:"Stock bas",fNoPhoto:"Sans photo",sum:"{n} produits · {u} unités · {l} en stock bas",empty:"Aucun produit. Ajoutez-en un ou chargez la sauvegarde de la caisse dans Réglages.",noMatch:"Aucun résultat.",
+progress:"{a} produits comptés sur {b}",quick:"Chaque scan ajoute 1",rCounted:"Comptés",rDiffs:"Avec écart",rUnits:"Écart en unités",rValue:"Écart en valeur (coût)",
+apply:"Mettre le stock au compté",copyRep:"Copier le rapport",clear:"Effacer les comptages",toCount:"Produits",fTodo:"Non comptés",fDiff:"Écarts",fDone:"Comptés",
+applyAsk:"Mettre le stock à la quantité comptée pour {n} produits ?",clearAsk:"Effacer toutes les quantités comptées ?",applied:"Stock mis à jour",cleared:"Comptages effacés",
+qtyCount:"Quantité comptée en rayon",inSys:"Dans le système : {n}",plus1:"+1 {x} (compté {n})",copied:"Copié",copyFail:"Copiez le texte dans la case ci-dessous",
+lang:"Langue",who:"Votre nom",whoPh:"Personne qui compte",ioTitle:"Synchroniser avec la caisse",ioText:"Le stock se partage tout seul entre les appareils. Pour la caisse, envoyez le fichier de stock au propriétaire, ou chargez la sauvegarde de la caisse pour importer les produits.",
+dl:"Envoyer le fichier de stock",copySync:"Copier le fichier de stock en texte",imp:"Charger sauvegarde caisse ou fichier de stock",pastePh:"…ou collez un fichier de stock ici",impBtn:"Importer le texte collé",
+impAsk:"Importer {n} produits ? Les produits avec le même code-barres sont mis à jour. Rien n'est supprimé.",
+imported:"{n} produits importés",impErr:"Ce n'est pas une sauvegarde ou un fichier de stock Zitouna.",
+saveErr:"Pas d'autorisation pour enregistrer. Vérifiez votre compte.",ok:"Oui",no:"Non",save:"Enregistrer",noteL:"Remarque (facultatif)",notePh:"ex. carton abîmé, rayon vide",repNotes:"Remarques",whoAreYou:"Qui êtes-vous ?",lockHelp:"Tapez votre code PIN ou scannez votre badge",badgePh:"Badge",badgePhoto:"Photo du badge",erase:"Effacer",pinWrong:"Code incorrect",badgeWrong:"Badge inconnu",tooMany:"Trop d'essais. Réessayez dans {s} s.",noTeam:"Aucune personne enregistrée. Le responsable doit ajouter l'équipe dans Réglages, avec Internet.",switchUser:"Changer d'utilisateur",hello:"Bonjour {n}",team:"Équipe",teamHelp:"Chaque personne ouvre l'app avec son code PIN ou son badge. Les codes marchent sur tous les appareils de la boutique, même hors ligne.",addMember:"Ajouter une personne",memName:"Nom",memPin:"Code PIN (4 chiffres)",addMemBtn:"+ Ajouter",errPin:"Le code PIN doit avoir 4 chiffres.",errPinUsed:"Ce code PIN est déjà utilisé par quelqu'un d'autre.",errMemName:"Le nom est obligatoire.",memAdded:"{n} ajouté(e)",badge:"Badge",pin:"PIN",newPin:"Nouveau code PIN pour {n}",pinChanged:"Code PIN changé",delMem:"Retirer {n} de l'équipe ?",memRemoved:"Retiré(e) de l'équipe",badgeAsk:"Créer un badge pour {n} ? Un ancien badge ne marchera plus.",badgeNote:"Badge personnel – ne pas prêter",print:"Imprimer",close:"Fermer",autoLock:"Verrouillage automatique",lockAfter:"Après {n} min sans utilisation",lockNever:"Jamais",device:"Cet appareil",teamEmpty:"Personne pour l'instant. Ajoutez la première personne ci-dessous.",hasBadge:"badge ✓",noBadge:"pas de badge",
+repHead:"Zitouna Market – inventaire",repBy:"Compté par",repSum:"Produits comptés : {a} sur {b}",repDiff:"Écarts : {n} produits, {u} unités, {v} au coût",repDiffU:"Écarts : {n} produits, {u} unités",repVal:"Valeur du stock : {c} au coût, {s} au prix de vente",repSys:"système {a}, compté {b}"},
+en:{appSub:"Stock management",tScan:"Scan barcode",tAdd:"Add new product",tUpd:"Update stock",tList:"View products (current stock)",tCount:"Stock check (count)",foot:"Always by your side",back:"Back",
+mgr:"Manager",vCost:"Stock value at cost",vSale:"At sale price",noCost:"{n} products have no cost price and are left out of the cost value.",
+syncOk:"Synced",syncSend:"Sending changes…",syncLoad:"Loading…",offline:"Offline · saved on this device",willSend:"will be sent when the internet is back",backOnline:"Internet is back · syncing",wentOffline:"Offline · you can carry on, everything is kept",
+email:"Email",password:"Password",loginBtn:"Sign in",loginErr:"Wrong email or password.",needNet:"The first sign-in needs the internet.",noConfig:"Firebase is not set up yet. Follow the setup guide.",loadErr:"The app couldn't load. Open it once with the internet on.",loading:"Loading…",
+account:"Account",logout:"Sign out",logoutAsk:"Sign out? Changes not sent yet will be lost.",logoutAskOk:"Sign out of this device?",
+countSub:"{a} / {b} counted",hScan:"Scan product",hAdd:"Add a product",hEdit:"Edit product",hUpd:"Update stock",hList:"Products",hCount:"Stock check",hSet:"Settings",
+takePhoto:"Take a photo of the barcode",codePh:"Barcode",go:"OK",orType:"or use a barcode scanner / type the code",reading:"Reading barcode…",
+notFound:"No barcode found in the photo. Get closer, with good light, and try again.",libErr:"The barcode reader didn't load. Type the code instead.",
+found:"Product found!",unknownP:"Unknown product",addThis:"Add this product",priceL:"Price: {p}",cur:"Current stock",modStock:"Update stock",countIt:"Count",cancel:"Cancel",editProd:"Edit product",
+pName:"Product name",pPrice:"Price (DT)",pInit:"Starting stock",pPhoto:"Add a photo",code:"Barcode",gen:"No barcode? Make a code",more:"More details",ar:"Name (Arabic)",en:"Name (English)",cat:"Category",cost:"Cost price (DT)",
+addBtn:"+ Add the product",saveBtn:"Save",del:"Delete product",delAsk:"Delete {x}? This can't be undone.",
+errCode:"Barcode is required.",errDup:"This barcode already exists.",errName:"Product name is required.",errPrice:"Enter a valid price.",errQty:"Enter a valid quantity.",errNeg:"Stock can't go below zero.",
+added:"Product added",saved:"Saved",pick:"Choose a product or scan it",opAdd:"Add (delivery)",opRem:"Remove (loss, damage)",qAdd:"Quantity to add",qRem:"Quantity to remove",
+newCost:"Cost per unit of this delivery (DT, optional)",newStock:"New stock",validate:"Confirm update",updated:"Stock updated",
+search:"Search name or code",fAll:"All",fLow:"Low stock",fNoPhoto:"No photo",sum:"{n} products · {u} units · {l} low stock",empty:"No products yet. Add one, or load the POS backup in Settings.",noMatch:"Nothing matches.",
+progress:"{a} of {b} products counted",quick:"Each scan adds 1",rCounted:"Counted",rDiffs:"With differences",rUnits:"Unit difference",rValue:"Value difference (cost)",
+apply:"Set stock to counted",copyRep:"Copy report",clear:"Clear counts",toCount:"Products",fTodo:"Not counted",fDiff:"Differences",fDone:"Counted",
+applyAsk:"Set the stock to the counted quantity for {n} products?",clearAsk:"Clear all counted quantities?",applied:"Stock updated",cleared:"Counts cleared",
+qtyCount:"Quantity counted on the shelf",inSys:"In system: {n}",plus1:"+1 {x} (counted {n})",copied:"Copied",copyFail:"Copy the text in the box below",
+lang:"Language",who:"Your name",whoPh:"Person counting",ioTitle:"Sync with the till",ioText:"Stock is shared between devices automatically. For the till, send the stock file to the owner, or load the POS backup to bring in the products.",
+dl:"Send stock file",copySync:"Copy stock file as text",imp:"Load POS backup or stock file",pastePh:"…or paste a stock file here",impBtn:"Import pasted text",
+impAsk:"Import {n} products? Products with the same barcode are updated. Nothing is deleted.",
+imported:"{n} products imported",impErr:"This is not a Zitouna backup or stock file.",
+saveErr:"Not allowed to save. Check your account.",ok:"Yes",no:"No",save:"Save",noteL:"Note (optional)",notePh:"e.g. box damaged, shelf empty",repNotes:"Notes",whoAreYou:"Who are you?",lockHelp:"Type your PIN or scan your badge",badgePh:"Badge",badgePhoto:"Photo of badge",erase:"Erase",pinWrong:"Wrong code",badgeWrong:"Unknown badge",tooMany:"Too many tries. Try again in {s} s.",noTeam:"No one is set up yet. The manager must add the team in Settings, with the internet on.",switchUser:"Switch user",hello:"Hello {n}",team:"Team",teamHelp:"Each person opens the app with their PIN or badge. Codes work on every shop device, even offline.",addMember:"Add a person",memName:"Name",memPin:"PIN (4 digits)",addMemBtn:"+ Add",errPin:"The PIN must be 4 digits.",errPinUsed:"Someone else already uses this PIN.",errMemName:"Name is required.",memAdded:"{n} added",badge:"Badge",pin:"PIN",newPin:"New PIN for {n}",pinChanged:"PIN changed",delMem:"Remove {n} from the team?",memRemoved:"Removed from the team",badgeAsk:"Make a badge for {n}? Any old badge will stop working.",badgeNote:"Personal badge – do not lend",print:"Print",close:"Close",autoLock:"Auto-lock",lockAfter:"After {n} min without use",lockNever:"Never",device:"This device",teamEmpty:"No one yet. Add the first person below.",hasBadge:"badge ✓",noBadge:"no badge",
+repHead:"Zitouna Market – stock check",repBy:"Counted by",repSum:"Products counted: {a} of {b}",repDiff:"Differences: {n} products, {u} units, {v} at cost",repDiffU:"Differences: {n} products, {u} units",repVal:"Stock value: {c} at cost, {s} at sale price",repSys:"system {a}, counted {b}"},
+ar:{appSub:"إدارة المخزون",tScan:"مسح الباركود",tAdd:"إضافة منتج جديد",tUpd:"تحديث المخزون",tList:"عرض المنتجات (المخزون الحالي)",tCount:"الجرد",foot:"دائمًا بجانبكم",back:"رجوع",
+mgr:"المسؤول",vCost:"قيمة المخزون بسعر الشراء",vSale:"بسعر البيع",noCost:"{n} منتجات بدون سعر شراء لا تدخل في القيمة.",
+syncOk:"متزامن",syncSend:"جارٍ إرسال التغييرات…",syncLoad:"جارٍ التحميل…",offline:"بدون إنترنت · محفوظ على هذا الجهاز",willSend:"سيُرسل عند عودة الإنترنت",backOnline:"عاد الإنترنت · جارٍ المزامنة",wentOffline:"بدون إنترنت · يمكنك المواصلة، كل شيء محفوظ",
+email:"البريد الإلكتروني",password:"كلمة السر",loginBtn:"دخول",loginErr:"البريد أو كلمة السر غير صحيحة.",needNet:"أول دخول يحتاج إلى الإنترنت.",noConfig:"لم يتم إعداد Firebase بعد. اتبع دليل التثبيت.",loadErr:"تعذّر تحميل التطبيق. افتحه أول مرة مع الإنترنت.",loading:"جارٍ التحميل…",
+account:"الحساب",logout:"خروج",logoutAsk:"خروج؟ ستضيع التغييرات التي لم تُرسل بعد.",logoutAskOk:"الخروج من هذا الجهاز؟",
+countSub:"{a} / {b} مجرود",hScan:"مسح منتج",hAdd:"إضافة منتج",hEdit:"تعديل المنتج",hUpd:"تحديث المخزون",hList:"المنتجات",hCount:"الجرد",hSet:"الإعدادات",
+takePhoto:"التقط صورة للباركود",codePh:"الباركود",go:"تم",orType:"أو استعمل قارئ الباركود / اكتب الرمز",reading:"جارٍ قراءة الباركود…",
+notFound:"لم يُعثر على باركود في الصورة. اقترب مع إضاءة جيدة.",libErr:"لم يتم تحميل القارئ. اكتب الرمز.",
+found:"تم العثور على المنتج!",unknownP:"منتج غير معروف",addThis:"إضافة هذا المنتج",priceL:"السعر: {p}",cur:"المخزون الحالي",modStock:"تعديل المخزون",countIt:"جرد",cancel:"إلغاء",editProd:"تعديل المنتج",
+pName:"اسم المنتج",pPrice:"السعر (DT)",pInit:"المخزون الأولي",pPhoto:"إضافة صورة",code:"الباركود",gen:"بدون باركود؟ أنشئ رمزًا",more:"تفاصيل أكثر",ar:"الاسم (عربية)",en:"الاسم (إنجليزية)",cat:"الصنف",cost:"سعر الشراء (DT)",
+addBtn:"+ إضافة المنتج",saveBtn:"حفظ",del:"حذف المنتج",delAsk:"حذف {x}؟ لا يمكن التراجع.",
+errCode:"الباركود مطلوب.",errDup:"هذا الباركود موجود.",errName:"اسم المنتج مطلوب.",errPrice:"سعر غير صالح.",errQty:"كمية غير صالحة.",errNeg:"لا يمكن أن يكون المخزون أقل من صفر.",
+added:"تمت إضافة المنتج",saved:"تم الحفظ",pick:"اختر منتجًا أو امسحه",opAdd:"إضافة (توريد)",opRem:"سحب (تلف، ضياع)",qAdd:"الكمية المضافة",qRem:"الكمية المسحوبة",
+newCost:"سعر شراء الوحدة في هذه الشحنة (اختياري)",newStock:"المخزون الجديد",validate:"تأكيد التحديث",updated:"تم تحديث المخزون",
+search:"ابحث بالاسم أو الرمز",fAll:"الكل",fLow:"مخزون منخفض",fNoPhoto:"بدون صورة",sum:"{n} منتجات · {u} وحدة · {l} مخزون منخفض",empty:"لا توجد منتجات. أضف منتجًا أو حمّل نسخة الكاسة من الإعدادات.",noMatch:"لا نتائج.",
+progress:"تم جرد {a} من {b} منتجًا",quick:"كل مسح يضيف 1",rCounted:"مجرود",rDiffs:"بفروقات",rUnits:"الفرق بالوحدات",rValue:"الفرق بالقيمة (شراء)",
+apply:"تحديث المخزون حسب الجرد",copyRep:"نسخ التقرير",clear:"مسح الجرد",toCount:"المنتجات",fTodo:"غير مجرود",fDiff:"فروقات",fDone:"مجرود",
+applyAsk:"تحديث المخزون إلى الكمية المجرودة لـ {n} منتجات؟",clearAsk:"مسح كل الكميات المجرودة؟",applied:"تم تحديث المخزون",cleared:"تم مسح الجرد",
+qtyCount:"الكمية المجرودة على الرف",inSys:"في النظام: {n}",plus1:"+1 {x} (المجرود {n})",copied:"تم النسخ",copyFail:"انسخ النص من الخانة أسفله",
+lang:"اللغة",who:"اسمك",whoPh:"الشخص الذي يجرد",ioTitle:"المزامنة مع الكاسة",ioText:"المخزون يُشارك تلقائيًا بين الأجهزة. للكاسة، أرسل ملف المخزون إلى المالك، أو حمّل نسخة الكاسة لجلب المنتجات.",
+dl:"إرسال ملف المخزون",copySync:"نسخ ملف المخزون كنص",imp:"تحميل نسخة الكاسة أو ملف مخزون",pastePh:"…أو الصق ملف المخزون هنا",impBtn:"استيراد النص الملصق",
+impAsk:"استيراد {n} منتجات؟ تُحدَّث المنتجات بنفس الباركود. لا يُحذف شيء.",
+imported:"تم استيراد {n} منتجات",impErr:"هذا ليس نسخة احتياطية أو ملف مخزون للزيتونة.",
+saveErr:"لا تملك صلاحية الحفظ. تحقق من حسابك.",ok:"نعم",no:"لا",save:"حفظ",noteL:"ملاحظة (اختياري)",notePh:"مثلاً: علبة تالفة، رف فارغ",repNotes:"ملاحظات",whoAreYou:"من أنت؟",lockHelp:"اكتب رمزك السري أو امسح شارتك",badgePh:"الشارة",badgePhoto:"صورة الشارة",erase:"مسح",pinWrong:"رمز غير صحيح",badgeWrong:"شارة غير معروفة",tooMany:"محاولات كثيرة. أعد بعد {s} ثانية.",noTeam:"لا يوجد أي شخص مسجل. على المسؤول إضافة الفريق من الإعدادات مع الإنترنت.",switchUser:"تغيير المستخدم",hello:"مرحبًا {n}",team:"الفريق",teamHelp:"كل شخص يفتح التطبيق برمزه السري أو بشارته. الرموز تعمل على كل أجهزة المحل، حتى بدون إنترنت.",addMember:"إضافة شخص",memName:"الاسم",memPin:"الرمز السري (4 أرقام)",addMemBtn:"+ إضافة",errPin:"الرمز السري يجب أن يكون 4 أرقام.",errPinUsed:"هذا الرمز مستعمل من شخص آخر.",errMemName:"الاسم مطلوب.",memAdded:"تمت إضافة {n}",badge:"شارة",pin:"رمز",newPin:"رمز سري جديد لـ {n}",pinChanged:"تم تغيير الرمز",delMem:"إزالة {n} من الفريق؟",memRemoved:"تمت الإزالة من الفريق",badgeAsk:"إنشاء شارة لـ {n}؟ الشارة القديمة لن تعمل.",badgeNote:"شارة شخصية – لا تُعار",print:"طباعة",close:"إغلاق",autoLock:"القفل التلقائي",lockAfter:"بعد {n} دقائق دون استعمال",lockNever:"أبدًا",device:"هذا الجهاز",teamEmpty:"لا أحد بعد. أضف أول شخص أسفله.",hasBadge:"شارة ✓",noBadge:"بدون شارة",
+repHead:"سوق الزيتونة – جرد المخزون",repBy:"جرد بواسطة",repSum:"المنتجات المجرودة: {a} من {b}",repDiff:"الفروقات: {n} منتجات، {u} وحدة، {v} بسعر الشراء",repDiffU:"الفروقات: {n} منتجات، {u} وحدة",repVal:"قيمة المخزون: {c} بسعر الشراء، {s} بسعر البيع",repSys:"النظام {a}، المجرود {b}"}
+};
+
+let lang = ls.get("zs_lang") || "fr";
+if(!TX[lang]) lang = "fr";
+const T = (k, v) => { let s = (TX[lang][k] ?? TX.fr[k] ?? k); if(v) for(const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
+const pname = p => (lang === "ar" ? (p.ar || p.fr) : lang === "en" ? (p.en || p.fr) : p.fr) || p.code;
+const sgn = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
+const imgTag = p => { const s = safeImg(p && p.img); return s ? `<img src="${s}" alt="">` : `<span class="ph">${esc(pname(p || {}).charAt(0).toUpperCase())}</span>`; };
+
+// ---------- Firebase: sign-in and the shared product list ----------
+// Products live in Firestore "products" (one document per barcode).
+// Cost prices live apart in "costs", which only managers can read (see firestore.rules).
+// Firestore keeps a copy on the device: changes made offline are queued and sent when the internet is back.
+let F = null, auth = null, fs = null, user = null;
+let P = {}, COSTS = {}, isMgr = false;
+let unsubP = null, unsubC = null, unsubT = null, pending = false, loaded = false;
+// The team: people who open the app with a PIN or badge on a shop device (collection "team")
+let TEAM = {}, teamLoaded = false, actor = null;
+let online = navigator.onLine;
+const did = code => String(code).replace(/[^A-Za-z0-9_-]/g, "_");
+const pref = code => F.doc(fs, "products", did(code));
+const cref = code => F.doc(fs, "costs", did(code));
+const fail = e => { if(e && e.code === "permission-denied") toast(T("saveErr")); };
+const mgrKey = () => "zs_mgr_" + (user ? user.uid : "");
+
+async function getConfig(){
+  // On Firebase Hosting the project settings are served automatically; config.js is the fallback
+  try {
+    const r = await fetch("/__/firebase/init.json", {cache: "no-store"});
+    if(r.ok){ const c = await r.json(); if(c && c.apiKey) return c; }
+  } catch(e) {}
+  const c = window.ZITOUNA_FIREBASE;
+  return c && c.apiKey ? c : null;
+}
+async function boot(){
+  const cfg = await getConfig();
+  if(!cfg){ loginMsg(T("noConfig")); return; }
+  try {
+    const [a, b, c] = await Promise.all([import(FB + "firebase-app.js"), import(FB + "firebase-auth.js"), import(FB + "firebase-firestore.js")]);
+    F = {...a, ...b, ...c};
+  } catch(e) { loginMsg(T("loadErr")); return; }
+  const app = F.initializeApp(cfg);
+  auth = F.getAuth(app);
+  try {
+    fs = F.initializeFirestore(app, {localCache: F.persistentLocalCache({tabManager: F.persistentMultipleTabManager()}), ignoreUndefinedProperties: true});
+  } catch(e) {
+    fs = F.initializeFirestore(app, {ignoreUndefinedProperties: true});
+  }
+  F.onAuthStateChanged(auth, u => {
+    stopData();
+    user = u;
+    if(u){
+      isMgr = ls.get(mgrKey()) === "1";
+      restoreActor();
+      startData();
+      $("#acctTxt").textContent = u.email || "";
+      show(location.hash.slice(1) || "home");
+    } else {
+      actor = null;
+      showLogin();
+    }
+  });
+  $("#lgBtn").disabled = false;
+  loginMsg("");
+}
+function startData(){
+  loaded = false;
+  unsubP = F.onSnapshot(F.collection(fs, "products"), {includeMetadataChanges: true}, snap => {
+    const next = {};
+    snap.docs.forEach(d => { const v = d.data(); if(v && v.code != null) next[v.code] = {...v, cost: COSTS[v.code] || 0}; });
+    P = next;
+    pending = snap.metadata.hasPendingWrites;
+    loaded = loaded || !snap.metadata.fromCache || snap.size > 0;
+    setStatus();
+    render();
+  }, err => { fail(err); });
+  unsubC = F.onSnapshot(F.collection(fs, "costs"), snap => {
+    // A staff account is refused here by the rules; an empty answer from the device cache proves nothing
+    if(snap.metadata.fromCache && snap.empty) return;
+    COSTS = {};
+    snap.docs.forEach(d => { const v = d.data(); if(v && v.code != null) COSTS[v.code] = +v.cost || 0; });
+    Object.values(P).forEach(p => { p.cost = COSTS[p.code] || 0; });
+    if(!isMgr){ isMgr = true; ls.set(mgrKey(), "1"); applyRole(); }
+    render();
+  }, () => { COSTS = {}; isMgr = false; ls.set(mgrKey(), "0"); applyRole(); });
+  unsubT = F.onSnapshot(F.collection(fs, "team"), snap => {
+    const next = {};
+    snap.docs.forEach(d => { const v = d.data(); if(v && v.id && v.active !== false) next[v.id] = v; });
+    TEAM = next;
+    teamLoaded = teamLoaded || !snap.metadata.fromCache || snap.size > 0;
+    if(teamLoaded && actor && !TEAM[actor.id]) lockNow();
+    else if(curView === "lock" && actorOk()) show(location.hash.slice(1) || "home");
+    else if(curView === "lock") lockMsgUpdate();
+    renderTeam();
+    setStatus();
+  }, () => {});
+  applyRole();
+}
+function stopData(){
+  if(unsubP) unsubP();
+  if(unsubC) unsubC();
+  if(unsubT) unsubT();
+  unsubP = unsubC = unsubT = null;
+  P = {}; COSTS = {}; TEAM = {}; teamLoaded = false; isMgr = false; pending = false;
+}
+// Name saved with each change: the person who unlocked the device, or the manager's own name
+const whoName = () => actor ? actor.name : (isMgr ? (ls.get("zs_who") || (user && user.email ? user.email.split("@")[0] : "")) : "");
+function put(p){
+  p = {...p, changedAt: Date.now()};
+  const cost = p.cost, o = {...p};
+  delete o.cost;
+  P[p.code] = p;
+  F.setDoc(pref(p.code), o).catch(fail);
+  if(isMgr && cost != null && cost !== (COSTS[p.code] || 0)){
+    COSTS[p.code] = cost;
+    F.setDoc(cref(p.code), {code: p.code, cost}).catch(fail);
+  }
+  render();
+}
+// Adds to a number on the server, so moves made offline on two phones both count
+function bump(code, field, delta, extra){
+  const p = P[code]; if(!p) return;
+  const at = Date.now();
+  P[code] = {...p, ...extra, [field]: (p[field] || 0) + delta, changedAt: at};
+  F.updateDoc(pref(code), {...extra, [field]: F.increment(delta), changedAt: at}).catch(fail);
+  render();
+}
+function del(code){
+  delete P[code];
+  F.deleteDoc(pref(code)).catch(fail);
+  if(isMgr){ delete COSTS[code]; F.deleteDoc(cref(code)).catch(fail); }
+  render();
+}
+const list = () => Object.values(P).sort((a, b) => pname(a).localeCompare(pname(b)));
+
+function setStatus(){
+  let txt, cls = "";
+  if(!online){ txt = T("offline") + (pending ? " · " + T("willSend") : ""); cls = "off"; }
+  else if(!loaded){ txt = T("syncLoad"); cls = "wait"; }
+  else if(pending){ txt = T("syncSend"); cls = "wait"; }
+  else txt = T("syncOk");
+  $("#status").textContent = txt + (isMgr ? " · " + T("mgr") : "");
+  $("#dot").className = "dot " + cls;
+  $("#opRow").hidden = !actor;
+  if(actor) $("#opName").textContent = actor.name;
+}
+function applyRole(){
+  $$(".mo").forEach(el => { el.hidden = !isMgr; });
+  setStatus();
+  // A manager's own device doesn't need the PIN screen
+  if(isMgr && curView === "lock") show(location.hash.slice(1) || "home");
+  else if(!isMgr && user && curView !== "login" && curView !== "lock" && !actorOk()) showLock();
+  renderTeam();
+}
+window.addEventListener("online", () => { online = true; setStatus(); if(user) toast(T("backOnline")); });
+window.addEventListener("offline", () => { online = false; setStatus(); if(user) toast(T("wentOffline")); });
+
+// ---------- Sign-in screen ----------
+function loginMsg(m){ $("#lgMsg").textContent = m; }
+function showLogin(){
+  [...VIEWS, "lock"].forEach(x => { const el = $("#v-" + x); if(el) el.hidden = true; });
+  curView = "login";
+  $("#v-login").hidden = false;
+  $("#lgPass").value = "";
+}
+$("#lgForm").onsubmit = async e => {
+  e.preventDefault();
+  if(!auth) return;
+  const email = $("#lgEmail").value.trim(), pw = $("#lgPass").value;
+  $("#lgErr").textContent = "";
+  if(!email || !pw) return;
+  $("#lgBtn").disabled = true;
+  try { await F.signInWithEmailAndPassword(auth, email, pw); }
+  catch(err) { $("#lgErr").textContent = T(err && err.code === "auth/network-request-failed" ? "needNet" : "loginErr"); }
+  $("#lgBtn").disabled = false;
+};
+$("#outBtn").onclick = async () => {
+  if(!(await ask(T(pending ? "logoutAsk" : "logoutAskOk")))) return;
+  try { await F.signOut(auth); } catch(e) {}
+};
+
+// ---------- Screens ----------
+const VIEWS = ["home", "scan", "add", "update", "products", "count", "setup"];
+let curView = "home", sel = null, editCode = null, newCode = "";
+function go(v){ const h = v === "home" ? "" : v; if(location.hash.slice(1) === h) show(v); else location.hash = h; }
+function show(v){
+  if(!user){ showLogin(); return; }
+  if(!isMgr && !actorOk()){ showLock(); return; }
+  if(!VIEWS.includes(v)) v = "home";
+  curView = v;
+  $("#v-login").hidden = true;
+  $("#v-lock").hidden = true;
+  VIEWS.forEach(x => { $("#v-" + x).hidden = x !== v; });
+  window.scrollTo(0, 0);
+  if(v === "add") openAdd();
+  if(v === "update") openUpdate(sel);
+  if(v === "scan"){ $("#scanRes").hidden = true; if(fine) $("#v-scan .codeIn").focus(); }
+  if(v === "count" && fine) $("#v-count .codeIn").focus();
+  setStatus();
+  render();
+}
+window.addEventListener("hashchange", () => show(location.hash.slice(1) || "home"));
+$$("[data-go]").forEach(b => b.onclick = () => {
+  if(b.dataset.go === "add"){ editCode = null; newCode = ""; }
+  if(b.dataset.go === "update") sel = null;
+  go(b.dataset.go);
+});
+$$("[data-back]").forEach(b => b.onclick = () => { if(history.length > 1 && location.hash) history.back(); else go("home"); });
+
+// ---------- Rendering ----------
+function applyText(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $$("[data-t]").forEach(el => { el.textContent = T(el.dataset.t); });
+  $$("[data-tp]").forEach(el => { el.placeholder = T(el.dataset.tp); });
+  $$("[data-ta]").forEach(el => { el.setAttribute("aria-label", T(el.dataset.ta)); });
+  $$("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  $("#aCat").innerHTML = CATS.map(c => `<option value="${c.id}">${esc(c[lang] || c.en)}</option>`).join("");
+  fillLockMin();
+  renderTeam();
+  if(curView === "lock") lockMsgUpdate();
+  setStatus();
+}
+function totals(){
+  let cost = 0, sale = 0, units = 0, low = 0, noCost = 0;
+  Object.values(P).forEach(p => {
+    const s = Math.max(0, p.stock || 0);
+    units += s; sale += s * (p.price || 0);
+    if(p.cost) cost += s * p.cost; else noCost++;
+    if((p.stock || 0) <= LOW) low++;
+  });
+  return {cost, sale, units, low, noCost};
+}
+function counts(){
+  const c = Object.values(P).filter(p => p.counted != null);
+  const d = c.filter(p => p.counted !== (p.stock || 0));
+  return {c, d, units: d.reduce((a, p) => a + p.counted - (p.stock || 0), 0), value: d.reduce((a, p) => a + (p.counted - (p.stock || 0)) * (p.cost || 0), 0)};
+}
+const match = (p, q) => !q || [p.code, p.fr, p.ar, p.en].some(x => String(x || "").toLowerCase().includes(q));
+function item(p, right, note){
+  return `<button class="pitem" data-c="${esc(p.code)}">${imgTag(p)}<span><b>${esc(pname(p))}</b><small>${esc(p.code)} · ${money(p.price)}</small>${note ? `<small class="note">📝 ${esc(note)}</small>` : ""}</span>${right}</button>`;
+}
+const stockCell = p => `<span class="st ${(p.stock || 0) <= LOW ? "low" : ""}">${p.stock || 0}<small>${esc(T("cur"))}</small></span>`;
+let lf = "all", cf = "todo";
+function render(){
+  if(!user) return;
+  const t = totals(), all = list(), k = counts();
+  $("#vCost").textContent = money(t.cost);
+  $("#vSale").textContent = money(t.sale);
+  $("#noCost").textContent = t.noCost ? T("noCost", {n: t.noCost}) : "";
+  $("#countSub").textContent = all.length ? T("countSub", {a: k.c.length, b: all.length}) : "";
+
+  if(curView === "products"){
+    const q = $("#q").value.trim().toLowerCase();
+    let rows = all.filter(p => match(p, q));
+    if(lf === "low") rows = rows.filter(p => (p.stock || 0) <= LOW);
+    if(lf === "nophoto") rows = rows.filter(p => !safeImg(p.img));
+    $("#sumTxt").textContent = T("sum", {n: all.length, u: t.units, l: t.low});
+    $("#rows").innerHTML = all.length ? (rows.slice(0, 300).map(p => item(p, stockCell(p))).join("") || `<div class="empty">${esc(T("noMatch"))}</div>`) : `<div class="empty">${esc(T("empty"))}</div>`;
+  }
+  if(curView === "update" && !$("#updPick").hidden){
+    const q = $("#updQ").value.trim().toLowerCase();
+    const rows = all.filter(p => match(p, q));
+    $("#updList").innerHTML = all.length ? (rows.slice(0, 200).map(p => item(p, stockCell(p))).join("") || `<div class="empty">${esc(T("noMatch"))}</div>`) : `<div class="empty">${esc(T("empty"))}</div>`;
+  }
+  if(curView === "count"){
+    $("#progBar").style.width = all.length ? (k.c.length / all.length * 100) + "%" : "0";
+    $("#progT").textContent = T("progress", {a: k.c.length, b: all.length});
+    $("#rCounted").textContent = k.c.length + " / " + all.length;
+    $("#rDiffs").textContent = k.d.length;
+    $("#rUnits").textContent = sgn(k.units) || "0";
+    $("#rValue").textContent = (k.value < 0 ? "−" : k.value > 0 ? "+" : "") + money(Math.abs(k.value));
+    $("#rValue").className = k.value < 0 ? "warn" : "";
+    $("#applyBtn").disabled = !k.c.length;
+    $("#clearBtn").disabled = !Object.values(P).some(p => p.counted != null || p.countNote);
+    const q = $("#cq").value.trim().toLowerCase();
+    let rows = all.filter(p => match(p, q));
+    if(cf === "todo") rows = rows.filter(p => p.counted == null);
+    if(cf === "diff") rows = rows.filter(p => p.counted != null && p.counted !== (p.stock || 0));
+    if(cf === "done") rows = rows.filter(p => p.counted != null);
+    $("#cRows").innerHTML = all.length ? (rows.slice(0, 300).map(p => {
+      const s = p.stock || 0;
+      let r = `<span class="st">${s}<small>${esc(T("cur"))}</small></span>`;
+      if(p.counted != null){ const d = p.counted - s; r = `<span class="st">${p.counted} <span class="d ${d < 0 ? "m" : "p"}">${d ? sgn(d) : "✓"}</span><small>${s} → ${p.counted}</small></span>`; }
+      return item(p, r, p.countNote);
+    }).join("") || `<div class="empty">${esc(T("noMatch"))}</div>`) : `<div class="empty">${esc(T("empty"))}</div>`;
+  }
+  if(curView === "update" && sel && P[sel] && !$("#updForm").hidden) updPreview();
+}
+
+// ---------- Barcode reading (photo) ----------
+let zxing = null;
+function loadScript(src, name){
+  return new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => window[name] ? ok(window[name]) : no();
+    s.onerror = no;
+    document.body.appendChild(s);
+  });
+}
+function loadZX(){
+  if(!zxing) zxing = loadScript("https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js", "ZXing").catch(e => { zxing = null; throw e; });
+  return zxing;
+}
+function loadImg(file){
+  return new Promise((ok, no) => { const url = URL.createObjectURL(file); const img = new Image(); img.onload = () => ok({img, url}); img.onerror = () => { URL.revokeObjectURL(url); no(); }; img.src = url; });
+}
+async function decodePhoto(file){
+  let L;
+  try { L = await loadImg(file); } catch(e) { return null; }
+  try {
+    const img = L.img, sc = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(img.naturalWidth * sc); cv.height = Math.round(img.naturalHeight * sc);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    if("BarcodeDetector" in window){
+      try { const r = await new window.BarcodeDetector().detect(cv); if(r && r[0]) return r[0].rawValue; } catch(e) {}
+    }
+    let Z;
+    try { Z = await loadZX(); } catch(e) { toast(T("libErr")); return null; }
+    const Fm = Z.BarcodeFormat, hints = new Map();
+    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Fm.EAN_13, Fm.EAN_8, Fm.UPC_A, Fm.UPC_E, Fm.CODE_128, Fm.CODE_39, Fm.ITF, Fm.QR_CODE]);
+    hints.set(Z.DecodeHintType.TRY_HARDER, true);
+    try { const r = await new Z.BrowserMultiFormatReader(hints).decodeFromImageUrl(cv.toDataURL("image/jpeg", 0.92)); return r ? r.getText() : null; }
+    catch(e) { return null; }
+  } finally { URL.revokeObjectURL(L.url); }
+}
+async function readPhoto(input){
+  const f = input.files && input.files[0];
+  input.value = "";
+  if(!f) return null;
+  toast(T("reading"));
+  const code = await decodePhoto(f);
+  if(!code) toast(T("notFound"));
+  return code;
+}
+
+// ---------- Barcode drawing ----------
+let jb = null;
+function loadJB(){
+  if(!jb) jb = loadScript("https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js", "JsBarcode").catch(e => { jb = null; throw e; });
+  return jb;
+}
+async function drawBar(svg, raw){
+  const code = String(raw || "").trim();
+  svg.dataset.code = code;
+  if(!code){ svg.hidden = true; return; }
+  let J;
+  try { J = await loadJB(); } catch(e) { svg.hidden = true; return; }
+  if(svg.dataset.code !== code) return;
+  const d = /^\d+$/.test(code) ? code.length : 0;
+  const tries = (d === 13 ? ["EAN13"] : d === 8 ? ["EAN8"] : d === 12 ? ["UPC"] : []).concat("CODE128");
+  for(const format of tries){
+    let good = false;
+    try { J(svg, code, {format, height: 64, width: 2, fontSize: 16, margin: 8, background: "#ffffff", lineColor: "#000000", valid: v => { good = v; }}); } catch(e) { good = false; }
+    if(good){
+      const w = parseFloat(svg.getAttribute("width")), h = parseFloat(svg.getAttribute("height"));
+      if(w && h) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.hidden = false;
+      return;
+    }
+  }
+  svg.hidden = true;
+}
+
+// What a scanned code does depends on the screen it was scanned on
+function handleCode(raw, where){
+  const code = String(raw || "").trim();
+  if(!code) return;
+  const p = P[code];
+  if(where === "update"){
+    if(p){ sel = code; openUpdate(code); } else { newCode = code; editCode = null; go("add"); }
+    return;
+  }
+  if(where === "count"){
+    if(!p){ newCode = code; editCode = null; go("add"); return; }
+    if($("#quick").checked){
+      bump(code, "counted", 1, {countBy: whoName(), countAt: Date.now()});
+      toast(T("plus1", {x: pname(p), n: P[code].counted}));
+    } else openCount(p);
+    return;
+  }
+  showResult(code);
+}
+$$(".codeForm").forEach(f => f.onsubmit = e => {
+  e.preventDefault();
+  const i = f.querySelector(".codeIn"), v = i.value; i.value = "";
+  handleCode(v, curView);
+});
+$$(".photoIn").forEach(i => i.onchange = async () => { const c = await readPhoto(i); if(c) handleCode(c, curView); });
+
+function showResult(code){
+  const p = P[code], r = $("#scanRes");
+  r.hidden = false;
+  if(!p){
+    r.innerHTML = `<div class="flag no">${esc(T("unknownP"))}</div><h3>${esc(code)}</h3>
+      <svg id="sBar" class="bc" hidden aria-hidden="true"></svg>
+      <div class="btns" style="margin-top:14px"><button class="go full" data-act="new">+ ${esc(T("addThis"))}</button><button class="full" data-act="x">${esc(T("cancel"))}</button></div>`;
+  } else {
+    const s = p.stock || 0;
+    r.innerHTML = `<div class="flag"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3f8f2c"/><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>${esc(T("found"))}</div>
+      ${safeImg(p.img) ? `<img class="thumb" src="${safeImg(p.img)}" alt="">` : ""}
+      <h3>${esc(pname(p))}</h3><div class="pr">${esc(T("priceL", {p: money(p.price)}))}</div>
+      <svg id="sBar" class="bc" hidden aria-hidden="true"></svg>
+      <div class="stockline">${esc(T("cur"))} : <b class="${s <= LOW ? "low" : ""}">${s}</b></div>
+      <div class="btns"><button class="btn-b" data-act="upd">${esc(T("modStock"))}</button><button data-act="x">✕ ${esc(T("cancel"))}</button>
+      <button class="btn-t full" data-act="cnt">${esc(T("countIt"))}</button></div>`;
+  }
+  drawBar($("#sBar"), code);
+  r.onclick = e => {
+    const a = e.target.closest("[data-act]");
+    if(!a) return;
+    const act = a.dataset.act;
+    if(act === "x"){ r.hidden = true; if(fine) $("#v-scan .codeIn").focus(); }
+    if(act === "new"){ newCode = code; editCode = null; go("add"); }
+    if(act === "upd"){ sel = code; go("update"); }
+    if(act === "cnt" && P[code]){ openCount(P[code]); }
+  };
+  r.scrollIntoView({block:"nearest"});
+}
+
+// ---------- Add / edit product ----------
+let photoData = "";
+function openAdd(){
+  const p = editCode ? P[editCode] : null;
+  $("#addTitle").textContent = T(p ? "hEdit" : "hAdd");
+  $("#addBtn").textContent = T(p ? "saveBtn" : "addBtn");
+  $("#addErr").textContent = "";
+  $("#aCode").value = p ? p.code : newCode;
+  $("#aCode").disabled = !!p;
+  $("#genBtn").hidden = !!p;
+  $("#aFr").value = p ? p.fr || "" : "";
+  $("#aAr").value = p ? p.ar || "" : "";
+  $("#aEn").value = p ? p.en || "" : "";
+  $("#aCat").value = p ? p.cat || "other" : "other";
+  $("#aPrice").value = p ? fromM(p.price) : "";
+  $("#aCost").value = p ? fromM(p.cost) : "";
+  $("#aStock").value = "";
+  $("#initWrap").hidden = !!p;
+  $("#delBtn").hidden = !p;
+  setPhoto(p ? safeImg(p.img) : "");
+  drawBar($("#aBar"), $("#aCode").value);
+  if(fine) setTimeout(() => $("#aFr").focus(), 50);
+}
+function setPhoto(src){
+  photoData = src;
+  $("#photoImg").hidden = !src;
+  if(src) $("#photoImg").src = src; else $("#photoImg").removeAttribute("src");
+  $("#photoBox").classList.toggle("has", !!src);
+}
+// Product photos are shrunk to a small JPEG so they sync quickly
+$("#prodPhoto").onchange = async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!f) return;
+  let L;
+  try { L = await loadImg(f); } catch(err) { return; }
+  const img = L.img, size = 260, sc = size / Math.min(img.naturalWidth, img.naturalHeight);
+  const cv = document.createElement("canvas"); cv.width = cv.height = size;
+  cv.getContext("2d").drawImage(img, (size - img.naturalWidth * sc) / 2, (size - img.naturalHeight * sc) / 2, img.naturalWidth * sc, img.naturalHeight * sc);
+  URL.revokeObjectURL(L.url);
+  setPhoto(cv.toDataURL("image/jpeg", 0.72));
+};
+$("#aCodePhoto").onchange = async e => { const c = await readPhoto(e.target); if(c){ $("#aCode").value = c; drawBar($("#aBar"), c); } };
+$("#aCode").oninput = () => drawBar($("#aBar"), $("#aCode").value);
+$("#genBtn").onclick = () => {
+  // In-store codes start with 200, which shop barcodes never use
+  const n = Math.max(20000000, ...Object.keys(P).map(c => /^200\d{5}$/.test(c) ? parseInt(c, 10) : 0)) + 1;
+  $("#aCode").value = String(n);
+  drawBar($("#aBar"), String(n));
+};
+$("#addForm").onsubmit = e => {
+  e.preventDefault();
+  const err = m => { $("#addErr").textContent = T(m); };
+  const p = editCode ? P[editCode] : null;
+  const fr = $("#aFr").value.trim(), price = toM($("#aPrice").value);
+  const costIn = $("#aCost").value.trim();
+  const cost = isMgr ? (costIn ? toM(costIn) : 0) : undefined;
+  if(!fr) return err("errName");
+  if(!(price >= 0)) return err("errPrice");
+  if(isMgr && !(cost >= 0)) return err("errPrice");
+  const base = {fr, ar: $("#aAr").value.trim(), en: $("#aEn").value.trim(), cat: $("#aCat").value, price, img: photoData};
+  if(isMgr) base.cost = cost;
+  if(p){
+    put({...p, ...base});
+    toast(T("saved"));
+    history.back();
+    return;
+  }
+  const code = $("#aCode").value.trim();
+  const st = parseInt($("#aStock").value, 10);
+  if(!code) return err("errCode");
+  if(P[code]) return err("errDup");
+  if(!(st >= 0)) return err("errQty");
+  put({code, ...base, stock: st, counted: null, addedBy: whoName(), addedAt: Date.now()});
+  toast(T("added"));
+  sel = code;
+  newCode = "";
+  location.replace("#update");
+};
+$("#delBtn").onclick = async () => {
+  const p = editCode && P[editCode];
+  if(!p || !(await ask(T("delAsk", {x: pname(p)})))) return;
+  del(p.code); sel = null; editCode = null; go("home");
+};
+
+// ---------- Update stock ----------
+let op = "add";
+function openUpdate(code){
+  const p = code && P[code];
+  $("#updPick").hidden = !!p;
+  $("#updForm").hidden = !p;
+  $("#updErr").textContent = "";
+  if(!p){ $("#updQ").value = ""; render(); return; }
+  drawBar($("#uBar"), p.code);
+  $("#uImg").innerHTML = imgTag(p);
+  $("#uName").textContent = pname(p);
+  $("#uPrice").textContent = T("priceL", {p: money(p.price)});
+  $("#uQty").value = "";
+  $("#uCost").value = "";
+  setOp("add");
+  if(fine) setTimeout(() => $("#uQty").focus(), 50);
+}
+function setOp(o){
+  op = o;
+  $$("[data-op]").forEach(b => b.classList.toggle("on", b.dataset.op === o));
+  $("#uQtyL").textContent = T(o === "add" ? "qAdd" : "qRem");
+  $("#uCostWrap").hidden = !isMgr || o !== "add";
+  updPreview();
+}
+function updPreview(){
+  const p = P[sel]; if(!p) return;
+  const q = parseInt($("#uQty").value, 10) || 0;
+  const n = (p.stock || 0) + (op === "add" ? q : -q);
+  $("#uCur").textContent = p.stock || 0;
+  $("#uNew").textContent = n;
+  $("#uNew").className = n < 0 ? "neg" : "";
+}
+$$("[data-op]").forEach(b => b.onclick = () => setOp(b.dataset.op));
+$("#uQty").oninput = updPreview;
+$$("[data-s]").forEach(b => b.onclick = () => { $("#uQty").value = (parseInt($("#uQty").value, 10) || 0) + parseInt(b.dataset.s, 10); updPreview(); });
+$("#uEdit").onclick = () => { editCode = sel; go("add"); };
+$("#updList").onclick = e => { const r = e.target.closest("[data-c]"); if(r){ sel = r.dataset.c; openUpdate(sel); } };
+$("#updQ").oninput = render;
+$("#updForm").onsubmit = e => {
+  e.preventDefault();
+  const p = P[sel]; if(!p) return;
+  const q = parseInt($("#uQty").value, 10);
+  if(!(q > 0)){ $("#updErr").textContent = T("errQty"); return; }
+  const s = p.stock || 0, delta = op === "add" ? q : -q, n = s + delta;
+  if(n < 0){ $("#updErr").textContent = T("errNeg"); return; }
+  const nc = isMgr && op === "add" ? toM($("#uCost").value) : 0;
+  // Average cost when a delivery comes in at a new price
+  if(nc > 0){
+    const cost = Math.round(((p.cost || nc) * Math.max(0, s) + nc * q) / (Math.max(0, s) + q));
+    COSTS[p.code] = cost;
+    F.setDoc(cref(p.code), {code: p.code, cost}).catch(fail);
+  }
+  bump(sel, "stock", delta, {lastMove: {op, qty: q, by: whoName(), at: Date.now()}});
+  toast(T("updated") + " : " + n);
+  openUpdate(sel);
+};
+
+// ---------- Products list ----------
+$("#q").oninput = render;
+$$("[data-f]").forEach(b => b.onclick = () => { lf = b.dataset.f; $$("[data-f]").forEach(x => x.classList.toggle("on", x === b)); render(); });
+$("#rows").onclick = e => { const r = e.target.closest("[data-c]"); if(r){ sel = r.dataset.c; go("update"); } };
+
+// ---------- Count ----------
+let cCode = null;
+function openCount(p){
+  cCode = p.code;
+  $("#cName").textContent = pname(p);
+  $("#cSys").textContent = T("inSys", {n: p.stock || 0});
+  $("#cQty").value = p.counted != null ? p.counted : "";
+  $("#cNote").value = p.countNote || "";
+  $("#cErr").textContent = "";
+  $("#cSheet").hidden = false;
+  if(fine) setTimeout(() => $("#cQty").focus(), 50);
+}
+function closeCount(){ $("#cSheet").hidden = true; cCode = null; }
+$("#cCancel").onclick = closeCount;
+$("#cSheet").onclick = e => { if(e.target.id === "cSheet") closeCount(); };
+$$("[data-cs]").forEach(b => b.onclick = () => { $("#cQty").value = Math.max(0, (parseInt($("#cQty").value, 10) || 0) + parseInt(b.dataset.cs, 10)); });
+$("#cForm").onsubmit = e => {
+  e.preventDefault();
+  const p = P[cCode]; if(!p) return closeCount();
+  const raw = $("#cQty").value.trim(), q = raw === "" ? null : parseInt(raw, 10);
+  if(q != null && !(q >= 0)){ $("#cErr").textContent = T("errQty"); return; }
+  const upd = {counted: q, countNote: $("#cNote").value.trim().slice(0, 300), countBy: q == null ? "" : whoName(), countAt: q == null ? 0 : Date.now(), changedAt: Date.now()};
+  P[cCode] = {...p, ...upd};
+  F.updateDoc(pref(cCode), upd).catch(fail);
+  render();
+  toast(T("saved"));
+  closeCount();
+};
+$("#cRows").onclick = e => { const r = e.target.closest("[data-c]"); if(r && P[r.dataset.c]) openCount(P[r.dataset.c]); };
+$("#cq").oninput = render;
+$$("[data-cf]").forEach(b => b.onclick = () => { cf = b.dataset.cf; $$("[data-cf]").forEach(x => x.classList.toggle("on", x === b)); render(); });
+$("#applyBtn").onclick = async () => {
+  const c = counts().c;
+  if(!c.length || !(await ask(T("applyAsk", {n: c.length})))) return;
+  const who = whoName(), at = Date.now();
+  c.forEach(p => {
+    const upd = {stock: p.counted, counted: null, countNote: "", changedAt: at, lastCheck: {from: p.stock || 0, to: p.counted, by: p.countBy || who, note: p.countNote || "", at}};
+    P[p.code] = {...p, ...upd};
+    F.updateDoc(pref(p.code), upd).catch(fail);
+  });
+  render();
+  toast(T("applied"));
+};
+$("#clearBtn").onclick = async () => {
+  const c = Object.values(P).filter(p => p.counted != null || p.countNote);
+  if(!c.length || !(await ask(T("clearAsk")))) return;
+  c.forEach(p => {
+    const upd = {counted: null, countNote: "", countBy: "", countAt: 0, changedAt: Date.now()};
+    P[p.code] = {...p, ...upd};
+    F.updateDoc(pref(p.code), upd).catch(fail);
+  });
+  render();
+  toast(T("cleared"));
+};
+function reportText(){
+  const k = counts(), t = totals(), all = list(), who = whoName();
+  const when = new Date().toLocaleString(lang === "ar" ? "ar-TN" : lang === "fr" ? "fr-FR" : "en-GB", {dateStyle:"medium", timeStyle:"short"});
+  const out = [T("repHead"), when];
+  if(who) out.push(T("repBy") + ": " + who);
+  out.push("", T("repSum", {a: k.c.length, b: all.length}),
+    isMgr ? T("repDiff", {n: k.d.length, u: sgn(k.units) || "0", v: (k.value < 0 ? "−" : "") + money(Math.abs(k.value))}) : T("repDiffU", {n: k.d.length, u: sgn(k.units) || "0"}), "");
+  k.d.forEach(p => out.push("• " + pname(p) + " (" + p.code + "): " + T("repSys", {a: p.stock || 0, b: p.counted}) + " → " + sgn(p.counted - (p.stock || 0))));
+  const noted = all.filter(p => p.countNote);
+  if(noted.length){ out.push("", T("repNotes") + ":"); noted.forEach(p => out.push("• " + pname(p) + " (" + p.code + "): " + p.countNote)); }
+  if(isMgr) out.push("", T("repVal", {c: money(t.cost), s: money(t.sale)}));
+  return out.join("\n");
+}
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); toast(T("copied")); }
+  catch(e) { const o = $("#outTxt"); o.hidden = false; o.value = text; o.focus(); o.select(); toast(T("copyFail")); }
+}
+$("#copyRep").onclick = () => copy(reportText());
+
+// ---------- Settings: language, name, sync file ----------
+$$("[data-l]").forEach(b => b.onclick = () => { lang = b.dataset.l; ls.set("zs_lang", lang); applyText(); render(); });
+$("#who").value = ls.get("zs_who") || "";
+$("#who").oninput = e => ls.set("zs_who", e.target.value);
+function syncData(){
+  // Same shape as the POS backup: products in POS format plus a stock map by barcode (photos stay in this app)
+  const all = list(), stock = {}, counted = {}, notes = {};
+  all.forEach(p => { stock[p.code] = p.stock || 0; if(p.counted != null) counted[p.code] = p.counted; if(p.countNote) notes[p.code] = p.countNote; });
+  return {format: "zitouna-stock-sync", version: 1, exportedAt: new Date().toISOString(), by: whoName(),
+    products: all.map(p => ({code: p.code, cat: p.cat || "other", fr: p.fr, ar: p.ar || "", en: p.en || "", price: p.price || 0,
+      cost: isMgr ? p.cost || 0 : undefined, ic: (CATS.find(c => c.id === p.cat) || CATS[1]).ic})),
+    stock, counted, notes};
+}
+$("#copySync").onclick = () => copy(JSON.stringify(syncData()));
+$("#dlBtn").onclick = async () => {
+  const d = new Date(), stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const name = "zitouna_stock_" + stamp + ".json";
+  const file = new File([JSON.stringify(syncData(), null, 1)], name, {type: "application/json"});
+  // Phones open the share sheet (WhatsApp, email…); computers download the file
+  if(navigator.canShare && navigator.canShare({files: [file]})){
+    try { await navigator.share({files: [file], title: name}); return; }
+    catch(e) { if(e && e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(file); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+};
+async function importData(text){
+  let d = null;
+  try { d = JSON.parse(text); } catch(e) {}
+  if(!d || !Array.isArray(d.products)){ toast(T("impErr")); return false; }
+  const prods = d.products.filter(p => p && p.code != null && p.fr);
+  if(!prods.length){ toast(T("impErr")); return false; }
+  if(!(await ask(T("impAsk", {n: prods.length})))) return false;
+  const st = d.stock || {};
+  prods.forEach(x => {
+    const code = String(x.code), old = P[code] || {counted: null};
+    const np = {...old, code, cat: x.cat || "other", fr: String(x.fr), ar: String(x.ar || ""), en: String(x.en || ""),
+      price: +x.price || 0, stock: st[code] != null ? +st[code] || 0 : (old.stock || 0)};
+    if(safeImg(x.img)) np.img = x.img;
+    if(isMgr) np.cost = +x.cost || old.cost || 0; else delete np.cost;
+    put(np);
+  });
+  toast(T("imported", {n: prods.length}));
+  return true;
+}
+$("#impFile").onchange = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if(f) importData(await f.text()); };
+$("#impBtn").onclick = async () => { const v = $("#paste").value.trim(); if(v && await importData(v)) $("#paste").value = ""; };
+
+// ---------- Who are you? (PIN or badge) ----------
+// The shop device stays signed in with the shop account; each person unlocks it with a PIN or badge.
+// PINs and badges are stored only as fingerprints (SHA-256), and are checked on the device, so it works offline.
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+async function sha(text){ return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))); }
+const pinHash = (salt, pin) => sha("zitouna-pin|" + salt + "|" + pin);
+const badgeHash = token => sha("zitouna-badge|" + String(token).trim().toUpperCase());
+const randId = (n, chars) => [...crypto.getRandomValues(new Uint8Array(n))].map(x => chars[x % chars.length]).join("");
+const AZ = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+// Until the team list has loaded (offline start), the person who unlocked last stays in
+const actorOk = () => !!(actor && (!teamLoaded || TEAM[actor.id]));
+function lockMin(){ const v = parseInt(ls.get("zs_lockmin") ?? "5", 10); return isFinite(v) ? v : 5; }
+let lastAct = Date.now();
+function saveActor(){ ls.set("zs_actor", actor ? JSON.stringify({...actor, last: lastAct}) : ""); }
+function restoreActor(){
+  actor = null;
+  try {
+    const a = JSON.parse(ls.get("zs_actor") || "null");
+    if(a && user && a.uid === user.uid && (lockMin() === 0 || Date.now() - (a.last || 0) < lockMin() * 60000)) actor = {id: a.id, name: a.name, uid: a.uid};
+  } catch(e) {}
+  if(actor) lastAct = Date.now();
+}
+function lockNow(){
+  actor = null;
+  saveActor();
+  ["#cSheet", "#pinSheet", "#badgeSheet"].forEach(s => { $(s).hidden = true; });
+  if(user && !isMgr) showLock(); else setStatus();
+}
+let pinBuf = "", fails = 0, waitUntil = 0, scanBuf = "", scanAt = 0;
+function showLock(){
+  VIEWS.forEach(x => { $("#v-" + x).hidden = true; });
+  $("#v-login").hidden = true;
+  $("#v-lock").hidden = false;
+  curView = "lock";
+  pinBuf = ""; drawDots();
+  $("#lockErr").textContent = ""; $("#badgeIn").value = "";
+  lockMsgUpdate();
+  if(fine) setTimeout(() => $("#badgeIn").focus(), 50);
+}
+function lockMsgUpdate(){ $("#lockMsg").textContent = teamLoaded && !Object.keys(TEAM).length ? T("noTeam") : ""; }
+function drawDots(){ $$("#pinDots i").forEach((d, i) => d.classList.toggle("on", i < pinBuf.length)); }
+function lockErr(msg){ $("#lockErr").textContent = msg; const d = $("#pinDots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake"); }
+function blocked(){ const s = Math.ceil((waitUntil - Date.now()) / 1000); if(s > 0){ lockErr(T("tooMany", {s})); return true; } return false; }
+function failed(msg){ fails++; if(fails >= 5){ fails = 0; waitUntil = Date.now() + 30000; blocked(); } else lockErr(msg); }
+function enter(m){
+  fails = 0; lastAct = Date.now();
+  actor = {id: m.id, name: m.name, uid: user.uid};
+  saveActor();
+  toast(T("hello", {n: m.name}));
+  go("home");
+}
+async function tryPin(pin){
+  if(blocked()) return;
+  for(const m of Object.values(TEAM)){
+    if(m.pinHash && m.salt && await pinHash(m.salt, pin) === m.pinHash) return enter(m);
+  }
+  failed(T("pinWrong"));
+}
+async function tryBadge(token){
+  token = String(token || "").trim();
+  if(!token || blocked()) return;
+  const h = await badgeHash(token);
+  const m = Object.values(TEAM).find(x => x.badgeHash && x.badgeHash === h);
+  if(m) enter(m); else failed(T("badgeWrong"));
+}
+function key(k){
+  if(curView !== "lock") return;
+  $("#lockErr").textContent = "";
+  if(k === "del") pinBuf = pinBuf.slice(0, -1);
+  else if(pinBuf.length < 4) pinBuf += k;
+  drawDots();
+  if(pinBuf.length === 4){ const p = pinBuf; pinBuf = ""; setTimeout(drawDots, 200); tryPin(p); }
+}
+$("#pinPad").onclick = e => { const b = e.target.closest("[data-k]"); if(b) key(b.dataset.k); };
+// Typing on a keyboard, or a USB/Bluetooth scanner reading a badge (badges start with letters)
+document.addEventListener("keydown", e => {
+  if(curView !== "lock" || document.activeElement === $("#badgeIn")) return;
+  const now = Date.now();
+  if(now - scanAt > 1000) scanBuf = "";
+  scanAt = now;
+  if(e.key === "Enter"){ if(scanBuf.length > 4){ pinBuf = ""; drawDots(); tryBadge(scanBuf); } scanBuf = ""; return; }
+  if(e.key.length === 1) scanBuf += e.key;
+  if(/[A-Za-z]/.test(scanBuf)) return;
+  if(/^[0-9]$/.test(e.key)) key(e.key); else if(e.key === "Backspace") key("del");
+});
+$("#badgeForm").onsubmit = e => { e.preventDefault(); const v = $("#badgeIn").value; $("#badgeIn").value = ""; tryBadge(v); };
+$("#badgePhoto").onchange = async e => { const c = await readPhoto(e.target); if(c) tryBadge(c); };
+$("#switchBtn").onclick = lockNow;
+
+// Auto-lock after a few minutes without use (set per device in Settings)
+["pointerdown", "keydown"].forEach(t => document.addEventListener(t, () => { lastAct = Date.now(); }, {passive: true}));
+function idleCheck(){
+  if(!actor) return;
+  const m = lockMin();
+  if(m > 0 && Date.now() - lastAct > m * 60000) lockNow(); else saveActor();
+}
+setInterval(idleCheck, 15000);
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") idleCheck(); });
+function fillLockMin(){
+  const cur = lockMin();
+  $("#lockMin").innerHTML = [2, 5, 15, 30, 0].map(n => `<option value="${n}"${n === cur ? " selected" : ""}>${esc(n ? T("lockAfter", {n}) : T("lockNever"))}</option>`).join("");
+}
+$("#lockMin").onchange = e => ls.set("zs_lockmin", e.target.value);
+
+// ---------- Team (managers) ----------
+const tref = id => F.doc(fs, "team", id);
+async function pinUsed(pin, exceptId){
+  for(const m of Object.values(TEAM)){
+    if(m.id !== exceptId && m.salt && await pinHash(m.salt, pin) === m.pinHash) return true;
+  }
+  return false;
+}
+function renderTeam(){
+  if(!isMgr) return;
+  const ms = Object.values(TEAM).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  $("#teamList").innerHTML = ms.length ? ms.map(m => `<div class="trow"><span><b>${esc(m.name)}</b><small>${esc(T(m.badgeHash ? "hasBadge" : "noBadge"))}</small></span>
+    <button type="button" data-mb="${esc(m.id)}">${esc(T("badge"))}</button><button type="button" data-mp="${esc(m.id)}">${esc(T("pin"))}</button><button type="button" class="warn" data-md="${esc(m.id)}" aria-label="${esc(T("delMem", {n: m.name}))}">✕</button></div>`).join("")
+    : `<p>${esc(T("teamEmpty"))}</p>`;
+}
+$("#teamList").onclick = async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const m = TEAM[b.dataset.mb || b.dataset.mp || b.dataset.md]; if(!m) return;
+  if(b.dataset.mb){
+    if(m.badgeHash && !(await ask(T("badgeAsk", {n: m.name})))) return;
+    const token = "ZS" + randId(10, AZ);
+    F.setDoc(tref(m.id), {...m, badgeHash: await badgeHash(token), changedAt: Date.now()}).catch(fail);
+    showBadge(m.name, token);
+  }
+  if(b.dataset.mp){
+    const pin = await askPin(T("newPin", {n: m.name}), m.id);
+    if(!pin) return;
+    const salt = randId(16, AZ);
+    F.setDoc(tref(m.id), {...m, salt, pinHash: await pinHash(salt, pin), changedAt: Date.now()}).catch(fail);
+    toast(T("pinChanged"));
+  }
+  if(b.dataset.md){
+    if(!(await ask(T("delMem", {n: m.name})))) return;
+    F.deleteDoc(tref(m.id)).catch(fail);
+    toast(T("memRemoved"));
+  }
+};
+$("#memForm").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("#memName").value.trim(), pin = $("#memPin").value.trim();
+  const err = k => { $("#memErr").textContent = T(k); };
+  if(!name) return err("errMemName");
+  if(!/^\d{4}$/.test(pin)) return err("errPin");
+  if(await pinUsed(pin)) return err("errPinUsed");
+  const id = randId(12, "abcdefghijklmnopqrstuvwxyz0123456789"), salt = randId(16, AZ);
+  F.setDoc(tref(id), {id, name, salt, pinHash: await pinHash(salt, pin), badgeHash: "", active: true, createdAt: Date.now()}).catch(fail);
+  $("#memName").value = ""; $("#memPin").value = ""; $("#memErr").textContent = "";
+  toast(T("memAdded", {n: name}));
+};
+let pinDone = null;
+function askPin(title, exceptId){
+  $("#pinT").textContent = title;
+  $("#pinIn").value = ""; $("#pinErr").textContent = "";
+  $("#pinSheet").dataset.except = exceptId || "";
+  $("#pinSheet").hidden = false;
+  setTimeout(() => $("#pinIn").focus(), 50);
+  return new Promise(r => { pinDone = r; });
+}
+const pinFinish = v => { $("#pinSheet").hidden = true; if(pinDone){ pinDone(v); pinDone = null; } };
+$("#pinForm").onsubmit = async e => {
+  e.preventDefault();
+  const v = $("#pinIn").value.trim();
+  if(!/^\d{4}$/.test(v)){ $("#pinErr").textContent = T("errPin"); return; }
+  if(await pinUsed(v, $("#pinSheet").dataset.except)){ $("#pinErr").textContent = T("errPinUsed"); return; }
+  pinFinish(v);
+};
+$("#pinNo").onclick = () => pinFinish(null);
+// The badge code is shown only now, to print; a lost badge is replaced by making a new one
+function showBadge(name, token){
+  $("#badgeName").textContent = name;
+  $("#badgeSheet").hidden = false;
+  drawBar($("#badgeBar"), token);
+}
+$("#badgeClose").onclick = () => { $("#badgeSheet").hidden = true; };
+$("#badgePrint").onclick = () => window.print();
+
+// ---------- Confirm dialog and messages ----------
+let askDone = null;
+function ask(text){ $("#askT").textContent = text; $("#ask").hidden = false; $("#askYes").focus(); return new Promise(r => { askDone = r; }); }
+const finish = v => { $("#ask").hidden = true; if(askDone){ askDone(v); askDone = null; } };
+$("#askYes").onclick = () => finish(true);
+$("#askNo").onclick = () => finish(false);
+let tt = 0;
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); }
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!$("#ask").hidden) finish(false); else if(!$("#cSheet").hidden) closeCount(); } });
+
+// ---------- Start ----------
+applyText();
+showLogin();
+loginMsg(T("loading"));
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+boot();
+// Load the barcode tools early so they are kept for offline use
+setTimeout(() => { loadJB().catch(() => {}); loadZX().catch(() => {}); }, 4000);
+</script>
+</body>
+</html>

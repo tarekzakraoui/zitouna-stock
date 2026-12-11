@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// Who may use the Zitouna stock app.
+// 1. Put the owner's email (and any other manager) in managers().
+// 2. Put the shop account (the one shop phones and tablets sign in with) in staff().
+//    Each person then unlocks the shop devices with their own PIN or badge, set up in the app.
+// Emails must be written in lowercase, exactly as the accounts in Firebase Authentication.
+// Managers see and change cost prices; staff never receive them.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function managers() {
+      return ['owner@example.com'];
+    }
+    function staff() {
+      return ['counter@example.com'];
+    }
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email is string;
+    }
+    function isManager() {
+      return signedIn() && request.auth.token.email.lower() in managers();
+    }
+    function isStaff() {
+      return isManager() || (signedIn() && request.auth.token.email.lower() in staff());
+    }
+
+    // Products and stock: everyone on the team
+    match /products/{id} {
+      allow read, write: if isStaff();
+    }
+
+    // The team's names, PIN and badge fingerprints: read by every shop device, changed by managers only
+    match /team/{id} {
+      allow read: if isStaff();
+      allow write: if isManager();
+    }
+
+    // Cost prices: managers only
+    match /costs/{id} {
+      allow read, write: if isManager();
+    }
+
+    // Nothing else is open
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
