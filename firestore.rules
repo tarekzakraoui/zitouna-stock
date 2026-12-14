@@ -26,9 +26,28 @@ service cloud.firestore {
       return isManager() || (signedIn() && request.auth.token.email.lower() in staff());
     }
 
-    // Products and stock: everyone on the team
+    // Products: everyone on the team can see, add and edit them and count them,
+    // but only managers (the owner) can change the stock or delete a product.
     match /products/{id} {
-      allow read, write: if isStaff();
+      allow read: if isStaff();
+      allow create: if isManager()
+        || (isStaff() && request.resource.data.get('stock', 0) == 0
+            && !request.resource.data.keys().hasAny(['lastMove', 'lastCheck']));
+      allow update: if isManager()
+        || (isStaff() && !request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(['stock', 'lastMove', 'lastCheck', 'addedAt', 'addedBy']));
+      allow delete: if isManager();
+
+      // History of each product: added to, never changed or deleted, not even by managers
+      match /history/{entry} {
+        allow read: if isStaff();
+        allow create: if isStaff()
+          && request.resource.data.server == request.time
+          && request.resource.data.at is number
+          && request.resource.data.by is string
+          && (isManager() || !(request.resource.data.type in ['in', 'out', 'apply', 'import', 'delete']));
+        allow update, delete: if false;
+      }
     }
 
     // The team's names, PIN and badge fingerprints: read by every shop device, changed by managers only

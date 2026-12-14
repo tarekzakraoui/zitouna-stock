@@ -1,4 +1,4 @@
-# Zitouna Stock – standalone app (v2.1)
+# Zitouna Stock – standalone app (v2.2)
 
 This is the stock check app as its own app. It installs on iPhone, iPad, Android and Windows from one link, opens with no internet, and sends every change to the shared stock list once the connection comes back.
 
@@ -56,7 +56,7 @@ function staff() {
 ```
 
 - **Managers** see and change cost prices and the stock value, and manage the team.
-- **The shop account** can scan, add products, update stock and count, but never receives cost prices.
+- **The shop account** can scan, add products (starting stock 0), edit product details and count, but can't change the stock, apply counts, import or delete products, and never receives cost prices.
 - Write the emails in lowercase, exactly as you entered them in step 3.
 
 ### 6. Publish the app (Terminal)
@@ -138,7 +138,7 @@ Products, prices, cost prices and stock come across. **Photos and counts in prog
 
 ## Publishing a new version later
 1. Replace the files in `public/` with the new ones.
-2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.1.0";` to a new number, for example `v2.1.1`.
+2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.2.0";` to a new number, for example `v2.2.1`.
 3. Run `firebase deploy --project YOUR-PROJECT-ID` again.
 
 Devices pick up the new version the next time they open the app online. It may take two openings.
@@ -150,3 +150,11 @@ Devices pick up the new version the next time they open the app online. It may t
 
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
+
+## What's new in v2.2
+
+- **History for each product.** Every change is saved with the date and time (to the second) and who made it: product added, details edited (old → new), deliveries, removals, counts, notes, counts applied, imports, deletions. Open it from **History** on a product. Entries can never be changed or deleted, not even by the owner. Each entry also stores Firebase's own time, and the app warns if a phone's clock looks wrong.
+- **Only the owner changes stock.** Staff no longer see "Update stock", "Set stock to counted", import or delete. They can still add products (at 0 stock), edit details and count; the owner applies their counts.
+- The stock check report shows who counted each difference and when, and the stock file now includes these details.
+
+**Update the Firebase rules (needed for v2.2):** in the Firebase console, open Firestore Database › Rules. Replace only the `match /products/{id} { ... }` block with the one from `firestore.rules` in this folder, keep your own emails, and click **Publish**. Until you do, the app works but history isn't saved, and the server doesn't block staff from changing stock.

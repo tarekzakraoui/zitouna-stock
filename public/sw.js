@@ -1,6 +1,6 @@
 // Keeps the app on the device so it opens with no internet.
 // Change VERSION whenever you publish a new version of the app.
-const VERSION = "zitouna-stock-v2.1.0";
+const VERSION = "zitouna-stock-v2.2.0";
 const SHELL = [
   "./", "./index.html", "./config.js", "./manifest.webmanifest",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/icon-maskable-512.png",

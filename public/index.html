@@ -131,6 +131,15 @@ label.f i{color:var(--red);font-style:normal}
 .btn-b{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
 .btn-t{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
 .btns .full{grid-column:1/-1}
+/* history */
+.hlist{list-style:none;margin:12px 0 0;padding:0}
+.hlist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.hlist li>span{font-size:20px;line-height:1.2}
+.hlist b{display:block;font-weight:600;overflow-wrap:anywhere}
+.hlist small{display:block;color:var(--mut);font-size:13px}
+.hlist .wait{color:var(--orange)}
+.hmeta{color:var(--mut);font-size:14px;margin:0}
+.ownonly{color:var(--mut);font-size:14px;background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:12px}
 
 /* add */
 .pform{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start}
@@ -272,14 +281,14 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="tiles">
     <button class="tile" style="background:var(--blue)" data-go="scan"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M6 16V8h8M34 8h8v8M42 32v8h-8M14 40H6v-8"/><path d="M14 16v16M19 16v16M24 16v16M29 16v16M34 16v16" stroke-width="3"/></svg><span data-t="tScan">Scanner Code-Barres</span></button>
     <button class="tile" style="background:var(--g)" data-go="add"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><path d="M24 14v20M14 24h20" stroke="#3f8f2c" stroke-width="5" stroke-linecap="round"/></svg><span data-t="tAdd">Ajouter Nouveau Produit</span></button>
-    <button class="tile" style="background:var(--orange)" data-go="update"><svg viewBox="0 0 48 48"><path d="M24 6 42 14v20L24 42 6 34V14z" fill="#fff"/><path d="M6 14l18 8 18-8M24 22v20" stroke="#e8862b" stroke-width="2.5" fill="none"/><path d="M15 10l18 8" stroke="#e8862b" stroke-width="2.5"/></svg><span data-t="tUpd">Mettre à Jour Stock</span></button>
+    <button class="tile mo" hidden style="background:var(--orange)" data-go="update"><svg viewBox="0 0 48 48"><path d="M24 6 42 14v20L24 42 6 34V14z" fill="#fff"/><path d="M6 14l18 8 18-8M24 22v20" stroke="#e8862b" stroke-width="2.5" fill="none"/><path d="M15 10l18 8" stroke="#e8862b" stroke-width="2.5"/></svg><span data-t="tUpd">Mettre à Jour Stock</span></button>
     <button class="tile" style="background:var(--purple)" data-go="products"><svg viewBox="0 0 48 48" fill="#fff"><circle cx="9" cy="12" r="4"/><circle cx="9" cy="24" r="4"/><circle cx="9" cy="36" r="4"/><rect x="18" y="9" width="24" height="6" rx="3"/><rect x="18" y="21" width="24" height="6" rx="3"/><rect x="18" y="33" width="24" height="6" rx="3"/></svg><span data-t="tList">Voir Produits (Stock Actuel)</span></button>
     <button class="tile wide" style="background:var(--teal)" data-go="count"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="38" rx="4"/><path d="M17 6v5h14V6M16 22l4 4 8-8M16 35h16"/></svg><span><span data-t="tCount">Inventaire (comptage)</span><small id="countSub"></small></span></button>
   </div>
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.1</span>
+    <span>v2.2</span>
   </div>
 </main>
 
@@ -301,6 +310,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
       <div>
         <label class="f" for="aFr" style="margin-top:0"><span data-t="pName">Nom du produit</span> <i>*</i></label><input id="aFr" autocomplete="off">
         <label class="f" for="aPrice"><span data-t="pPrice">Prix (DT)</span> <i>*</i></label><input id="aPrice" type="number" step="0.001" min="0" inputmode="decimal">
+        <p class="ownonly" id="initNote" hidden data-t="initStaff"></p>
         <div id="initWrap"><label class="f" for="aStock"><span data-t="pInit">Stock initial</span> <i>*</i></label><input id="aStock" type="number" step="1" min="0" inputmode="numeric"></div>
       </div>
     </div>
@@ -317,7 +327,9 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     </details>
     <div class="err" id="addErr"></div>
     <button class="go" type="submit" id="addBtn"></button>
-    <button type="button" class="link warn" id="delBtn" data-t="del" style="margin-top:12px">Supprimer le produit</button>
+    <button type="button" class="btn-o" id="aHist" style="margin-top:12px;width:100%">🕘 <span data-t="hist">Historique</span></button>
+    <p class="hmeta" id="aMeta" style="margin-top:8px"></p>
+    <button type="button" class="link warn mo" id="delBtn" data-t="del" style="margin-top:12px" hidden>Supprimer le produit</button>
   </form>
 </main>
 
@@ -330,7 +342,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <div class="plist" id="updList"></div>
   </div>
   <form class="pad" id="updForm" hidden>
-    <div class="pcard"><span id="uImg"></span><div><h3 id="uName"></h3><div class="pr" id="uPrice"></div><button type="button" class="link" id="uEdit" data-t="editProd">Modifier le produit</button></div></div>
+    <div class="pcard"><span id="uImg"></span><div><h3 id="uName"></h3><div class="pr" id="uPrice"></div><button type="button" class="link" id="uEdit" data-t="editProd">Modifier le produit</button> · <button type="button" class="link" id="uHist" data-t="hist">Historique</button></div></div>
     <svg id="uBar" class="bc" hidden aria-hidden="true"></svg>
     <div class="kv"><span data-t="cur">Stock actuel</span><span class="box" id="uCur">0</span></div>
     <div class="seg"><button type="button" data-op="add" class="on" data-t="opAdd">Ajouter (livraison)</button><button type="button" data-op="rem" data-t="opRem">Retirer (perte, casse)</button></div>
@@ -367,9 +379,10 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
       <div class="mo" hidden><b id="rValue">0</b><span data-t="rValue">Écart en valeur (coût)</span></div>
     </div>
     <div class="acts">
-      <button class="go" id="applyBtn" style="background:var(--teal);border-color:var(--teal)" data-t="apply">Mettre le stock au compté</button>
+      <button class="go mo" hidden id="applyBtn" style="background:var(--teal);border-color:var(--teal)" data-t="apply">Mettre le stock au compté</button>
       <button class="btn-o" id="copyRep" data-t="copyRep">Copier le rapport</button>
       <button id="clearBtn" data-t="clear">Effacer les comptages</button>
+      <p class="ownonly" id="applyNote" data-t="applyStaff"></p>
     </div>
     <h3 class="sec" data-t="toCount">Produits</h3>
     <input type="search" id="cq" data-tp="search" placeholder="Rechercher">
@@ -406,9 +419,9 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
       <div class="stack">
         <button class="go" id="dlBtn" data-t="dl">Envoyer le fichier de stock</button>
         <button id="copySync" data-t="copySync">Copier le fichier de stock en texte</button>
-        <label class="btn"><span data-t="imp">Charger sauvegarde caisse ou fichier de stock</span><input type="file" id="impFile" accept=".json,application/json,text/plain" hidden></label>
-        <textarea id="paste" data-tp="pastePh" style="min-height:90px;font-size:14px"></textarea>
-        <button id="impBtn" data-t="impBtn">Importer le texte collé</button>
+        <label class="btn mo" hidden><span data-t="imp">Charger sauvegarde caisse ou fichier de stock</span><input type="file" id="impFile" accept=".json,application/json,text/plain" hidden></label>
+        <textarea id="paste" class="mo" hidden data-tp="pastePh" style="min-height:90px;font-size:14px"></textarea>
+        <button id="impBtn" class="mo" hidden data-t="impBtn">Importer le texte collé</button>
       </div>
     </div>
     <div class="card"><h3 data-t="account">Compte</h3><p id="acctTxt"></p><button id="outBtn" data-t="logout">Se déconnecter</button></div>
@@ -427,6 +440,14 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <div class="err" id="cErr"></div>
     <div class="pbtns"><button type="button" id="cCancel" data-t="cancel">Annuler</button><button type="submit" class="pri" data-t="save">Enregistrer</button></div>
   </form>
+</div>
+<div class="sheet" id="hSheet" hidden>
+  <div class="panel">
+    <h2 id="hName"></h2>
+    <p class="hmeta" id="hCode"></p>
+    <ul class="hlist" id="hList"></ul>
+    <div class="pbtns" style="grid-template-columns:1fr"><button type="button" class="pri" id="hClose" data-t="close">Fermer</button></div>
+  </div>
 </div>
 <div class="sheet" id="ask" hidden>
   <div class="panel"><h2 id="askT" style="font-size:20px;margin-bottom:10px"></h2>
@@ -506,7 +527,7 @@ dl:"Envoyer le fichier de stock",copySync:"Copier le fichier de stock en texte",
 impAsk:"Importer {n} produits ? Les produits avec le même code-barres sont mis à jour. Rien n'est supprimé.",
 imported:"{n} produits importés",impErr:"Ce n'est pas une sauvegarde ou un fichier de stock Zitouna.",
 saveErr:"Pas d'autorisation pour enregistrer. Vérifiez votre compte.",ok:"Oui",no:"Non",save:"Enregistrer",noteL:"Remarque (facultatif)",notePh:"ex. carton abîmé, rayon vide",repNotes:"Remarques",whoAreYou:"Qui êtes-vous ?",lockHelp:"Tapez votre code PIN ou scannez votre badge",badgePh:"Badge",badgePhoto:"Photo du badge",erase:"Effacer",pinWrong:"Code incorrect",badgeWrong:"Badge inconnu",tooMany:"Trop d'essais. Réessayez dans {s} s.",noTeam:"Aucune personne enregistrée. Le responsable doit ajouter l'équipe dans Réglages, avec Internet.",switchUser:"Changer d'utilisateur",hello:"Bonjour {n}",team:"Équipe",teamHelp:"Chaque personne ouvre l'app avec son code PIN ou son badge. Les codes marchent sur tous les appareils de la boutique, même hors ligne.",addMember:"Ajouter une personne",memName:"Nom",memPin:"Code PIN (4 chiffres)",addMemBtn:"+ Ajouter",errPin:"Le code PIN doit avoir 4 chiffres.",errPinUsed:"Ce code PIN est déjà utilisé par quelqu'un d'autre.",errMemName:"Le nom est obligatoire.",memAdded:"{n} ajouté(e)",badge:"Badge",pin:"PIN",newPin:"Nouveau code PIN pour {n}",pinChanged:"Code PIN changé",delMem:"Retirer {n} de l'équipe ?",memRemoved:"Retiré(e) de l'équipe",badgeAsk:"Créer un badge pour {n} ? Un ancien badge ne marchera plus.",badgeNote:"Badge personnel – ne pas prêter",print:"Imprimer",close:"Fermer",autoLock:"Verrouillage automatique",lockAfter:"Après {n} min sans utilisation",lockNever:"Jamais",device:"Cet appareil",teamEmpty:"Personne pour l'instant. Ajoutez la première personne ci-dessous.",hasBadge:"badge ✓",noBadge:"pas de badge",
-repHead:"Zitouna Market – inventaire",repBy:"Compté par",repSum:"Produits comptés : {a} sur {b}",repDiff:"Écarts : {n} produits, {u} unités, {v} au coût",repDiffU:"Écarts : {n} produits, {u} unités",repVal:"Valeur du stock : {c} au coût, {s} au prix de vente",repSys:"système {a}, compté {b}"},
+hist:"Historique",histEmpty:"Aucun historique pour l'instant. Les prochains changements apparaîtront ici.",histErr:"Historique indisponible. Vérifiez Internet ou les règles Firebase.",histLoad:"Chargement de l'historique…",initStaff:"Le stock de départ sera mis par le responsable. Vous pouvez compter ce produit dans Inventaire.",applyStaff:"Seul le responsable peut changer le stock. Vos comptages lui sont envoyés automatiquement.",ownerOnly:"Seul le responsable peut changer le stock.",by:"par {n}",pendSync:"pas encore envoyé",clockWarn:"l'horloge de l'appareil semble fausse (serveur : {t})",metaAdd:"Ajouté par {n}, {t}",metaAddT:"Ajouté le {t}",metaChg:"Dernier changement : {n}, {t}",metaChgT:"Dernier changement : {t}",evAdd:"Produit créé · stock {n}",evEdit:"Fiche modifiée : {f}",fName:"nom",fAr:"nom arabe",fEn:"nom anglais",fPrice:"prix",fPhoto:"photo",fCat:"catégorie",fCost:"prix d'achat",evIn:"Livraison +{q} · stock {a} → {b}",evOut:"Retrait −{q} · stock {a} → {b}",evCount:"Compté : {q} (système {s})",evCount1:"Scan +1 · compté {q}",evCountClr:"Comptage effacé",evApply:"Stock mis au compté : {a} → {b}",evImp:"Importé · stock {a} → {b}",evImpNo:"Fiche importée",evDel:"Produit supprimé · stock {n}",cntBy:"compté par {n}",noteX:"Remarque : {x}",repHead:"Zitouna Market – inventaire",repBy:"Compté par",repSum:"Produits comptés : {a} sur {b}",repDiff:"Écarts : {n} produits, {u} unités, {v} au coût",repDiffU:"Écarts : {n} produits, {u} unités",repVal:"Valeur du stock : {c} au coût, {s} au prix de vente",repSys:"système {a}, compté {b}"},
 en:{appSub:"Stock management",tScan:"Scan barcode",tAdd:"Add new product",tUpd:"Update stock",tList:"View products (current stock)",tCount:"Stock check (count)",foot:"Always by your side",back:"Back",
 mgr:"Manager",vCost:"Stock value at cost",vSale:"At sale price",noCost:"{n} products have no cost price and are left out of the cost value.",
 syncOk:"Synced",syncSend:"Sending changes…",syncLoad:"Loading…",offline:"Offline · saved on this device",willSend:"will be sent when the internet is back",backOnline:"Internet is back · syncing",wentOffline:"Offline · you can carry on, everything is kept",
@@ -531,7 +552,7 @@ dl:"Send stock file",copySync:"Copy stock file as text",imp:"Load POS backup or 
 impAsk:"Import {n} products? Products with the same barcode are updated. Nothing is deleted.",
 imported:"{n} products imported",impErr:"This is not a Zitouna backup or stock file.",
 saveErr:"Not allowed to save. Check your account.",ok:"Yes",no:"No",save:"Save",noteL:"Note (optional)",notePh:"e.g. box damaged, shelf empty",repNotes:"Notes",whoAreYou:"Who are you?",lockHelp:"Type your PIN or scan your badge",badgePh:"Badge",badgePhoto:"Photo of badge",erase:"Erase",pinWrong:"Wrong code",badgeWrong:"Unknown badge",tooMany:"Too many tries. Try again in {s} s.",noTeam:"No one is set up yet. The manager must add the team in Settings, with the internet on.",switchUser:"Switch user",hello:"Hello {n}",team:"Team",teamHelp:"Each person opens the app with their PIN or badge. Codes work on every shop device, even offline.",addMember:"Add a person",memName:"Name",memPin:"PIN (4 digits)",addMemBtn:"+ Add",errPin:"The PIN must be 4 digits.",errPinUsed:"Someone else already uses this PIN.",errMemName:"Name is required.",memAdded:"{n} added",badge:"Badge",pin:"PIN",newPin:"New PIN for {n}",pinChanged:"PIN changed",delMem:"Remove {n} from the team?",memRemoved:"Removed from the team",badgeAsk:"Make a badge for {n}? Any old badge will stop working.",badgeNote:"Personal badge – do not lend",print:"Print",close:"Close",autoLock:"Auto-lock",lockAfter:"After {n} min without use",lockNever:"Never",device:"This device",teamEmpty:"No one yet. Add the first person below.",hasBadge:"badge ✓",noBadge:"no badge",
-repHead:"Zitouna Market – stock check",repBy:"Counted by",repSum:"Products counted: {a} of {b}",repDiff:"Differences: {n} products, {u} units, {v} at cost",repDiffU:"Differences: {n} products, {u} units",repVal:"Stock value: {c} at cost, {s} at sale price",repSys:"system {a}, counted {b}"},
+hist:"History",histEmpty:"No history yet. The next changes will show here.",histErr:"History not available. Check the internet or the Firebase rules.",histLoad:"Loading history…",initStaff:"The owner sets the starting stock. You can count this product in Stock check.",applyStaff:"Only the owner can change the stock. Your counts are sent to them automatically.",ownerOnly:"Only the owner can change the stock.",by:"by {n}",pendSync:"not sent yet",clockWarn:"this device's clock looks wrong (server: {t})",metaAdd:"Added by {n}, {t}",metaAddT:"Added {t}",metaChg:"Last change: {n}, {t}",metaChgT:"Last change: {t}",evAdd:"Product created · stock {n}",evEdit:"Details changed: {f}",fName:"name",fAr:"Arabic name",fEn:"English name",fPrice:"price",fPhoto:"photo",fCat:"category",fCost:"cost price",evIn:"Delivery +{q} · stock {a} → {b}",evOut:"Removed −{q} · stock {a} → {b}",evCount:"Counted: {q} (system {s})",evCount1:"Scan +1 · counted {q}",evCountClr:"Count cleared",evApply:"Stock set to count: {a} → {b}",evImp:"Imported · stock {a} → {b}",evImpNo:"Details imported",evDel:"Product deleted · stock {n}",cntBy:"counted by {n}",noteX:"Note: {x}",repHead:"Zitouna Market – stock check",repBy:"Counted by",repSum:"Products counted: {a} of {b}",repDiff:"Differences: {n} products, {u} units, {v} at cost",repDiffU:"Differences: {n} products, {u} units",repVal:"Stock value: {c} at cost, {s} at sale price",repSys:"system {a}, counted {b}"},
 ar:{appSub:"إدارة المخزون",tScan:"مسح الباركود",tAdd:"إضافة منتج جديد",tUpd:"تحديث المخزون",tList:"عرض المنتجات (المخزون الحالي)",tCount:"الجرد",foot:"دائمًا بجانبكم",back:"رجوع",
 mgr:"المسؤول",vCost:"قيمة المخزون بسعر الشراء",vSale:"بسعر البيع",noCost:"{n} منتجات بدون سعر شراء لا تدخل في القيمة.",
 syncOk:"متزامن",syncSend:"جارٍ إرسال التغييرات…",syncLoad:"جارٍ التحميل…",offline:"بدون إنترنت · محفوظ على هذا الجهاز",willSend:"سيُرسل عند عودة الإنترنت",backOnline:"عاد الإنترنت · جارٍ المزامنة",wentOffline:"بدون إنترنت · يمكنك المواصلة، كل شيء محفوظ",
@@ -556,7 +577,7 @@ dl:"إرسال ملف المخزون",copySync:"نسخ ملف المخزون ك�
 impAsk:"استيراد {n} منتجات؟ تُحدَّث المنتجات بنفس الباركود. لا يُحذف شيء.",
 imported:"تم استيراد {n} منتجات",impErr:"هذا ليس نسخة احتياطية أو ملف مخزون للزيتونة.",
 saveErr:"لا تملك صلاحية الحفظ. تحقق من حسابك.",ok:"نعم",no:"لا",save:"حفظ",noteL:"ملاحظة (اختياري)",notePh:"مثلاً: علبة تالفة، رف فارغ",repNotes:"ملاحظات",whoAreYou:"من أنت؟",lockHelp:"اكتب رمزك السري أو امسح شارتك",badgePh:"الشارة",badgePhoto:"صورة الشارة",erase:"مسح",pinWrong:"رمز غير صحيح",badgeWrong:"شارة غير معروفة",tooMany:"محاولات كثيرة. أعد بعد {s} ثانية.",noTeam:"لا يوجد أي شخص مسجل. على المسؤول إضافة الفريق من الإعدادات مع الإنترنت.",switchUser:"تغيير المستخدم",hello:"مرحبًا {n}",team:"الفريق",teamHelp:"كل شخص يفتح التطبيق برمزه السري أو بشارته. الرموز تعمل على كل أجهزة المحل، حتى بدون إنترنت.",addMember:"إضافة شخص",memName:"الاسم",memPin:"الرمز السري (4 أرقام)",addMemBtn:"+ إضافة",errPin:"الرمز السري يجب أن يكون 4 أرقام.",errPinUsed:"هذا الرمز مستعمل من شخص آخر.",errMemName:"الاسم مطلوب.",memAdded:"تمت إضافة {n}",badge:"شارة",pin:"رمز",newPin:"رمز سري جديد لـ {n}",pinChanged:"تم تغيير الرمز",delMem:"إزالة {n} من الفريق؟",memRemoved:"تمت الإزالة من الفريق",badgeAsk:"إنشاء شارة لـ {n}؟ الشارة القديمة لن تعمل.",badgeNote:"شارة شخصية – لا تُعار",print:"طباعة",close:"إغلاق",autoLock:"القفل التلقائي",lockAfter:"بعد {n} دقائق دون استعمال",lockNever:"أبدًا",device:"هذا الجهاز",teamEmpty:"لا أحد بعد. أضف أول شخص أسفله.",hasBadge:"شارة ✓",noBadge:"بدون شارة",
-repHead:"سوق الزيتونة – جرد المخزون",repBy:"جرد بواسطة",repSum:"المنتجات المجرودة: {a} من {b}",repDiff:"الفروقات: {n} منتجات، {u} وحدة، {v} بسعر الشراء",repDiffU:"الفروقات: {n} منتجات، {u} وحدة",repVal:"قيمة المخزون: {c} بسعر الشراء، {s} بسعر البيع",repSys:"النظام {a}، المجرود {b}"}
+hist:"السجل",histEmpty:"لا يوجد سجل بعد. ستظهر التغييرات القادمة هنا.",histErr:"السجل غير متاح. تحقق من الإنترنت أو قواعد Firebase.",histLoad:"جارٍ تحميل السجل…",initStaff:"المسؤول يضع المخزون الأولي. يمكنك جرد هذا المنتج في الجرد.",applyStaff:"المسؤول وحده يمكنه تغيير المخزون. جردك يُرسل إليه تلقائيًا.",ownerOnly:"المسؤول وحده يمكنه تغيير المخزون.",by:"بواسطة {n}",pendSync:"لم يُرسل بعد",clockWarn:"ساعة الجهاز تبدو خاطئة (الخادم: {t})",metaAdd:"أضافه {n}، {t}",metaAddT:"أُضيف {t}",metaChg:"آخر تغيير: {n}، {t}",metaChgT:"آخر تغيير: {t}",evAdd:"إنشاء المنتج · المخزون {n}",evEdit:"تعديل البطاقة: {f}",fName:"الاسم",fAr:"الاسم العربي",fEn:"الاسم الإنجليزي",fPrice:"السعر",fPhoto:"الصورة",fCat:"الصنف",fCost:"سعر الشراء",evIn:"توريد +{q} · المخزون {a} ← {b}",evOut:"سحب −{q} · المخزون {a} ← {b}",evCount:"الجرد: {q} (النظام {s})",evCount1:"مسح +1 · المجرود {q}",evCountClr:"مسح الجرد",evApply:"المخزون حسب الجرد: {a} ← {b}",evImp:"استيراد · المخزون {a} ← {b}",evImpNo:"استيراد البطاقة",evDel:"حذف المنتج · المخزون {n}",cntBy:"جرده {n}",noteX:"ملاحظة: {x}",repHead:"سوق الزيتونة – جرد المخزون",repBy:"جرد بواسطة",repSum:"المنتجات المجرودة: {a} من {b}",repDiff:"الفروقات: {n} منتجات، {u} وحدة، {v} بسعر الشراء",repDiffU:"الفروقات: {n} منتجات، {u} وحدة",repVal:"قيمة المخزون: {c} بسعر الشراء، {s} بسعر البيع",repSys:"النظام {a}، المجرود {b}"}
 };
 
 let lang = ls.get("zs_lang") || "fr";
@@ -660,12 +681,13 @@ function stopData(){
   if(unsubC) unsubC();
   if(unsubT) unsubT();
   unsubP = unsubC = unsubT = null;
+  if(unsubH){ unsubH(); unsubH = null; }
   P = {}; COSTS = {}; TEAM = {}; teamLoaded = false; isMgr = false; pending = false;
 }
 // Name saved with each change: the person who unlocked the device, or the manager's own name
 const whoName = () => actor ? actor.name : (isMgr ? (ls.get("zs_who") || (user && user.email ? user.email.split("@")[0] : "")) : "");
 function put(p){
-  p = {...p, changedAt: Date.now()};
+  p = {...p, changedAt: Date.now(), changedBy: whoName()};
   const cost = p.cost, o = {...p};
   delete o.cost;
   P[p.code] = p;
@@ -680,8 +702,9 @@ function put(p){
 function bump(code, field, delta, extra){
   const p = P[code]; if(!p) return;
   const at = Date.now();
-  P[code] = {...p, ...extra, [field]: (p[field] || 0) + delta, changedAt: at};
-  F.updateDoc(pref(code), {...extra, [field]: F.increment(delta), changedAt: at}).catch(fail);
+  const by = whoName();
+  P[code] = {...p, ...extra, [field]: (p[field] || 0) + delta, changedAt: at, changedBy: by};
+  F.updateDoc(pref(code), {...extra, [field]: F.increment(delta), changedAt: at, changedBy: by}).catch(fail);
   render();
 }
 function del(code){
@@ -691,6 +714,70 @@ function del(code){
   render();
 }
 const list = () => Object.values(P).sort((a, b) => pname(a).localeCompare(pname(b)));
+
+// ---------- History ----------
+// Every change is added as a new entry under products/<barcode>/history and is never changed afterwards.
+// "at" is the device's clock (right even offline); "server" is Firebase's clock when the entry reached it.
+const href = code => F.collection(fs, "products", did(code), "history");
+function logEv(code, type, data){
+  if(!F || !fs || !user) return;
+  const p = P[code] || {};
+  F.setDoc(F.doc(href(code)), {type, code: String(code), name: p.fr || "", by: whoName(), byId: actor ? actor.id : (isMgr ? "owner" : ""),
+    acct: user.email || "", at: Date.now(), server: F.serverTimestamp(), ...data}).catch(() => {});
+}
+const loc = () => lang === "ar" ? "ar-TN" : lang === "fr" ? "fr-FR" : "en-GB";
+const when = ms => ms ? new Date(ms).toLocaleString(loc(), {dateStyle: "medium", timeStyle: "medium"}) : "";
+function metaText(p){
+  if(!p) return "";
+  const out = [];
+  if(p.addedAt) out.push(p.addedBy ? T("metaAdd", {n: p.addedBy, t: when(p.addedAt)}) : T("metaAddT", {t: when(p.addedAt)}));
+  if(p.changedAt) out.push(p.changedBy ? T("metaChg", {n: p.changedBy, t: when(p.changedAt)}) : T("metaChgT", {t: when(p.changedAt)}));
+  return out.join(" · ");
+}
+const EV_IC = {add: "🆕", edit: "✏️", in: "📦", out: "➖", count: "📋", count1: "📋", countClear: "🧹", apply: "✅", import: "📥", delete: "🗑️"};
+function evText(e){
+  switch(e.type){
+    case "add": return T("evAdd", {n: e.stock ?? 0});
+    case "edit": return T("evEdit", {f: (e.changes || []).map(c => T(c.f) + (c.a != null || c.b != null ? " (" + (c.a || "∅") + " → " + (c.b || "∅") + ")" : "")).join(", ")});
+    case "in": return T("evIn", {q: e.qty, a: e.from, b: e.to});
+    case "out": return T("evOut", {q: e.qty, a: e.from, b: e.to});
+    case "count": return T("evCount", {q: e.qty, s: e.sys ?? 0});
+    case "count1": return T("evCount1", {q: e.qty});
+    case "countClear": return T("evCountClr");
+    case "apply": return T("evApply", {a: e.from, b: e.to});
+    case "import": return T("evImp", {a: e.from, b: e.to});
+    case "delete": return T("evDel", {n: e.stock ?? 0});
+  }
+  return String(e.type || "?");
+}
+function histRow(e){
+  const small = [when(e.at)];
+  if(e.by) small.push(T("by", {n: e.by}));
+  let extra = "";
+  if(e.type === "apply" && e.countBy) extra += `<small>${esc(T("cntBy", {n: e.countBy}))}</small>`;
+  if(e.note) extra += `<small>${esc(T("noteX", {x: e.note}))}</small>`;
+  const sv = e.server && typeof e.server.toMillis === "function" ? e.server.toMillis() : 0;
+  if(sv && e.at - sv > 5 * 60000) extra += `<small class="wait">⚠ ${esc(T("clockWarn", {t: when(sv)}))}</small>`;
+  if(e.pend) extra += `<small class="wait">⏳ ${esc(T("pendSync"))}</small>`;
+  return `<li><span aria-hidden="true">${EV_IC[e.type] || "•"}</span><div><b>${esc(evText(e))}</b><small>${esc(small.join(" · "))}</small>${extra}</div></li>`;
+}
+let unsubH = null;
+function openHist(code){
+  if(!code) return;
+  const p = P[code];
+  $("#hName").textContent = p ? pname(p) : code;
+  $("#hCode").textContent = code + (p && metaText(p) ? " · " + metaText(p) : "");
+  $("#hList").innerHTML = `<li><span>⏳</span><div>${esc(T("histLoad"))}</div></li>`;
+  $("#hSheet").hidden = false;
+  if(unsubH) unsubH();
+  unsubH = F.onSnapshot(F.query(href(code), F.orderBy("at", "desc"), F.limit(300)), {includeMetadataChanges: true}, snap => {
+    const rows = snap.docs.map(d => ({...d.data({serverTimestamps: "none"}), pend: d.metadata.hasPendingWrites}));
+    $("#hList").innerHTML = rows.length ? rows.map(histRow).join("") : `<li><span>ℹ️</span><div>${esc(T("histEmpty"))}</div></li>`;
+  }, () => { $("#hList").innerHTML = `<li><span>⚠️</span><div>${esc(T("histErr"))}</div></li>`; });
+}
+function closeHist(){ $("#hSheet").hidden = true; if(unsubH){ unsubH(); unsubH = null; } }
+$("#hClose").onclick = closeHist;
+$("#hSheet").onclick = e => { if(e.target.id === "hSheet") closeHist(); };
 
 function setStatus(){
   let txt, cls = "";
@@ -705,6 +792,9 @@ function setStatus(){
 }
 function applyRole(){
   $$(".mo").forEach(el => { el.hidden = !isMgr; });
+  $("#applyNote").hidden = isMgr;
+  if(curView === "add") openAddRole();
+  if(!isMgr && curView === "update") go("home");
   setStatus();
   // A manager's own device doesn't need the PIN screen
   if(isMgr && curView === "lock") show(location.hash.slice(1) || "home");
@@ -746,6 +836,8 @@ function show(v){
   if(!user){ showLogin(); return; }
   if(!isMgr && !actorOk()){ showLock(); return; }
   if(!VIEWS.includes(v)) v = "home";
+  // Only the owner changes stock
+  if(v === "update" && !isMgr) v = "home";
   curView = v;
   $("#v-login").hidden = true;
   $("#v-lock").hidden = true;
@@ -936,6 +1028,7 @@ function handleCode(raw, where){
     if(!p){ newCode = code; editCode = null; go("add"); return; }
     if($("#quick").checked){
       bump(code, "counted", 1, {countBy: whoName(), countAt: Date.now()});
+      logEv(code, "count1", {qty: P[code].counted});
       toast(T("plus1", {x: pname(p), n: P[code].counted}));
     } else openCount(p);
     return;
@@ -963,7 +1056,7 @@ function showResult(code){
       <h3>${esc(pname(p))}</h3><div class="pr">${esc(T("priceL", {p: money(p.price)}))}</div>
       <svg id="sBar" class="bc" hidden aria-hidden="true"></svg>
       <div class="stockline">${esc(T("cur"))} : <b class="${s <= LOW ? "low" : ""}">${s}</b></div>
-      <div class="btns"><button class="btn-b" data-act="upd">${esc(T("modStock"))}</button><button data-act="x">✕ ${esc(T("cancel"))}</button>
+      <div class="btns">${isMgr ? `<button class="btn-b" data-act="upd">${esc(T("modStock"))}</button>` : `<button data-act="hist">🕘 ${esc(T("hist"))}</button>`}<button data-act="x">✕ ${esc(T("cancel"))}</button>
       <button class="btn-t full" data-act="cnt">${esc(T("countIt"))}</button></div>`;
   }
   drawBar($("#sBar"), code);
@@ -973,7 +1066,8 @@ function showResult(code){
     const act = a.dataset.act;
     if(act === "x"){ r.hidden = true; if(fine) $("#v-scan .codeIn").focus(); }
     if(act === "new"){ newCode = code; editCode = null; go("add"); }
-    if(act === "upd"){ sel = code; go("update"); }
+    if(act === "upd" && isMgr){ sel = code; go("update"); }
+    if(act === "hist") openHist(code);
     if(act === "cnt" && P[code]){ openCount(P[code]); }
   };
   r.scrollIntoView({block:"nearest"});
@@ -996,12 +1090,22 @@ function openAdd(){
   $("#aPrice").value = p ? fromM(p.price) : "";
   $("#aCost").value = p ? fromM(p.cost) : "";
   $("#aStock").value = "";
-  $("#initWrap").hidden = !!p;
-  $("#delBtn").hidden = !p;
+  $("#aMeta").textContent = metaText(p);
+  $("#aHist").hidden = !p;
+  openAddRole();
+  $("#delBtn").hidden = !p || !isMgr;
   setPhoto(p ? safeImg(p.img) : "");
   drawBar($("#aBar"), $("#aCode").value);
   if(fine) setTimeout(() => $("#aFr").focus(), 50);
 }
+// Staff can add a product, but its starting stock is 0 until the owner sets it
+function openAddRole(){
+  const isNew = !editCode || !P[editCode];
+  $("#initWrap").hidden = !isNew || !isMgr;
+  $("#initNote").hidden = !isNew || isMgr;
+  $("#delBtn").hidden = isNew || !isMgr;
+}
+$("#aHist").onclick = () => openHist(editCode);
 function setPhoto(src){
   photoData = src;
   $("#photoImg").hidden = !src;
@@ -1042,25 +1146,44 @@ $("#addForm").onsubmit = e => {
   const base = {fr, ar: $("#aAr").value.trim(), en: $("#aEn").value.trim(), cat: $("#aCat").value, price, img: photoData};
   if(isMgr) base.cost = cost;
   if(p){
-    put({...p, ...base});
+    const ch = [], txt = k => String(p[k] ?? ""), F2 = [["fr", "fName"], ["ar", "fAr"], ["en", "fEn"]];
+    F2.forEach(([k, f]) => { if(txt(k) !== String(base[k] ?? "")) ch.push({f, a: txt(k), b: String(base[k] ?? "")}); });
+    if((p.cat || "other") !== base.cat) ch.push({f: "fCat", a: (CATS.find(c => c.id === (p.cat || "other")) || {}).fr || "", b: (CATS.find(c => c.id === base.cat) || {}).fr || ""});
+    if((p.price || 0) !== base.price) ch.push({f: "fPrice", a: money(p.price), b: money(base.price)});
+    if((safeImg(p.img) || "") !== (base.img || "")) ch.push({f: "fPhoto"});
+    if(isMgr && cost !== (p.cost || 0)) ch.push({f: "fCost"});
+    // Only the changed details are sent, so stock and counts made on other devices are never overwritten
+    const upd = {...base, changedAt: Date.now(), changedBy: whoName()};
+    delete upd.cost;
+    P[p.code] = {...p, ...upd};
+    F.updateDoc(pref(p.code), upd).catch(fail);
+    if(isMgr && cost !== (COSTS[p.code] || 0)){
+      COSTS[p.code] = cost; P[p.code].cost = cost;
+      F.setDoc(cref(p.code), {code: p.code, cost}).catch(fail);
+    }
+    render();
+    if(ch.length) logEv(p.code, "edit", {changes: ch});
     toast(T("saved"));
     history.back();
     return;
   }
   const code = $("#aCode").value.trim();
-  const st = parseInt($("#aStock").value, 10);
+  const st = isMgr ? parseInt($("#aStock").value, 10) : 0;
   if(!code) return err("errCode");
   if(P[code]) return err("errDup");
   if(!(st >= 0)) return err("errQty");
   put({code, ...base, stock: st, counted: null, addedBy: whoName(), addedAt: Date.now()});
+  logEv(code, "add", {stock: st});
   toast(T("added"));
   sel = code;
   newCode = "";
-  location.replace("#update");
+  location.replace(isMgr ? "#update" : "#products");
 };
 $("#delBtn").onclick = async () => {
   const p = editCode && P[editCode];
+  if(!isMgr){ toast(T("ownerOnly")); return; }
   if(!p || !(await ask(T("delAsk", {x: pname(p)})))) return;
+  logEv(p.code, "delete", {stock: p.stock || 0});
   del(p.code); sel = null; editCode = null; go("home");
 };
 
@@ -1100,11 +1223,13 @@ $$("[data-op]").forEach(b => b.onclick = () => setOp(b.dataset.op));
 $("#uQty").oninput = updPreview;
 $$("[data-s]").forEach(b => b.onclick = () => { $("#uQty").value = (parseInt($("#uQty").value, 10) || 0) + parseInt(b.dataset.s, 10); updPreview(); });
 $("#uEdit").onclick = () => { editCode = sel; go("add"); };
+$("#uHist").onclick = () => openHist(sel);
 $("#updList").onclick = e => { const r = e.target.closest("[data-c]"); if(r){ sel = r.dataset.c; openUpdate(sel); } };
 $("#updQ").oninput = render;
 $("#updForm").onsubmit = e => {
   e.preventDefault();
   const p = P[sel]; if(!p) return;
+  if(!isMgr){ toast(T("ownerOnly")); return; }
   const q = parseInt($("#uQty").value, 10);
   if(!(q > 0)){ $("#updErr").textContent = T("errQty"); return; }
   const s = p.stock || 0, delta = op === "add" ? q : -q, n = s + delta;
@@ -1117,6 +1242,7 @@ $("#updForm").onsubmit = e => {
     F.setDoc(cref(p.code), {code: p.code, cost}).catch(fail);
   }
   bump(sel, "stock", delta, {lastMove: {op, qty: q, by: whoName(), at: Date.now()}});
+  logEv(sel, op === "add" ? "in" : "out", {qty: q, from: s, to: n});
   toast(T("updated") + " : " + n);
   openUpdate(sel);
 };
@@ -1124,7 +1250,10 @@ $("#updForm").onsubmit = e => {
 // ---------- Products list ----------
 $("#q").oninput = render;
 $$("[data-f]").forEach(b => b.onclick = () => { lf = b.dataset.f; $$("[data-f]").forEach(x => x.classList.toggle("on", x === b)); render(); });
-$("#rows").onclick = e => { const r = e.target.closest("[data-c]"); if(r){ sel = r.dataset.c; go("update"); } };
+$("#rows").onclick = e => {
+  const r = e.target.closest("[data-c]"); if(!r) return;
+  if(isMgr){ sel = r.dataset.c; go("update"); } else { editCode = r.dataset.c; go("add"); }
+};
 
 // ---------- Count ----------
 let cCode = null;
@@ -1148,8 +1277,11 @@ $("#cForm").onsubmit = e => {
   const raw = $("#cQty").value.trim(), q = raw === "" ? null : parseInt(raw, 10);
   if(q != null && !(q >= 0)){ $("#cErr").textContent = T("errQty"); return; }
   const upd = {counted: q, countNote: $("#cNote").value.trim().slice(0, 300), countBy: q == null ? "" : whoName(), countAt: q == null ? 0 : Date.now(), changedAt: Date.now()};
+  upd.changedBy = whoName();
   P[cCode] = {...p, ...upd};
   F.updateDoc(pref(cCode), upd).catch(fail);
+  if(q == null){ if(p.counted != null) logEv(cCode, "countClear", {}); }
+  else logEv(cCode, "count", {qty: q, sys: p.stock || 0, note: upd.countNote});
   render();
   toast(T("saved"));
   closeCount();
@@ -1158,13 +1290,15 @@ $("#cRows").onclick = e => { const r = e.target.closest("[data-c]"); if(r && P[r
 $("#cq").oninput = render;
 $$("[data-cf]").forEach(b => b.onclick = () => { cf = b.dataset.cf; $$("[data-cf]").forEach(x => x.classList.toggle("on", x === b)); render(); });
 $("#applyBtn").onclick = async () => {
+  if(!isMgr){ toast(T("ownerOnly")); return; }
   const c = counts().c;
   if(!c.length || !(await ask(T("applyAsk", {n: c.length})))) return;
   const who = whoName(), at = Date.now();
   c.forEach(p => {
-    const upd = {stock: p.counted, counted: null, countNote: "", changedAt: at, lastCheck: {from: p.stock || 0, to: p.counted, by: p.countBy || who, note: p.countNote || "", at}};
+    const upd = {stock: p.counted, counted: null, countNote: "", changedAt: at, changedBy: who, lastCheck: {from: p.stock || 0, to: p.counted, by: p.countBy || who, note: p.countNote || "", at}};
     P[p.code] = {...p, ...upd};
     F.updateDoc(pref(p.code), upd).catch(fail);
+    logEv(p.code, "apply", {from: upd.lastCheck.from, to: p.counted, countBy: p.countBy || "", note: p.countNote || ""});
   });
   render();
   toast(T("applied"));
@@ -1173,21 +1307,22 @@ $("#clearBtn").onclick = async () => {
   const c = Object.values(P).filter(p => p.counted != null || p.countNote);
   if(!c.length || !(await ask(T("clearAsk")))) return;
   c.forEach(p => {
-    const upd = {counted: null, countNote: "", countBy: "", countAt: 0, changedAt: Date.now()};
+    const upd = {counted: null, countNote: "", countBy: "", countAt: 0, changedAt: Date.now(), changedBy: whoName()};
     P[p.code] = {...p, ...upd};
     F.updateDoc(pref(p.code), upd).catch(fail);
+    logEv(p.code, "countClear", {});
   });
   render();
   toast(T("cleared"));
 };
 function reportText(){
   const k = counts(), t = totals(), all = list(), who = whoName();
-  const when = new Date().toLocaleString(lang === "ar" ? "ar-TN" : lang === "fr" ? "fr-FR" : "en-GB", {dateStyle:"medium", timeStyle:"short"});
-  const out = [T("repHead"), when];
+  const out = [T("repHead"), when(Date.now())];
   if(who) out.push(T("repBy") + ": " + who);
   out.push("", T("repSum", {a: k.c.length, b: all.length}),
     isMgr ? T("repDiff", {n: k.d.length, u: sgn(k.units) || "0", v: (k.value < 0 ? "−" : "") + money(Math.abs(k.value))}) : T("repDiffU", {n: k.d.length, u: sgn(k.units) || "0"}), "");
-  k.d.forEach(p => out.push("• " + pname(p) + " (" + p.code + "): " + T("repSys", {a: p.stock || 0, b: p.counted}) + " → " + sgn(p.counted - (p.stock || 0))));
+  k.d.forEach(p => out.push("• " + pname(p) + " (" + p.code + "): " + T("repSys", {a: p.stock || 0, b: p.counted}) + " → " + sgn(p.counted - (p.stock || 0))
+    + (p.countAt ? " [" + (p.countBy ? p.countBy + ", " : "") + when(p.countAt) + "]" : "")));
   const noted = all.filter(p => p.countNote);
   if(noted.length){ out.push("", T("repNotes") + ":"); noted.forEach(p => out.push("• " + pname(p) + " (" + p.code + "): " + p.countNote)); }
   if(isMgr) out.push("", T("repVal", {c: money(t.cost), s: money(t.sale)}));
@@ -1203,6 +1338,17 @@ $("#copyRep").onclick = () => copy(reportText());
 $$("[data-l]").forEach(b => b.onclick = () => { lang = b.dataset.l; ls.set("zs_lang", lang); applyText(); render(); });
 $("#who").value = ls.get("zs_who") || "";
 $("#who").oninput = e => ls.set("zs_who", e.target.value);
+// Who did what and when, per barcode (dates in ISO format, UTC)
+function syncDetails(all){
+  const iso = ms => ms ? new Date(ms).toISOString() : undefined, d = {};
+  all.forEach(p => {
+    d[p.code] = {addedAt: iso(p.addedAt), addedBy: p.addedBy || undefined, changedAt: iso(p.changedAt), changedBy: p.changedBy || undefined,
+      countAt: p.counted != null ? iso(p.countAt) : undefined, countBy: p.counted != null ? p.countBy || undefined : undefined,
+      lastMove: p.lastMove ? {...p.lastMove, at: iso(p.lastMove.at)} : undefined,
+      lastCheck: p.lastCheck ? {...p.lastCheck, at: iso(p.lastCheck.at)} : undefined};
+  });
+  return d;
+}
 function syncData(){
   // Same shape as the POS backup: products in POS format plus a stock map by barcode (photos stay in this app)
   const all = list(), stock = {}, counted = {}, notes = {};
@@ -1210,7 +1356,7 @@ function syncData(){
   return {format: "zitouna-stock-sync", version: 1, exportedAt: new Date().toISOString(), by: whoName(),
     products: all.map(p => ({code: p.code, cat: p.cat || "other", fr: p.fr, ar: p.ar || "", en: p.en || "", price: p.price || 0,
       cost: isMgr ? p.cost || 0 : undefined, ic: (CATS.find(c => c.id === p.cat) || CATS[1]).ic})),
-    stock, counted, notes};
+    stock, counted, notes, details: syncDetails(all)};
 }
 $("#copySync").onclick = () => copy(JSON.stringify(syncData()));
 $("#dlBtn").onclick = async () => {
@@ -1230,18 +1376,21 @@ $("#dlBtn").onclick = async () => {
 async function importData(text){
   let d = null;
   try { d = JSON.parse(text); } catch(e) {}
+  if(!isMgr){ toast(T("ownerOnly")); return false; }
   if(!d || !Array.isArray(d.products)){ toast(T("impErr")); return false; }
   const prods = d.products.filter(p => p && p.code != null && p.fr);
   if(!prods.length){ toast(T("impErr")); return false; }
   if(!(await ask(T("impAsk", {n: prods.length})))) return false;
   const st = d.stock || {};
   prods.forEach(x => {
-    const code = String(x.code), old = P[code] || {counted: null};
+    const code = String(x.code), isNew = !P[code], old = P[code] || {counted: null, addedBy: whoName(), addedAt: Date.now()};
     const np = {...old, code, cat: x.cat || "other", fr: String(x.fr), ar: String(x.ar || ""), en: String(x.en || ""),
       price: +x.price || 0, stock: st[code] != null ? +st[code] || 0 : (old.stock || 0)};
     if(safeImg(x.img)) np.img = x.img;
     if(isMgr) np.cost = +x.cost || old.cost || 0; else delete np.cost;
     put(np);
+    if(isNew) logEv(code, "add", {stock: np.stock, src: "import"});
+    else if(np.stock !== (old.stock || 0)) logEv(code, "import", {from: old.stock || 0, to: np.stock});
   });
   toast(T("imported", {n: prods.length}));
   return true;
@@ -1275,6 +1424,7 @@ function lockNow(){
   actor = null;
   saveActor();
   ["#cSheet", "#pinSheet", "#badgeSheet"].forEach(s => { $(s).hidden = true; });
+  closeHist();
   if(user && !isMgr) showLock(); else setStatus();
 }
 let pinBuf = "", fails = 0, waitUntil = 0, scanBuf = "", scanAt = 0;
@@ -1437,7 +1587,7 @@ $("#askYes").onclick = () => finish(true);
 $("#askNo").onclick = () => finish(false);
 let tt = 0;
 function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); }
-document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!$("#ask").hidden) finish(false); else if(!$("#cSheet").hidden) closeCount(); } });
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!$("#ask").hidden) finish(false); else if(!$("#cSheet").hidden) closeCount(); else if(!$("#hSheet").hidden) closeHist(); } });
 
 // ---------- Start ----------
 applyText();
