@@ -158,7 +158,7 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:p
 .pcard{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
 .pcard img,.pcard .ph{width:130px;height:110px;border-radius:12px;object-fit:cover;background:var(--soft)}
 #uImg{display:block}
-.pcard .ph{display:grid;place-items:center;font-size:42px;font-weight:700;color:var(--gd)}
+.pcard .ph{display:grid;place-items:center;font-size:58px;font-weight:700;color:var(--gd)}
 .pcard h3{font-size:22px}
 .pcard .pr{color:var(--mut);margin:2px 0 8px}
 .kv{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-weight:500}
@@ -175,6 +175,7 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:p
 .picker input{margin-bottom:10px}
 .plist{display:grid;gap:8px}
 .pitem{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;padding:8px 12px;min-height:72px;font-weight:400}
+.pitem .ph{font-size:30px!important}
 .pitem img,.pitem .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--soft);display:grid;place-items:center;color:var(--gd);font-weight:700;font-size:20px}
 .pitem b{display:block;font-weight:500;overflow-wrap:anywhere}
 .pitem small{color:var(--mut);font-size:13px}
@@ -202,6 +203,10 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:p
 .d{display:inline-block;border-radius:99px;padding:1px 8px;font-size:14px;font-weight:700}
 .d.p{background:var(--soft);color:var(--gd)}.d.m{background:light-dark(#fdeee7,#3a1f16);color:var(--red)}
 .acts{display:grid;gap:10px;margin-top:14px}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:12px;background:#157a42;color:#fff;font-weight:700;text-decoration:none;font-size:17px;text-align:center}
+.btn-wa:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.scanpic{width:110px;height:110px;margin:6px auto;display:grid;place-items:center;font-size:72px}
+.bowl{display:block;width:88%;height:88%}
 #v-count .chips button.on{background:var(--teal);border-color:var(--teal)}
 .btn-o{border-color:var(--teal);color:var(--teal);font-weight:700}
 h3.sec{font-size:18px;margin:18px 0 8px}
@@ -295,7 +300,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.3</span>
+    <span>v2.4</span>
   </div>
 </main>
 
@@ -391,6 +396,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     </div>
     <div class="acts">
       <button class="go mo" hidden id="applyBtn" style="background:var(--teal);border-color:var(--teal)" data-t="apply">Mettre le stock au compté</button>
+      <a class="btn-wa" id="waRep" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12l16-8-6 16-3-6zM11 14l9-10"/></svg><span data-t="waRep">Envoyer par WhatsApp</span></a>
       <button class="btn-o" id="copyRep" data-t="copyRep">Copier le rapport</button>
       <button id="clearBtn" data-t="clear">Effacer les comptages</button>
       <p class="ownonly" id="applyNote" data-t="applyStaff"></p>
@@ -638,16 +644,54 @@ saveErr:"لا تملك صلاحية الحفظ. تحقق من حسابك.",ok:"�
 hist:"السجل",histEmpty:"لا يوجد سجل بعد. ستظهر التغييرات القادمة هنا.",histErr:"السجل غير متاح. تحقق من الإنترنت أو قواعد Firebase.",histLoad:"جارٍ تحميل السجل…",initStaff:"المسؤول يضع المخزون الأولي. يمكنك جرد هذا المنتج في الجرد.",applyStaff:"المسؤول وحده يمكنه تغيير المخزون. جردك يُرسل إليه تلقائيًا.",ownerOnly:"المسؤول وحده يمكنه تغيير المخزون.",by:"بواسطة {n}",pendSync:"لم يُرسل بعد",clockWarn:"ساعة الجهاز تبدو خاطئة (الخادم: {t})",metaAdd:"أضافه {n}، {t}",metaAddT:"أُضيف {t}",metaChg:"آخر تغيير: {n}، {t}",metaChgT:"آخر تغيير: {t}",evAdd:"إنشاء المنتج · المخزون {n}",evEdit:"تعديل البطاقة: {f}",fName:"الاسم",fAr:"الاسم العربي",fEn:"الاسم الإنجليزي",fPrice:"السعر",fPhoto:"الصورة",fCat:"الصنف",fCost:"سعر الشراء",evIn:"توريد +{q} · المخزون {a} ← {b}",evOut:"سحب −{q} · المخزون {a} ← {b}",evCount:"الجرد: {q} (النظام {s})",evCount1:"مسح +1 · المجرود {q}",evCountClr:"مسح الجرد",evApply:"المخزون حسب الجرد: {a} ← {b}",evImp:"استيراد · المخزون {a} ← {b}",evImpNo:"استيراد البطاقة",evDel:"حذف المنتج · المخزون {n}",cntBy:"جرده {n}",noteX:"ملاحظة: {x}",repHead:"سوق الزيتونة – جرد المخزون",repBy:"جرد بواسطة",repSum:"المنتجات المجرودة: {a} من {b}",repDiff:"الفروقات: {n} منتجات، {u} وحدة، {v} بسعر الشراء",repDiffU:"الفروقات: {n} منتجات، {u} وحدة",repVal:"قيمة المخزون: {c} بسعر الشراء، {s} بسعر البيع",repSys:"النظام {a}، المجرود {b}"}
 };
 
-Object.assign(TX.fr, {cat:"Famille", unitL:"Vendu", uPiece:"À la pièce", uWeight:"Au poids", ug:"g", ukg:"kg", perKg:"par kg", famAll:"Toutes les familles", sumW:"{x} au poids", fUnit:"vente", unitStaff:"Seul le responsable peut changer pièce / poids.", eachKg:"Coût par kg de cette livraison (DT, facultatif)"});
-Object.assign(TX.ar, {cat:"العائلة", unitL:"طريقة البيع", uPiece:"بالقطعة", uWeight:"بالوزن", ug:"غ", ukg:"كغ", perKg:"للكيلوغرام", famAll:"كل العائلات", sumW:"{x} بالوزن", fUnit:"طريقة البيع", unitStaff:"المسؤول فقط يمكنه التغيير بين القطعة والوزن.", eachKg:"تكلفة الكيلوغرام لهذه الدفعة (DT، اختياري)"});
-Object.assign(TX.en, {cat:"Family", unitL:"Sold", uPiece:"By piece", uWeight:"By weight", ug:"g", ukg:"kg", perKg:"per kg", famAll:"All families", sumW:"{x} by weight", fUnit:"sold", unitStaff:"Only the manager can switch between piece and weight.", eachKg:"Cost per kg of this delivery (DT, optional)"});
+Object.assign(TX.fr, {waRep:"Envoyer par WhatsApp", waMore:"… et {n} autres écarts. Le rapport complet est copié : collez-le si besoin.", waOk:"Rapport copié aussi, au cas où WhatsApp ne s'ouvre pas", cat:"Famille", unitL:"Vendu", uPiece:"À la pièce", uWeight:"Au poids", ug:"g", ukg:"kg", perKg:"par kg", famAll:"Toutes les familles", sumW:"{x} au poids", fUnit:"vente", unitStaff:"Seul le responsable peut changer pièce / poids.", eachKg:"Coût par kg de cette livraison (DT, facultatif)"});
+Object.assign(TX.ar, {waRep:"إرسال عبر واتساب", waMore:"… و{n} فروقات أخرى. تم نسخ التقرير الكامل: الصقه عند الحاجة.", waOk:"تم نسخ التقرير أيضًا إذا لم يفتح واتساب", cat:"العائلة", unitL:"طريقة البيع", uPiece:"بالقطعة", uWeight:"بالوزن", ug:"غ", ukg:"كغ", perKg:"للكيلوغرام", famAll:"كل العائلات", sumW:"{x} بالوزن", fUnit:"طريقة البيع", unitStaff:"المسؤول فقط يمكنه التغيير بين القطعة والوزن.", eachKg:"تكلفة الكيلوغرام لهذه الدفعة (DT، اختياري)"});
+Object.assign(TX.en, {waRep:"Send by WhatsApp", waMore:"… and {n} more differences. The full report is copied: paste it if needed.", waOk:"Report copied too, in case WhatsApp does not open", cat:"Family", unitL:"Sold", uPiece:"By piece", uWeight:"By weight", ug:"g", ukg:"kg", perKg:"per kg", famAll:"All families", sumW:"{x} by weight", fUnit:"sold", unitStaff:"Only the manager can switch between piece and weight.", eachKg:"Cost per kg of this delivery (DT, optional)"});
 
 let lang = ls.get("zs_lang") || "fr";
 if(!TX[lang]) lang = "fr";
 const T = (k, v) => { let s = (TX[lang][k] ?? TX.fr[k] ?? k); if(v) for(const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
 const pname = p => (lang === "ar" ? (p.ar || p.fr) : lang === "en" ? (p.en || p.fr) : p.fr) || p.code;
 const sgn = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
-const imgTag = p => { const s = safeImg(p && p.img); return s ? `<img src="${s}" alt="">` : `<span class="ph">${esc(pname(p || {}).charAt(0).toUpperCase())}</span>`; };
+// ---------- Automatic pictures ----------
+// Same as on the till: a product without its own photo or icon gets one: spices get a bowl in the colour of the spice, others the picture of their family.
+// [name in French, English or Arabic (accents removed), colour, dark shade, small extra picture]
+const SPICES = [
+  [/paprika|piment doux|poivron|بابريكا|فلفل حلو/, "#d23a1c", "#a32710", "🌶️"],
+  [/harissa|piment|chil+i|cayenne|felfel|هريسة|فلفل حار|فلفل احمر/, "#a81e12", "#7c120a", "🌶️"],
+  [/curcuma|turmeric|kurkum|كركم/, "#efa91a", "#c98308", ""],
+  [/cumin|kamoun|kammoun|كمون/, "#a9783c", "#805626", ""],
+  [/ras.?el.?hanout|راس الحانوت/, "#b06a2a", "#84491a", ""],
+  [/coriandre|coriander|tabel|كزبرة|تابل/, "#b9a05c", "#8f793c", ""],
+  [/carvi|caraway|كروية/, "#7b5533", "#573a20", ""],
+  [/cannelle|cinnamon|قرفة/, "#9c5426", "#733a16", ""],
+  [/gingembre|ginger|زنجبيل/, "#dfc585", "#b99c57", ""],
+  [/safran|saffron|زعفران/, "#dd4a12", "#ab3207", ""],
+  [/poivre blanc|white pepper/, "#e6dcc3", "#bfb393", ""],
+  [/poivre|black pepper|فلفل اسود|فلفل اكحل/, "#4d4742", "#2e2a27", ""],
+  [/girofle|clove|قرنفل/, "#5e3621", "#3e2213", ""],
+  [/muscade|nutmeg|جوزة الطيب/, "#8d6540", "#674627", ""],
+  [/sesame|jeljlen|سمسم|جلجلان/, "#eedfb6", "#c9b684", ""],
+  [/fenouil|fennel|\banis|بسباس|يانسون/, "#a3a85f", "#7b8040", ""],
+  [/menthe|\bmint\b|نعناع/, "#5f9340", "#436c2b", "🌿"],
+  [/thym|zaatar|زعتر/, "#7c864f", "#5b6436", "🌿"],
+  [/laurier|bay lea|رند/, "#6d8a49", "#4d6530", "🌿"],
+  [/\bail\b|garlic|ثوم/, "#f1e6c8", "#cdbf98", "🧄"],
+  [/oignon|onion|بصل/, "#e6cfa0", "#bfa570", "🧅"],
+  [/\bsel\b|\bsalt\b|ملح/, "#f7f7f4", "#d3d5d2", ""]
+];
+const plainTxt = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0653-\u0655]/g, "");
+function autoPic(p){
+  // An icon chosen on the till wins over the bowl, as it does there
+  if((!p.ic || p.ic === "🛒") && catOf(p).id === "spice"){
+    const n = [p.fr, p.en, p.ar].map(plainTxt).join(" | "), s = SPICES.find(x => x[0].test(n));
+    if(s) return `<svg class="bowl" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 35Q18 27 24 18Q32 5 40 18Q46 27 55 35Z" fill="${s[1]}"/><path d="M34 11Q38 14 41 20Q47 29 55 35H40Q43 24 34 11Z" fill="${s[2]}" opacity=".55"/><g fill="${s[2]}"><circle cx="26" cy="27" r="1.2"/><circle cx="32" cy="20" r="1.1"/><circle cx="21" cy="32" r="1.2"/><circle cx="33" cy="30" r="1.3"/></g><path d="M5 35H59Q58 55 40 57H24Q6 55 5 35Z" fill="#2f6f8f"/><path d="M5 35H59L58.4 40H5.6Z" fill="#4d95b8"/><path d="M12 47h40" stroke="#ffd21f" stroke-width="2.5" stroke-dasharray="3 4"/>${s[3] ? `<text x="47" y="62" font-size="25" text-anchor="middle">${s[3]}</text>` : ""}</svg>`;
+  }
+  // Its own icon, then the one of its family; "" when neither says anything (the first letter is shown)
+  const ic = p.ic && p.ic !== "🛒" ? p.ic : catOf(p).ic;
+  return ic && ic !== "🛒" ? esc(ic) : "";
+}
+const imgTag = p => { const s = safeImg(p && p.img); return s ? `<img src="${s}" alt="">` : `<span class="ph">${autoPic(p || {}) || esc(pname(p || {}).charAt(0).toUpperCase())}</span>`; };
 
 // ---------- Firebase: sign-in and the shared product list ----------
 // Products live in Firestore "products" (one document per barcode).
@@ -1142,7 +1186,7 @@ function showResult(code){
   } else {
     const s = p.stock || 0;
     r.innerHTML = `<div class="flag"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3f8f2c"/><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>${esc(T("found"))}</div>
-      ${safeImg(p.img) ? `<img class="thumb" src="${safeImg(p.img)}" alt="">` : ""}
+      ${safeImg(p.img) ? `<img class="thumb" src="${safeImg(p.img)}" alt="">` : autoPic(p) ? `<div class="scanpic" aria-hidden="true">${autoPic(p)}</div>` : ""}
       <h3>${esc(pname(p))}</h3><div class="pr">${esc(T("priceL", {p: priceTxt(p)}))}</div>
       <svg id="sBar" class="bc" hidden aria-hidden="true"></svg>
       <div class="stockline">${esc(T("cur"))} : <b class="${isLow(p) ? "low" : ""}">${esc(fmtQ(p, s))}</b></div>
@@ -1435,15 +1479,17 @@ $("#clearBtn").onclick = async () => {
   render();
   toast(T("cleared"));
 };
-function reportText(){
+// max: only that many differences are written out (a WhatsApp link can only carry so much text)
+function reportText(max = Infinity){
   const k = counts(), t = totals(), all = list(), who = whoName();
   const out = [T("repHead"), when(Date.now())];
   if(who) out.push(T("repBy") + ": " + who);
   out.push("", T("repSum", {a: k.c.length, b: all.length}),
     isMgr ? T("repDiff", {n: k.d.length, u: gapTxt(k), v: (k.value < 0 ? "−" : "") + money(Math.abs(k.value))}) : T("repDiffU", {n: k.d.length, u: gapTxt(k)}), "");
-  k.d.forEach(p => out.push("• " + pname(p) + " (" + p.code + "): " + T("repSys", {a: fmtQ(p, p.stock), b: fmtQ(p, p.counted)}) + " → " + sgnQ(p, p.counted - (p.stock || 0))
+  k.d.slice(0, max).forEach(p => out.push("• " + pname(p) + " (" + p.code + "): " + T("repSys", {a: fmtQ(p, p.stock), b: fmtQ(p, p.counted)}) + " → " + sgnQ(p, p.counted - (p.stock || 0))
     + (p.countAt ? " [" + (p.countBy ? p.countBy + ", " : "") + when(p.countAt) + "]" : "")));
-  const noted = all.filter(p => p.countNote);
+  if(k.d.length > max) out.push(T("waMore", {n: k.d.length - max}));
+  const noted = all.filter(p => p.countNote).slice(0, max);
   if(noted.length){ out.push("", T("repNotes") + ":"); noted.forEach(p => out.push("• " + pname(p) + " (" + p.code + "): " + p.countNote)); }
   if(isMgr) out.push("", T("repVal", {c: money(t.cost), s: money(t.sale)}));
   return out.join("\n");
@@ -1453,6 +1499,14 @@ async function copy(text){
   catch(e) { const o = $("#outTxt"); o.hidden = false; o.value = text; o.focus(); o.select(); toast(T("copyFail")); }
 }
 $("#copyRep").onclick = () => copy(reportText());
+// A real link, so no pop-up blocker stops it. No number: WhatsApp asks who to send it to
+$("#waRep").onclick = e => {
+  const full = reportText();
+  let txt = full, n = counts().d.length;
+  while(encodeURIComponent(txt).length > 6000 && n > 1){ n = Math.floor(n * .7); txt = reportText(n); }
+  e.currentTarget.href = "https://" + (/Android|iPhone|iPad|iPod/.test(navigator.userAgent) ? "wa.me/" : "api.whatsapp.com/send") + "?text=" + encodeURIComponent(txt);
+  try { navigator.clipboard.writeText(full).then(() => toast(T("waOk")), () => {}); } catch(err) {}
+};
 
 // ---------- Settings: language, name, sync file ----------
 $$("[data-l]").forEach(b => b.onclick = () => { lang = b.dataset.l; ls.set("zs_lang", lang); applyText(); render(); });
