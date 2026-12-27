@@ -85,10 +85,6 @@ label.f i{color:var(--red);font-style:normal}
 .status{margin:0 16px;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--g);flex:none}
 .dot.off{background:#e8862b}.dot.wait{background:#f2b632}
-.money{margin:12px 16px 0;background:var(--gd);color:#fff;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.money small{display:block;font-size:13px;opacity:.85}
-.money b{font-size:clamp(20px,5vw,28px);font-weight:800}
-.money p{grid-column:1/-1;margin:0;font-size:13px;opacity:.85}
 .tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px}
 .tile{border:0;border-radius:18px;color:#fff;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:clamp(17px,4.2vw,21px);font-weight:700;line-height:1.15;text-align:center;padding:14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .tile svg{width:58px;height:58px}
@@ -322,11 +318,6 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   </div>
   <div class="status" role="status"><span class="dot" id="dot"></span><span id="status"></span></div>
   <div class="oprow" id="opRow" hidden><span aria-hidden="true">👤</span><b id="opName"></b><button id="switchBtn" data-t="switchUser">Changer d'utilisateur</button></div>
-  <div class="money mo" hidden>
-    <div><small data-t="vCost">Valeur du stock au coût</small><b id="vCost">0.000 DT</b></div>
-    <div><small data-t="vSale">Au prix de vente</small><b id="vSale">0.000 DT</b></div>
-    <p id="noCost"></p>
-  </div>
   <div class="tiles">
     <button class="tile" style="background:var(--blue)" data-go="scan"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M6 16V8h8M34 8h8v8M42 32v8h-8M14 40H6v-8"/><path d="M14 16v16M19 16v16M24 16v16M29 16v16M34 16v16" stroke-width="3"/></svg><span data-t="tScan">Scanner Code-Barres</span></button>
     <button class="tile" style="background:var(--g)" data-go="add"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><path d="M24 14v20M14 24h20" stroke="#3f8f2c" stroke-width="5" stroke-linecap="round"/></svg><span data-t="tAdd">Ajouter Nouveau Produit</span></button>
@@ -335,11 +326,12 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <button class="tile wide" style="background:#a3421f" data-go="deliveries"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h24v23H4zM28 19h9l7 8v7H28"/><circle cx="14" cy="36" r="4.5" fill="#a3421f"/><circle cx="35" cy="36" r="4.5" fill="#a3421f"/></svg><span data-t="hDels">Livraisons</span><i class="nb" id="delNew" hidden style="font-style:normal"></i></button>
     <button class="tile wide" style="background:var(--teal)" data-go="count"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="38" rx="4"/><path d="M17 6v5h14V6M16 22l4 4 8-8M16 35h16"/></svg><span><span data-t="tCount">Inventaire (comptage)</span><small id="countSub"></small></span></button>
     <button class="tile wide mo" hidden style="background:#8a4b2a" data-go="reports"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h20l9 9v29H10z"/><path d="M24.5 17 34 34H15z" fill="#fff"/><path d="M24.5 23v5M24.5 31v.2" stroke="#8a4b2a" stroke-width="3"/></svg><span data-t="hReps">Rapports de comptage</span><i class="nb" id="repNew" hidden style="font-style:normal"></i></button>
+    <button class="tile wide mo" hidden style="background:#2c6b1d" data-go="value"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h36M12 42V28M24 42V18M36 42V8"/></svg><span data-t="hVal">Valeur du stock</span></button>
   </div>
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.6</span>
+    <span>v2.7</span>
   </div>
 </main>
 
@@ -481,6 +473,11 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 <main class="view" id="v-dreport" hidden>
   <div class="bar" style="background:#a3421f"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hDel"></h2></div>
   <div class="pad" id="dBody"></div>
+</main>
+
+<main class="view" id="v-value" hidden>
+  <div class="bar" style="background:#2c6b1d"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hVal">Valeur du stock</h2></div>
+  <div class="pad" id="valBody"></div>
 </main>
 
 <main class="view" id="v-reports" hidden>
@@ -756,6 +753,10 @@ Object.assign(TX.en, {"hReps": "Count reports", "hRep": "Count report", "sendRep
 Object.assign(TX.fr, {"hDels": "Livraisons", "hDel": "Livraison", "newDel": "+ Nouvelle livraison", "dSup": "Fournisseur", "dBuyer": "Qui a fait l'achat ?", "dProds": "Produits reçus", "dTotal": "Total", "dPhoto": "Photo de la facture", "dAddPhoto": "📷 Ajouter une photo", "dReq": "(obligatoire)", "dOpt": "(facultatif)", "dSend": "Envoyer au responsable", "dSaveM": "Enregistrer la livraison", "dSaveE": "Enregistrer les corrections", "dClear": "Vider ce formulaire", "dClearAsk": "Effacer tout ce qui est saisi dans cette livraison ?", "dMust": "Photo de la facture obligatoire", "dMustHelp": "Si c'est activé, l'équipe ne peut pas envoyer une livraison sans la photo de la facture.", "dQty": "Quantité reçue", "dPriceP": "Prix d'achat par pièce (DT)", "dPriceK": "Prix d'achat par kg (DT)", "dRemove": "Retirer de la livraison", "dNeedSup": "Indiquez le fournisseur.", "dNeedBuyer": "Indiquez qui a fait l'achat.", "dNeedLine": "Ajoutez au moins un produit.", "dNeedPhoto": "Ajoutez la photo de la facture.", "dBadPhoto": "Cette photo n'a pas pu être lue.", "dSending": "Envoi de la livraison…", "dSentOk": "Livraison envoyée au responsable ({t})", "dSentOff": "Hors ligne : la livraison partira toute seule au retour d'Internet. Ne vous déconnectez pas.", "dSentErr": "La livraison n'a pas été envoyée. Rien n'est perdu, tout est encore ici. Prévenez le responsable : les règles Firebase doivent être mises à jour.", "dNone": "Aucune livraison pour l'instant.", "dRulesErr": "Livraisons indisponibles. Publiez les nouvelles règles Firebase (version 2.6).", "dWait": "À valider", "dDone": "Dans le stock", "dUpN": "{n} prix en hausse", "dNoUp": "Aucune hausse", "dUpSec": "Prix en hausse ({n})", "dSameSec": "Prix stable ou en baisse ({n})", "dNewSec": "Pas de prix précédent ({n})", "dBought": "Acheté par {n}", "dEntered": "Saisi par {n}", "dOld": "Dernier prix", "dNow": "Nouveau prix", "dSell": "Prix de vente : {p}", "dLoss": "Vendu moins cher que le prix d'achat", "dRaise": "Passer le prix de vente à {p}", "dRaised": "Prix de vente passé à {p}", "dApply": "Valider et ajouter au stock", "dApplyAsk": "Ajouter {n} produits au stock ?", "dApplied": "Stock mis à jour", "dFix": "Corriger la livraison", "dDel": "Supprimer cette livraison", "dDelAsk": "Supprimer cette livraison et ses photos ? Le stock ne change pas.", "dGone": "Produit supprimé : il ne sera pas ajouté au stock.", "dPhotoErr": "Photo pas encore disponible.", "dMax": "150 produits au maximum par livraison.", "dQtyS": "Quantité", "dNoPhoto": "Aucune photo de facture."});
 Object.assign(TX.ar, {"hDels": "التوريدات", "hDel": "توريد", "newDel": "+ توريد جديد", "dSup": "المورّد", "dBuyer": "من قام بالشراء؟", "dProds": "المنتجات المستلمة", "dTotal": "المجموع", "dPhoto": "صورة الفاتورة", "dAddPhoto": "📷 إضافة صورة", "dReq": "(إجباري)", "dOpt": "(اختياري)", "dSend": "إرسال إلى المسؤول", "dSaveM": "حفظ التوريد", "dSaveE": "حفظ التصحيحات", "dClear": "إفراغ النموذج", "dClearAsk": "مسح كل ما كُتب في هذا التوريد؟", "dMust": "صورة الفاتورة إجبارية", "dMustHelp": "عند التفعيل، لا يمكن للفريق إرسال توريد دون صورة الفاتورة.", "dQty": "الكمية المستلمة", "dPriceP": "سعر الشراء للقطعة (DT)", "dPriceK": "سعر الشراء للكيلوغرام (DT)", "dRemove": "حذف من التوريد", "dNeedSup": "أدخل اسم المورّد.", "dNeedBuyer": "أدخل اسم من قام بالشراء.", "dNeedLine": "أضف منتجًا واحدًا على الأقل.", "dNeedPhoto": "أضف صورة الفاتورة.", "dBadPhoto": "تعذّرت قراءة هذه الصورة.", "dSending": "جارٍ إرسال التوريد…", "dSentOk": "تم إرسال التوريد إلى المسؤول ({t})", "dSentOff": "لا يوجد إنترنت: سيُرسل التوريد تلقائيًا عند عودة الاتصال. لا تسجّل الخروج.", "dSentErr": "لم يُرسل التوريد. لم يضع شيء، كل شيء ما زال هنا. أخبر المسؤول: يجب تحديث قواعد Firebase.", "dNone": "لا توجد توريدات بعد.", "dRulesErr": "التوريدات غير متاحة. انشر قواعد Firebase الجديدة (الإصدار 2.6).", "dWait": "بانتظار الموافقة", "dDone": "في المخزون", "dUpN": "أسعار مرتفعة: {n}", "dNoUp": "لا ارتفاع", "dUpSec": "أسعار ارتفعت ({n})", "dSameSec": "سعر ثابت أو أقل ({n})", "dNewSec": "لا يوجد سعر سابق ({n})", "dBought": "اشتراه {n}", "dEntered": "أدخله {n}", "dOld": "آخر سعر", "dNow": "السعر الجديد", "dSell": "سعر البيع: {p}", "dLoss": "يُباع بأقل من سعر الشراء", "dRaise": "تغيير سعر البيع إلى {p}", "dRaised": "تم تغيير سعر البيع إلى {p}", "dApply": "الموافقة والإضافة إلى المخزون", "dApplyAsk": "إضافة {n} منتجات إلى المخزون؟", "dApplied": "تم تحديث المخزون", "dFix": "تصحيح التوريد", "dDel": "حذف هذا التوريد", "dDelAsk": "حذف هذا التوريد وصوره؟ لن يتغير المخزون.", "dGone": "منتج محذوف: لن يُضاف إلى المخزون.", "dPhotoErr": "الصورة غير متاحة بعد.", "dMax": "150 منتجًا كحد أقصى لكل توريد.", "dQtyS": "الكمية", "dNoPhoto": "لا توجد صورة للفاتورة."});
 Object.assign(TX.en, {"hDels": "Deliveries", "hDel": "Delivery", "newDel": "+ New delivery", "dSup": "Supplier", "dBuyer": "Who did the buying?", "dProds": "Products received", "dTotal": "Total", "dPhoto": "Photo of the invoice", "dAddPhoto": "📷 Add a photo", "dReq": "(required)", "dOpt": "(optional)", "dSend": "Send to the manager", "dSaveM": "Save the delivery", "dSaveE": "Save the corrections", "dClear": "Empty this form", "dClearAsk": "Erase everything typed in this delivery?", "dMust": "Invoice photo required", "dMustHelp": "When this is on, staff can't send a delivery without the photo of the invoice.", "dQty": "Quantity received", "dPriceP": "Price paid per piece (DT)", "dPriceK": "Price paid per kg (DT)", "dRemove": "Remove from the delivery", "dNeedSup": "Enter the supplier.", "dNeedBuyer": "Enter who did the buying.", "dNeedLine": "Add at least one product.", "dNeedPhoto": "Add the photo of the invoice.", "dBadPhoto": "This photo could not be read.", "dSending": "Sending the delivery…", "dSentOk": "Delivery sent to the manager ({t})", "dSentOff": "Offline: the delivery will go by itself when the internet is back. Don't sign out.", "dSentErr": "The delivery was not sent. Nothing is lost, it is all still here. Tell the manager: the Firebase rules need updating.", "dNone": "No deliveries yet.", "dRulesErr": "Deliveries not available. Publish the new Firebase rules (version 2.6).", "dWait": "To approve", "dDone": "In stock", "dUpN": "{n} prices up", "dNoUp": "No increase", "dUpSec": "Prices gone up ({n})", "dSameSec": "Same price or lower ({n})", "dNewSec": "No previous price ({n})", "dBought": "Bought by {n}", "dEntered": "Entered by {n}", "dOld": "Last price", "dNow": "New price", "dSell": "Selling price: {p}", "dLoss": "Selling for less than it costs", "dRaise": "Set the selling price to {p}", "dRaised": "Selling price set to {p}", "dApply": "Approve and add to stock", "dApplyAsk": "Add {n} products to the stock?", "dApplied": "Stock updated", "dFix": "Correct the delivery", "dDel": "Delete this delivery", "dDelAsk": "Delete this delivery and its photos? The stock doesn't change.", "dGone": "Product deleted: it won't be added to the stock.", "dPhotoErr": "Photo not available yet.", "dMax": "150 products at most in one delivery.", "dQtyS": "Quantity", "dNoPhoto": "No invoice photo."});
+
+Object.assign(TX.fr, {"hVal": "Valeur du stock", "vMargin": "Marge possible", "vMarginH": "Si tout se vend au prix affiché. Seuls les produits avec un prix d'achat sont comptés.", "vFam": "Par famille", "vProds": "{n} produits", "vNoCost": "Sans prix d'achat ({n})", "vNoCostH": "Touchez un produit pour ajouter son prix d'achat.", "vAtCost": "au coût"});
+Object.assign(TX.ar, {"hVal": "قيمة المخزون", "vMargin": "الربح الممكن", "vMarginH": "إذا بيع كل شيء بالسعر الحالي. تُحسب فقط المنتجات التي لها سعر شراء.", "vFam": "حسب العائلة", "vProds": "عدد المنتجات: {n}", "vNoCost": "بدون سعر شراء ({n})", "vNoCostH": "اضغط على منتج لإضافة سعر شرائه.", "vAtCost": "بالتكلفة"});
+Object.assign(TX.en, {"hVal": "Stock value", "vMargin": "Possible profit", "vMarginH": "If everything sells at the current price. Only products with a cost price are counted.", "vFam": "By family", "vProds": "{n} products", "vNoCost": "No cost price ({n})", "vNoCostH": "Tap a product to add its cost price.", "vAtCost": "at cost"});
 
 let lang = ls.get("zs_lang") || "fr";
 if(!TX[lang]) lang = "fr";
@@ -1033,7 +1034,7 @@ function applyRole(){
   $("#sendRep").hidden = isMgr;
   watchReps(); watchDels();
   if(curView === "add") openAddRole();
-  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport"].includes(curView)) go("home");
+  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "value"].includes(curView)) go("home");
   setStatus();
   // A manager's own device doesn't need the PIN screen
   if(isMgr && curView === "lock") show(location.hash.slice(1) || "home");
@@ -1068,7 +1069,7 @@ $("#outBtn").onclick = async () => {
 };
 
 // ---------- Screens ----------
-const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "setup"];
+const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "value", "setup"];
 let curView = "home", sel = null, editCode = null, newCode = "";
 function go(v){ const h = v === "home" ? "" : v; if(location.hash.slice(1) === h) show(v); else location.hash = h; }
 function show(v){
@@ -1077,7 +1078,7 @@ function show(v){
   if(!VIEWS.includes(v)) v = "home";
   // Only the owner changes stock
   if(v === "deliveries" && !isMgr) v = "delivery";   // staff only fill in deliveries, the list is for the manager
-  if(["update", "reports", "report", "dreport"].includes(v) && !isMgr) v = "home";
+  if(["update", "reports", "report", "dreport", "value"].includes(v) && !isMgr) v = "home";
   if(v === "dreport" && !curDel) v = "deliveries";
   if(v !== "add" && v !== "delivery") backTo = "";
   if(v === "report" && !curRep) v = "reports";
@@ -1147,9 +1148,7 @@ let lf = "all", cf = "todo";
 function render(){
   if(!user) return;
   const t = totals(), all = list(), k = counts();
-  $("#vCost").textContent = money(t.cost);
-  $("#vSale").textContent = money(t.sale);
-  $("#noCost").textContent = t.noCost ? T("noCost", {n: t.noCost}) : "";
+  if(curView === "value") drawValue();
   $("#countSub").textContent = all.length ? T("countSub", {a: k.c.length, b: all.length}) : "";
 
   if(curView === "products"){
@@ -1622,6 +1621,19 @@ function reportText(max = Infinity){
   if(isMgr) out.push("", T("repVal", {c: money(t.cost), s: money(t.sale)}));
   return out.join("\n");
 }
+// ---------- Stock value (managers) ----------
+function drawValue(){
+  if(!isMgr) return;
+  const all = list(), t = totals(all), has = p => (p.stock || 0) > 0;
+  const priced = totals(all.filter(p => p.cost)), miss = all.filter(p => !p.cost), gain = priced.sale - priced.cost;
+  const fams = CATS.map(c => { const ps = all.filter(p => catOf(p).id === c.id); return {c, n: ps.filter(has).length, t: totals(ps)}; }).filter(x => x.n).sort((x, y) => y.t.sale - x.t.sale);
+  $("#valBody").innerHTML = all.length ? `<div class="stats"><div><b>${esc(money(t.cost))}</b><span>${esc(T("vCost"))}</span></div><div><b>${esc(money(t.sale))}</b><span>${esc(T("vSale"))}</span></div>
+      <div style="grid-column:1/-1"><b class="${gain < 0 ? "warn" : ""}">${gain < 0 ? "−" : ""}${esc(money(Math.abs(gain)))}</b><span>${esc(T("vMargin"))}. ${esc(T("vMarginH"))}</span></div></div>
+    ${fams.length ? `<h3 class="rsec">${esc(T("vFam"))}</h3>` + fams.map(x => `<div class="dl"><span><b>${esc(x.c.ic + " " + catName(x.c))}</b><small>${esc(T("vProds", {n: x.n}))} · ${esc(money(x.t.cost))} ${esc(T("vAtCost"))}</small></span><strong>${esc(money(x.t.sale))}</strong></div>`).join("") : ""}
+    ${miss.length ? `<h3 class="rsec">${esc(T("vNoCost", {n: miss.length}))}</h3><p class="hmeta">${esc(T("vNoCostH"))}</p><div class="plist">${miss.slice(0, 300).map(p => item(p, stockCell(p))).join("")}</div>` : ""}` : `<div class="empty">${esc(T("empty"))}</div>`;
+}
+$("#valBody").onclick = e => { const r = e.target.closest("[data-c]"); if(r){ editCode = r.dataset.c; go("add"); const d = $("#aCost").closest("details"); if(d) d.open = true; } };
+
 // ---------- Deliveries ----------
 // Staff write down what arrived, who bought it and the price paid ("deliveries"), with photos of the invoice ("invoices").
 // Nothing touches the stock until the manager approves. Only managers can read deliveries, invoices and earlier prices.
