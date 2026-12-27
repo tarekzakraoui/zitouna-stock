@@ -1,4 +1,4 @@
-# Zitouna Stock – standalone app (v2.5)
+# Zitouna Stock – standalone app (v2.6)
 
 This is the stock check app as its own app. It installs on iPhone, iPad, Android and Windows from one link, opens with no internet, and sends every change to the shared stock list once the connection comes back.
 
@@ -138,7 +138,7 @@ Products, prices, cost prices and stock come across. **Photos and counts in prog
 
 ## Publishing a new version later
 1. Replace the files in `public/` with the new ones.
-2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.5.0";` to a new number, for example `v2.5.1`.
+2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.6.0";` to a new number, for example `v2.6.1`.
 3. Run `firebase deploy --project YOUR-PROJECT-ID` again.
 
 Devices pick up the new version the next time they open the app online. It may take two openings.
@@ -150,6 +150,15 @@ Devices pick up the new version the next time they open the app online. It may t
 
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
+
+## What's new in v2.6
+
+- **Deliveries.** Staff enter the supplier, who did the buying, the products, quantities and prices paid, and up to 3 photos of the invoice, then send it to the manager. Nothing is added to the stock until the manager approves it.
+- **Price rises in red.** The manager's page compares each price with the last delivery (or the cost price if there is none yet). Rises are at the top with a red triangle, the old and new price, and who bought it. One tap sets a new selling price that keeps the same margin, rounded up to 50 millimes.
+- **Invoice photo switch** (manager only): **Settings › Deliveries › Invoice photo required**. When it's on, staff can't send a delivery without a photo.
+- Staff never see earlier supplier prices.
+
+**Update the Firebase rules (needed for v2.6):** publish the whole of `firestore.rules` with your own emails in the two lists at the top. Until you do, deliveries can't be sent, and what was typed stays on the form.
 
 ## What's new in v2.5
 

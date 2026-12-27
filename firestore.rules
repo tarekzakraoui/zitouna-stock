@@ -56,7 +56,7 @@ service cloud.firestore {
       allow write: if isManager();
     }
 
-    // Product families: read by everyone on the team, changed by managers only
+    // Product families and the delivery photo switch: read by everyone on the team, changed by managers only
     match /settings/{id} {
       allow read: if isStaff();
       allow write: if isManager();
@@ -74,6 +74,27 @@ service cloud.firestore {
       allow read, delete: if isManager();
       allow update: if isManager()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen']);
+    }
+
+    // Deliveries: staff can send one, only managers can read, correct, approve or delete them
+    match /deliveries/{id} {
+      allow create: if isStaff()
+        && request.resource.data.keys().hasOnly(['sup', 'buyer', 'lines', 'photos', 'by', 'at', 'status', 'seen', 'acct', 'server'])
+        && request.resource.data.server == request.time
+        && request.resource.data.at is number
+        && request.resource.data.lines is list
+        && request.resource.data.status == 'new';
+      allow read, delete: if isManager();
+      allow update: if isManager()
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['by', 'at', 'acct', 'server', 'photos']);
+    }
+    // Photos of the suppliers' invoices: never changed once sent
+    match /invoices/{id} {
+      allow create: if isStaff()
+        && request.resource.data.keys().hasOnly(['img', 'at', 'server'])
+        && request.resource.data.img is string
+        && request.resource.data.server == request.time;
+      allow read, delete: if isManager();
     }
 
     // Cost prices: managers only

@@ -131,6 +131,17 @@ label.f i{color:var(--red);font-style:normal}
 .btn-b{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
 .btn-t{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
 .btns .full{grid-column:1/-1}
+/* deliveries */
+.dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;width:100%;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-top:8px}
+.dl b{display:block;overflow-wrap:anywhere}.dl small{display:block;color:var(--mut);font-size:14px;font-weight:400}.dl strong{white-space:nowrap}
+.shots{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.shots button{padding:0;width:96px;height:120px;border-radius:12px;overflow:hidden;position:relative}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.shots i{position:absolute;top:4px;inset-inline-end:4px;background:#c0392b;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-style:normal;font-weight:800}
+.dtot{display:flex;justify-content:space-between;gap:10px;font-size:19px;font-weight:700;margin:14px 0}
+.big{position:fixed;inset:0;background:#000;z-index:30;overflow:auto}
+.big img{width:100%;display:block}.big img.zoom{width:260%;max-width:none}
+.big button{position:fixed;top:12px;inset-inline-end:12px;z-index:31}
 /* count reports */
 .tile{position:relative}
 .nb{position:absolute;top:10px;inset-inline-end:12px;background:#d32f1f;color:#fff;border:2px solid #fff;border-radius:99px;min-width:32px;height:32px;padding:0 8px;display:grid;place-items:center;font-size:16px;font-weight:800}
@@ -321,13 +332,14 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <button class="tile" style="background:var(--g)" data-go="add"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><path d="M24 14v20M14 24h20" stroke="#3f8f2c" stroke-width="5" stroke-linecap="round"/></svg><span data-t="tAdd">Ajouter Nouveau Produit</span></button>
     <button class="tile mo" hidden style="background:var(--orange)" data-go="update"><svg viewBox="0 0 48 48"><path d="M24 6 42 14v20L24 42 6 34V14z" fill="#fff"/><path d="M6 14l18 8 18-8M24 22v20" stroke="#e8862b" stroke-width="2.5" fill="none"/><path d="M15 10l18 8" stroke="#e8862b" stroke-width="2.5"/></svg><span data-t="tUpd">Mettre à Jour Stock</span></button>
     <button class="tile" style="background:var(--purple)" data-go="products"><svg viewBox="0 0 48 48" fill="#fff"><circle cx="9" cy="12" r="4"/><circle cx="9" cy="24" r="4"/><circle cx="9" cy="36" r="4"/><rect x="18" y="9" width="24" height="6" rx="3"/><rect x="18" y="21" width="24" height="6" rx="3"/><rect x="18" y="33" width="24" height="6" rx="3"/></svg><span data-t="tList">Voir Produits (Stock Actuel)</span></button>
+    <button class="tile wide" style="background:#a3421f" data-go="deliveries"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h24v23H4zM28 19h9l7 8v7H28"/><circle cx="14" cy="36" r="4.5" fill="#a3421f"/><circle cx="35" cy="36" r="4.5" fill="#a3421f"/></svg><span data-t="hDels">Livraisons</span><i class="nb" id="delNew" hidden style="font-style:normal"></i></button>
     <button class="tile wide" style="background:var(--teal)" data-go="count"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="38" rx="4"/><path d="M17 6v5h14V6M16 22l4 4 8-8M16 35h16"/></svg><span><span data-t="tCount">Inventaire (comptage)</span><small id="countSub"></small></span></button>
     <button class="tile wide mo" hidden style="background:#8a4b2a" data-go="reports"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h20l9 9v29H10z"/><path d="M24.5 17 34 34H15z" fill="#fff"/><path d="M24.5 23v5M24.5 31v.2" stroke="#8a4b2a" stroke-width="3"/></svg><span data-t="hReps">Rapports de comptage</span><i class="nb" id="repNew" hidden style="font-style:normal"></i></button>
   </div>
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.5</span>
+    <span>v2.6</span>
   </div>
 </main>
 
@@ -440,6 +452,37 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   </div>
 </main>
 
+<main class="view" id="v-deliveries" hidden>
+  <div class="bar" style="background:#a3421f"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hDels"></h2></div>
+  <div class="pad"><button class="go" id="dNew" data-t="newDel" style="width:100%"></button><div class="replist" id="delList"></div></div>
+</main>
+
+<main class="view" id="v-delivery" hidden>
+  <div class="bar" style="background:#a3421f"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hDel"></h2></div>
+  <div class="pad">
+    <p class="sentline" id="dSent" role="status" hidden></p>
+    <label class="f" for="dSup" style="margin-top:0"><span data-t="dSup"></span> <i>*</i></label><input id="dSup" list="dSups" maxlength="80" autocomplete="off"><datalist id="dSups"></datalist>
+    <label class="f" for="dBuyer"><span data-t="dBuyer"></span> <i>*</i></label><input id="dBuyer" list="dBuyers" maxlength="60" autocomplete="off"><datalist id="dBuyers"></datalist>
+    <h3 class="sec" data-t="dProds"></h3>
+    <form class="rowc codeForm" style="margin-top:12px"><input class="codeIn" autocomplete="off" enterkeyhint="go" data-tp="codePh" placeholder="Code-barres"><label class="btn-t" style="display:grid;place-items:center;min-width:52px;min-height:48px;border-radius:10px;cursor:pointer" aria-label="Photo"><svg width="22" height="22"><use href="#barsI"/></svg><input type="file" class="photoIn" accept="image/*" capture="environment" hidden></label></form>
+    <input type="search" id="dq" data-tp="search" style="margin-top:8px">
+    <div class="plist" id="dFound"></div>
+    <div id="dLines"></div>
+    <div class="dtot"><span data-t="dTotal"></span><span id="dTot"></span></div>
+    <div id="dPhotoBox"><h3 class="sec"><span data-t="dPhoto"></span> <span id="dPhotoReq"></span></h3>
+      <label class="btn-o" id="dPhotoBtn" style="border:1px dashed var(--teal);background:var(--card);display:grid;place-items:center;min-height:52px;border-radius:12px;cursor:pointer;font-weight:700"><span data-t="dAddPhoto"></span><input type="file" id="dPhotoIn" accept="image/*" hidden></label>
+      <div class="shots" id="dShots"></div></div>
+    <div class="err" id="dErr"></div>
+    <button class="go" id="dSend" style="width:100%"></button>
+    <button class="link warn" id="dClear" data-t="dClear" style="width:100%;margin-top:10px"></button>
+  </div>
+</main>
+
+<main class="view" id="v-dreport" hidden>
+  <div class="bar" style="background:#a3421f"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hDel"></h2></div>
+  <div class="pad" id="dBody"></div>
+</main>
+
 <main class="view" id="v-reports" hidden>
   <div class="bar" style="background:#8a4b2a"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hReps">Rapports de comptage</h2></div>
   <div class="pad"><div class="replist" id="repList"></div></div>
@@ -467,6 +510,9 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
         <button class="go" type="submit" data-t="addMemBtn">+ Ajouter</button>
       </form>
     </div>
+    <div class="card mo" hidden><h3 data-t="hDels"></h3>
+      <label class="tog"><input type="checkbox" id="dMust"><span data-t="dMust"></span></label>
+      <p data-t="dMustHelp"></p></div>
     <div class="card"><h3 data-t="device">Cet appareil</h3>
       <label class="f" for="lockMin" style="margin-top:0" data-t="autoLock">Verrouillage automatique</label>
       <select id="lockMin"></select>
@@ -501,6 +547,21 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <div class="pbtns"><button type="button" id="cCancel" data-t="cancel">Annuler</button><button type="submit" class="pri" data-t="save">Enregistrer</button></div>
   </form>
 </div>
+<div class="sheet" id="dSheet" hidden>
+  <form class="panel" id="dForm">
+    <h2 id="dName"></h2>
+    <label class="f" for="dQty" data-t="dQty"></label>
+    <input id="dQty" type="number" step="1" min="0" inputmode="numeric">
+    <span class="ug" data-for="dQty" hidden><button type="button" data-u="g">g</button><button type="button" data-u="kg">kg</button></span>
+    <label class="f" for="dPrice" id="dPriceL"></label>
+    <input id="dPrice" type="text" inputmode="decimal" autocomplete="off">
+    <div class="echo" id="dEcho"></div>
+    <div class="err" id="dlErr"></div>
+    <div class="pbtns"><button type="button" id="dCancel" data-t="cancel"></button><button type="submit" class="pri" data-t="save"></button></div>
+    <button type="button" class="link warn" id="dRemove" data-t="dRemove" style="width:100%;margin-top:8px"></button>
+  </form>
+</div>
+<div class="big" id="dBig" hidden><button type="button" id="dBigX" data-t="close"></button><img alt=""></div>
 <div class="sheet" id="hSheet" hidden>
   <div class="panel">
     <h2 id="hName"></h2>
@@ -692,6 +753,10 @@ Object.assign(TX.fr, {"hReps": "Rapports de comptage", "hRep": "Rapport de compt
 Object.assign(TX.ar, {"hReps": "تقارير الجرد", "hRep": "تقرير الجرد", "sendRep": "إرسال إلى المسؤول", "sendAsk": "إرسال هذا الجرد إلى المسؤول؟ عدد المنتجات المجرودة: {n}.", "sending": "جارٍ إرسال الجرد…", "sentOk": "تم إرسال الجرد إلى المسؤول ({t})", "sentOff": "لا يوجد إنترنت: سيُرسل الجرد تلقائيًا عند عودة الاتصال. لا تسجّل الخروج.", "sentErr": "لم يُرسل الجرد. أخبر المسؤول: يجب تحديث قواعد Firebase.", "liveRep": "عرض التقرير الكامل", "liveT": "الجرد الحالي", "liveS": "ما تم جرده حتى الآن", "noReps": "لم يُرسل أي تقرير بعد.", "repsErr": "التقارير غير متاحة. انشر قواعد Firebase الجديدة (الإصدار 2.5).", "newR": "جديد", "allOk": "كل شيء صحيح", "nBad": "للتحقق: {n}", "secBad": "للتحقق ({n})", "secOk": "صحيح ({n})", "secNote": "ملاحظات على منتجات غير مجرودة ({n})", "expd": "المتوقع", "cntd": "المجرود", "gap": "الفرق", "notCnt": "منتجات لم تُجرد: {n}.", "byWho": "جرد: {n}", "stBad": "للتحقق", "stOk": "صحيح", "stVal": "قيمة الفرق (بالتكلفة)", "openCnt": "فتح الجرد لتصحيح المخزون", "delRep": "حذف هذا التقرير", "delRepAsk": "حذف هذا التقرير؟ لن يتغير المخزون ولا الجرد.", "nothing": "لم يُجرد أي شيء بعد.", "sentBy": "أرسله {n}", "applyStaff": "عند الانتهاء، اضغط على «إرسال إلى المسؤول». هو وحده يمكنه تغيير المخزون."});
 Object.assign(TX.en, {"hReps": "Count reports", "hRep": "Count report", "sendRep": "Send to the manager", "sendAsk": "Send this count to the manager? {n} products counted.", "sending": "Sending the count…", "sentOk": "Count sent to the manager ({t})", "sentOff": "Offline: the count will go by itself when the internet is back. Don't sign out.", "sentErr": "The count was not sent. Tell the manager: the Firebase rules need updating.", "liveRep": "See the full report", "liveT": "Count in progress", "liveS": "What has been counted so far", "noReps": "No report has been sent yet.", "repsErr": "Reports not available. Publish the new Firebase rules (version 2.5).", "newR": "New", "allOk": "All correct", "nBad": "{n} to check", "secBad": "To check ({n})", "secOk": "Correct ({n})", "secNote": "Notes on products not counted ({n})", "expd": "Expected", "cntd": "Counted", "gap": "Difference", "notCnt": "{n} products were not counted.", "byWho": "Counted by {n}", "stBad": "To check", "stOk": "Correct", "stVal": "Difference in value (cost)", "openCnt": "Open the count to correct the stock", "delRep": "Delete this report", "delRepAsk": "Delete this report? The stock and the counts don't change.", "nothing": "Nothing has been counted yet.", "sentBy": "Sent by {n}", "applyStaff": "When you have finished, tap “Send to the manager”. Only they can change the stock."});
 
+Object.assign(TX.fr, {"hDels": "Livraisons", "hDel": "Livraison", "newDel": "+ Nouvelle livraison", "dSup": "Fournisseur", "dBuyer": "Qui a fait l'achat ?", "dProds": "Produits reçus", "dTotal": "Total", "dPhoto": "Photo de la facture", "dAddPhoto": "📷 Ajouter une photo", "dReq": "(obligatoire)", "dOpt": "(facultatif)", "dSend": "Envoyer au responsable", "dSaveM": "Enregistrer la livraison", "dSaveE": "Enregistrer les corrections", "dClear": "Vider ce formulaire", "dClearAsk": "Effacer tout ce qui est saisi dans cette livraison ?", "dMust": "Photo de la facture obligatoire", "dMustHelp": "Si c'est activé, l'équipe ne peut pas envoyer une livraison sans la photo de la facture.", "dQty": "Quantité reçue", "dPriceP": "Prix d'achat par pièce (DT)", "dPriceK": "Prix d'achat par kg (DT)", "dRemove": "Retirer de la livraison", "dNeedSup": "Indiquez le fournisseur.", "dNeedBuyer": "Indiquez qui a fait l'achat.", "dNeedLine": "Ajoutez au moins un produit.", "dNeedPhoto": "Ajoutez la photo de la facture.", "dBadPhoto": "Cette photo n'a pas pu être lue.", "dSending": "Envoi de la livraison…", "dSentOk": "Livraison envoyée au responsable ({t})", "dSentOff": "Hors ligne : la livraison partira toute seule au retour d'Internet. Ne vous déconnectez pas.", "dSentErr": "La livraison n'a pas été envoyée. Rien n'est perdu, tout est encore ici. Prévenez le responsable : les règles Firebase doivent être mises à jour.", "dNone": "Aucune livraison pour l'instant.", "dRulesErr": "Livraisons indisponibles. Publiez les nouvelles règles Firebase (version 2.6).", "dWait": "À valider", "dDone": "Dans le stock", "dUpN": "{n} prix en hausse", "dNoUp": "Aucune hausse", "dUpSec": "Prix en hausse ({n})", "dSameSec": "Prix stable ou en baisse ({n})", "dNewSec": "Pas de prix précédent ({n})", "dBought": "Acheté par {n}", "dEntered": "Saisi par {n}", "dOld": "Dernier prix", "dNow": "Nouveau prix", "dSell": "Prix de vente : {p}", "dLoss": "Vendu moins cher que le prix d'achat", "dRaise": "Passer le prix de vente à {p}", "dRaised": "Prix de vente passé à {p}", "dApply": "Valider et ajouter au stock", "dApplyAsk": "Ajouter {n} produits au stock ?", "dApplied": "Stock mis à jour", "dFix": "Corriger la livraison", "dDel": "Supprimer cette livraison", "dDelAsk": "Supprimer cette livraison et ses photos ? Le stock ne change pas.", "dGone": "Produit supprimé : il ne sera pas ajouté au stock.", "dPhotoErr": "Photo pas encore disponible.", "dMax": "150 produits au maximum par livraison.", "dQtyS": "Quantité", "dNoPhoto": "Aucune photo de facture."});
+Object.assign(TX.ar, {"hDels": "التوريدات", "hDel": "توريد", "newDel": "+ توريد جديد", "dSup": "المورّد", "dBuyer": "من قام بالشراء؟", "dProds": "المنتجات المستلمة", "dTotal": "المجموع", "dPhoto": "صورة الفاتورة", "dAddPhoto": "📷 إضافة صورة", "dReq": "(إجباري)", "dOpt": "(اختياري)", "dSend": "إرسال إلى المسؤول", "dSaveM": "حفظ التوريد", "dSaveE": "حفظ التصحيحات", "dClear": "إفراغ النموذج", "dClearAsk": "مسح كل ما كُتب في هذا التوريد؟", "dMust": "صورة الفاتورة إجبارية", "dMustHelp": "عند التفعيل، لا يمكن للفريق إرسال توريد دون صورة الفاتورة.", "dQty": "الكمية المستلمة", "dPriceP": "سعر الشراء للقطعة (DT)", "dPriceK": "سعر الشراء للكيلوغرام (DT)", "dRemove": "حذف من التوريد", "dNeedSup": "أدخل اسم المورّد.", "dNeedBuyer": "أدخل اسم من قام بالشراء.", "dNeedLine": "أضف منتجًا واحدًا على الأقل.", "dNeedPhoto": "أضف صورة الفاتورة.", "dBadPhoto": "تعذّرت قراءة هذه الصورة.", "dSending": "جارٍ إرسال التوريد…", "dSentOk": "تم إرسال التوريد إلى المسؤول ({t})", "dSentOff": "لا يوجد إنترنت: سيُرسل التوريد تلقائيًا عند عودة الاتصال. لا تسجّل الخروج.", "dSentErr": "لم يُرسل التوريد. لم يضع شيء، كل شيء ما زال هنا. أخبر المسؤول: يجب تحديث قواعد Firebase.", "dNone": "لا توجد توريدات بعد.", "dRulesErr": "التوريدات غير متاحة. انشر قواعد Firebase الجديدة (الإصدار 2.6).", "dWait": "بانتظار الموافقة", "dDone": "في المخزون", "dUpN": "أسعار مرتفعة: {n}", "dNoUp": "لا ارتفاع", "dUpSec": "أسعار ارتفعت ({n})", "dSameSec": "سعر ثابت أو أقل ({n})", "dNewSec": "لا يوجد سعر سابق ({n})", "dBought": "اشتراه {n}", "dEntered": "أدخله {n}", "dOld": "آخر سعر", "dNow": "السعر الجديد", "dSell": "سعر البيع: {p}", "dLoss": "يُباع بأقل من سعر الشراء", "dRaise": "تغيير سعر البيع إلى {p}", "dRaised": "تم تغيير سعر البيع إلى {p}", "dApply": "الموافقة والإضافة إلى المخزون", "dApplyAsk": "إضافة {n} منتجات إلى المخزون؟", "dApplied": "تم تحديث المخزون", "dFix": "تصحيح التوريد", "dDel": "حذف هذا التوريد", "dDelAsk": "حذف هذا التوريد وصوره؟ لن يتغير المخزون.", "dGone": "منتج محذوف: لن يُضاف إلى المخزون.", "dPhotoErr": "الصورة غير متاحة بعد.", "dMax": "150 منتجًا كحد أقصى لكل توريد.", "dQtyS": "الكمية", "dNoPhoto": "لا توجد صورة للفاتورة."});
+Object.assign(TX.en, {"hDels": "Deliveries", "hDel": "Delivery", "newDel": "+ New delivery", "dSup": "Supplier", "dBuyer": "Who did the buying?", "dProds": "Products received", "dTotal": "Total", "dPhoto": "Photo of the invoice", "dAddPhoto": "📷 Add a photo", "dReq": "(required)", "dOpt": "(optional)", "dSend": "Send to the manager", "dSaveM": "Save the delivery", "dSaveE": "Save the corrections", "dClear": "Empty this form", "dClearAsk": "Erase everything typed in this delivery?", "dMust": "Invoice photo required", "dMustHelp": "When this is on, staff can't send a delivery without the photo of the invoice.", "dQty": "Quantity received", "dPriceP": "Price paid per piece (DT)", "dPriceK": "Price paid per kg (DT)", "dRemove": "Remove from the delivery", "dNeedSup": "Enter the supplier.", "dNeedBuyer": "Enter who did the buying.", "dNeedLine": "Add at least one product.", "dNeedPhoto": "Add the photo of the invoice.", "dBadPhoto": "This photo could not be read.", "dSending": "Sending the delivery…", "dSentOk": "Delivery sent to the manager ({t})", "dSentOff": "Offline: the delivery will go by itself when the internet is back. Don't sign out.", "dSentErr": "The delivery was not sent. Nothing is lost, it is all still here. Tell the manager: the Firebase rules need updating.", "dNone": "No deliveries yet.", "dRulesErr": "Deliveries not available. Publish the new Firebase rules (version 2.6).", "dWait": "To approve", "dDone": "In stock", "dUpN": "{n} prices up", "dNoUp": "No increase", "dUpSec": "Prices gone up ({n})", "dSameSec": "Same price or lower ({n})", "dNewSec": "No previous price ({n})", "dBought": "Bought by {n}", "dEntered": "Entered by {n}", "dOld": "Last price", "dNow": "New price", "dSell": "Selling price: {p}", "dLoss": "Selling for less than it costs", "dRaise": "Set the selling price to {p}", "dRaised": "Selling price set to {p}", "dApply": "Approve and add to stock", "dApplyAsk": "Add {n} products to the stock?", "dApplied": "Stock updated", "dFix": "Correct the delivery", "dDel": "Delete this delivery", "dDelAsk": "Delete this delivery and its photos? The stock doesn't change.", "dGone": "Product deleted: it won't be added to the stock.", "dPhotoErr": "Photo not available yet.", "dMax": "150 products at most in one delivery.", "dQtyS": "Quantity", "dNoPhoto": "No invoice photo."});
+
 let lang = ls.get("zs_lang") || "fr";
 if(!TX[lang]) lang = "fr";
 const T = (k, v) => { let s = (TX[lang][k] ?? TX.fr[k] ?? k); if(v) for(const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
@@ -742,7 +807,7 @@ const imgTag = p => { const s = safeImg(p && p.img); return s ? `<img src="${s}"
 // Cost prices live apart in "costs", which only managers can read (see firestore.rules).
 // Firestore keeps a copy on the device: changes made offline are queued and sent when the internet is back.
 let F = null, auth = null, fs = null, user = null;
-let P = {}, COSTS = {}, isMgr = false;
+let P = {}, COSTS = {}, LASTS = {}, isMgr = false;   // LASTS: price per piece or kilo on the last delivery
 let unsubP = null, unsubC = null, unsubT = null, pending = false, loaded = false;
 // The team: people who open the app with a PIN or badge on a shop device (collection "team")
 let TEAM = {}, teamLoaded = false, actor = null;
@@ -807,8 +872,8 @@ function startData(){
   unsubC = F.onSnapshot(F.collection(fs, "costs"), snap => {
     // A staff account is refused here by the rules; an empty answer from the device cache proves nothing
     if(snap.metadata.fromCache && snap.empty) return;
-    COSTS = {};
-    snap.docs.forEach(d => { const v = d.data(); if(v && v.code != null) COSTS[v.code] = +v.cost || 0; });
+    COSTS = {}; LASTS = {};
+    snap.docs.forEach(d => { const v = d.data(); if(v && v.code != null){ COSTS[v.code] = +v.cost || 0; if(v.last) LASTS[v.code] = +v.last; } });
     Object.values(P).forEach(p => { p.cost = COSTS[p.code] || 0; });
     if(!isMgr){ isMgr = true; ls.set(mgrKey(), "1"); applyRole(); }
     render();
@@ -824,6 +889,7 @@ function startData(){
     renderTeam();
     setStatus();
   }, () => {});
+  unsubM = F.onSnapshot(F.doc(fs, "settings", "deliveries"), d => { dMust = d.exists() && !!d.data().photo; $("#dMust").checked = dMust; dPhotoText(); }, () => {});
   unsubF = F.onSnapshot(F.doc(fs, "settings", "families"), d => {
     const c = d.exists() ? cleanCats(d.data().list) : null;
     if(c) setCats(c);
@@ -851,8 +917,9 @@ function stopData(){
   if(unsubT) unsubT();
   unsubP = unsubC = unsubT = null;
   if(unsubH){ unsubH(); unsubH = null; }
-  P = {}; COSTS = {}; TEAM = {}; teamLoaded = false; isMgr = false; pending = false;
-  watchReps(); sent = null; sentMsg("");
+  P = {}; COSTS = {}; LASTS = {}; TEAM = {}; teamLoaded = false; isMgr = false; pending = false;
+  watchReps(); watchDels(); sent = null; sentMsg(""); dMust = false;
+  if(unsubM){ unsubM(); unsubM = null; }
 }
 // Name saved with each change: the person who unlocked the device, or the manager's own name
 const whoName = () => actor ? actor.name : (isMgr ? (ls.get("zs_who") || (user && user.email ? user.email.split("@")[0] : "")) : "");
@@ -864,7 +931,7 @@ function put(p){
   F.setDoc(pref(p.code), o).catch(fail);
   if(isMgr && cost != null && cost !== (COSTS[p.code] || 0)){
     COSTS[p.code] = cost;
-    F.setDoc(cref(p.code), {code: p.code, cost}).catch(fail);
+    F.setDoc(cref(p.code), {code: p.code, cost}, {merge: true}).catch(fail);
   }
   render();
 }
@@ -964,9 +1031,9 @@ function applyRole(){
   $$(".mo").forEach(el => { el.hidden = !isMgr; });
   $("#applyNote").hidden = isMgr;
   $("#sendRep").hidden = isMgr;
-  watchReps();
+  watchReps(); watchDels();
   if(curView === "add") openAddRole();
-  if(!isMgr && ["update", "reports", "report"].includes(curView)) go("home");
+  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport"].includes(curView)) go("home");
   setStatus();
   // A manager's own device doesn't need the PIN screen
   if(isMgr && curView === "lock") show(location.hash.slice(1) || "home");
@@ -1001,7 +1068,7 @@ $("#outBtn").onclick = async () => {
 };
 
 // ---------- Screens ----------
-const VIEWS = ["home", "scan", "add", "update", "products", "count", "reports", "report", "setup"];
+const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "setup"];
 let curView = "home", sel = null, editCode = null, newCode = "";
 function go(v){ const h = v === "home" ? "" : v; if(location.hash.slice(1) === h) show(v); else location.hash = h; }
 function show(v){
@@ -1009,7 +1076,10 @@ function show(v){
   if(!isMgr && !actorOk()){ showLock(); return; }
   if(!VIEWS.includes(v)) v = "home";
   // Only the owner changes stock
-  if(["update", "reports", "report"].includes(v) && !isMgr) v = "home";
+  if(v === "deliveries" && !isMgr) v = "delivery";   // staff only fill in deliveries, the list is for the manager
+  if(["update", "reports", "report", "dreport"].includes(v) && !isMgr) v = "home";
+  if(v === "dreport" && !curDel) v = "deliveries";
+  if(v !== "add" && v !== "delivery") backTo = "";
   if(v === "report" && !curRep) v = "reports";
   curView = v;
   $("#v-login").hidden = true;
@@ -1018,6 +1088,7 @@ function show(v){
   window.scrollTo(0, 0);
   if(v === "add") openAdd();
   if(v === "update") openUpdate(sel);
+  if(v === "delivery") openDelivery();
   if(v === "scan"){ $("#scanRes").hidden = true; if(fine) $("#v-scan .codeIn").focus(); }
   if(v === "count" && fine) $("#v-count .codeIn").focus();
   setStatus();
@@ -1040,7 +1111,7 @@ function applyText(){
   $$("[data-ta]").forEach(el => { el.setAttribute("aria-label", T(el.dataset.ta)); });
   $$("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   fillCats();
-  ["aStock", "uQty", "cQty"].forEach(id => unitBox(id, !document.querySelector(`.ug[data-for="${id}"]`).hidden));
+  ["aStock", "uQty", "cQty", "dQty"].forEach(id => unitBox(id, !document.querySelector(`.ug[data-for="${id}"]`).hidden));
   formUnit();
   fillLockMin();
   renderTeam();
@@ -1121,6 +1192,8 @@ function render(){
   if(curView === "update" && sel && P[sel] && !$("#updForm").hidden) updPreview();
   $("#sendRep").disabled = !Object.values(P).some(p => p.counted != null || p.countNote);
   drawReps();
+  drawDels();
+  if(curView === "delivery") drawFound();
 }
 
 // ---------- Barcode reading (photo) ----------
@@ -1206,6 +1279,10 @@ function handleCode(raw, where){
   const p = P[code];
   if(where === "update"){
     if(p){ sel = code; openUpdate(code); } else { newCode = code; editCode = null; go("add"); }
+    return;
+  }
+  if(where === "delivery"){
+    if(p) openLine(code); else { newCode = code; editCode = null; backTo = "delivery"; go("add"); }
     return;
   }
   if(where === "count"){
@@ -1365,7 +1442,7 @@ $("#addForm").onsubmit = e => {
     F.updateDoc(pref(p.code), upd).catch(fail);
     if(isMgr && cost !== (COSTS[p.code] || 0)){
       COSTS[p.code] = cost; P[p.code].cost = cost;
-      F.setDoc(cref(p.code), {code: p.code, cost}).catch(fail);
+      F.setDoc(cref(p.code), {code: p.code, cost}, {merge: true}).catch(fail);
     }
     render();
     if(ch.length) logEv(p.code, "edit", {changes: ch});
@@ -1383,6 +1460,7 @@ $("#addForm").onsubmit = e => {
   toast(T("added"));
   sel = code;
   newCode = "";
+  if(backTo === "delivery"){ dWant = code; location.replace("#delivery"); return; }
   location.replace(isMgr ? "#update" : "#products");
 };
 $("#delBtn").onclick = async () => {
@@ -1446,8 +1524,8 @@ $("#updForm").onsubmit = e => {
   // Average cost when a delivery comes in at a new price
   if(nc > 0){
     const cost = Math.round(((p.cost || nc) * Math.max(0, s) + nc * q) / (Math.max(0, s) + q));
-    COSTS[p.code] = cost;
-    F.setDoc(cref(p.code), {code: p.code, cost}).catch(fail);
+    COSTS[p.code] = cost; LASTS[p.code] = nc;
+    F.setDoc(cref(p.code), {code: p.code, cost, last: nc}, {merge: true}).catch(fail);
   }
   bump(sel, "stock", delta, {lastMove: {op, qty: q, by: whoName(), at: Date.now()}});
   logEv(sel, op === "add" ? "in" : "out", {qty: q, from: s, to: n});
@@ -1544,6 +1622,226 @@ function reportText(max = Infinity){
   if(isMgr) out.push("", T("repVal", {c: money(t.cost), s: money(t.sale)}));
   return out.join("\n");
 }
+// ---------- Deliveries ----------
+// Staff write down what arrived, who bought it and the price paid ("deliveries"), with photos of the invoice ("invoices").
+// Nothing touches the stock until the manager approves. Only managers can read deliveries, invoices and earlier prices.
+let DELS = [], unsubD = null, unsubM = null, delsBad = false, curDel = null, dMust = false, backTo = "", dWant = "", dLine = null, dBusy = false;
+const PHO = {};
+const emptyDraft = () => ({id: null, sup: "", buyer: "", lines: [], photos: []});
+let draft = emptyDraft(), stash = null;
+try { const x = JSON.parse(ls.get("zs_draft") || "null"); if(x && Array.isArray(x.lines)) draft = {...emptyDraft(), sup: x.sup || "", buyer: x.buyer || "", lines: x.lines}; } catch(e) {}
+const keepDraft = () => { if(!draft.id) ls.set("zs_draft", JSON.stringify({sup: draft.sup, buyer: draft.buyer, lines: draft.lines})); };
+const lineSum = l => Math.round(worth(l, l.qty, l.price));
+const sumLines = a => a.reduce((n, l) => n + lineSum(l), 0);
+function dMsg(t, bad){ const l = $("#dSent"); l.hidden = !t; l.textContent = t || ""; l.classList.toggle("bad", !!bad); }
+function dPhotoText(){ $("#dPhotoReq").textContent = T(dMust && !isMgr ? "dReq" : "dOpt"); }
+function openDelivery(){
+  $("#dSup").value = draft.sup; $("#dBuyer").value = draft.buyer; $("#dq").value = ""; $("#dErr").textContent = "";
+  let known = []; try { known = JSON.parse(ls.get("zs_sups") || "[]"); } catch(e) {}
+  const opts = a => [...new Set(a.filter(Boolean))].map(x => `<option value="${esc(x)}"></option>`).join("");
+  $("#dSups").innerHTML = opts([...known, ...DELS.map(d => d.sup)]);
+  $("#dBuyers").innerHTML = opts([...Object.values(TEAM).map(m => m.name), whoName()]);
+  $("#dSend").textContent = T(draft.id ? "dSaveE" : isMgr ? "dSaveM" : "dSend");
+  $("#dPhotoBox").hidden = !!draft.id; $("#dClear").hidden = !!draft.id;
+  dPhotoText(); drawDraft();
+  if(dWant && P[dWant]){ const c = dWant; dWant = ""; openLine(c); }
+}
+function drawFound(){
+  const q = $("#dq").value.trim().toLowerCase();
+  $("#dFound").innerHTML = q ? list().filter(p => match(p, q)).slice(0, 8).map(p => item(p, "<span class=\"st\">+</span>")).join("") || `<div class="empty">${esc(T("noMatch"))}</div>` : "";
+}
+function drawDraft(){
+  $("#dLines").innerHTML = draft.lines.map(l => `<button type="button" class="dl" data-dl="${esc(l.code)}"><span><b>${esc(P[l.code] ? pname(P[l.code]) : l.name)}</b><small>${esc(fmtQ(l, l.qty))} × ${esc(money(l.price) + per(l))}</small></span><strong>${esc(money(lineSum(l)))}</strong></button>`).join("");
+  $("#dTot").textContent = money(sumLines(draft.lines));
+  $("#dShots").innerHTML = draft.photos.map((x, i) => `<button type="button" data-ph="${i}" aria-label="✕"><img src="${safeImg(x)}" alt=""><i>✕</i></button>`).join("");
+  $("#dPhotoBtn").hidden = draft.photos.length >= 3;
+}
+$("#dSup").oninput = e => { draft.sup = e.target.value; keepDraft(); };
+$("#dBuyer").oninput = e => { draft.buyer = e.target.value; keepDraft(); };
+$("#dq").oninput = drawFound;
+$("#dFound").onclick = e => { const r = e.target.closest("[data-c]"); if(r) openLine(r.dataset.c); };
+$("#dLines").onclick = e => { const r = e.target.closest("[data-dl]"); if(r) openLine(r.dataset.dl); };
+function openLine(code){
+  const l = draft.lines.find(x => x.code === code), p = P[code] || l; if(!p) return;
+  if(!l && draft.lines.length >= 150){ toast(T("dMax")); return; }
+  dLine = {code: String(code), name: P[code] ? P[code].fr || String(code) : l.name, w: !!p.w};
+  $("#dName").textContent = P[code] ? pname(P[code]) : l.name;
+  unitBox("dQty", dLine.w);
+  $("#dPriceL").textContent = T(dLine.w ? "dPriceK" : "dPriceP");
+  $("#dQty").value = l ? showQ(l.qty, dLine.w) : ""; $("#dPrice").value = l ? fromM(l.price) : "";
+  $("#dRemove").hidden = !l; $("#dlErr").textContent = ""; lineEcho();
+  $("#dSheet").hidden = false;
+  if(fine) setTimeout(() => $("#dQty").focus(), 50);
+}
+function closeLine(){ $("#dSheet").hidden = true; dLine = null; }
+function lineEcho(){
+  if(!dLine) return;
+  const q = readQ("dQty", dLine.w), m = toM(latin($("#dPrice").value));
+  $("#dEcho").textContent = q > 0 && m > 0 ? fmtQ(dLine, q) + " × " + money(m) + per(dLine) + " = " + money(lineSum({w: dLine.w, qty: q, price: m})) : "";
+}
+$("#dQty").oninput = $("#dPrice").oninput = lineEcho;
+document.querySelector('.ug[data-for="dQty"]').addEventListener("click", () => setTimeout(lineEcho, 0));
+$("#dCancel").onclick = closeLine;
+$("#dSheet").onclick = e => { if(e.target.id === "dSheet") closeLine(); };
+$("#dRemove").onclick = () => { draft.lines = draft.lines.filter(x => x.code !== dLine.code); keepDraft(); closeLine(); drawDraft(); };
+$("#dForm").onsubmit = e => {
+  e.preventDefault();
+  const qty = readQ("dQty", dLine.w), price = toM(latin($("#dPrice").value));
+  if(!(qty > 0)){ $("#dlErr").textContent = T("errQty"); return; }
+  if(!(price > 0)){ $("#dlErr").textContent = T("errPrice"); return; }
+  const l = {...dLine, qty, price}, i = draft.lines.findIndex(x => x.code === l.code);
+  if(i < 0) draft.lines.push(l); else draft.lines[i] = l;
+  keepDraft(); $("#dq").value = ""; drawFound(); closeLine(); drawDraft();
+};
+// An invoice stays big enough to read, but fits in one database document
+$("#dPhotoIn").onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if(!f) return;
+  let L; try { L = await loadImg(f); } catch(err) { $("#dErr").textContent = T("dBadPhoto"); return; }
+  const w = L.img.naturalWidth, h = L.img.naturalHeight; let side = 1600, q = .72, out = "";
+  do {
+    const k = Math.min(1, side / Math.max(w, h)), cv = document.createElement("canvas");
+    cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+    cv.getContext("2d").drawImage(L.img, 0, 0, cv.width, cv.height);
+    out = cv.toDataURL("image/jpeg", q); side *= .85; q = Math.max(.5, q - .06);
+  } while(out.length > 700000 && side > 500);
+  URL.revokeObjectURL(L.url);
+  $("#dErr").textContent = ""; draft.photos.push(out); drawDraft();
+};
+$("#dShots").onclick = e => { const b = e.target.closest("[data-ph]"); if(b){ draft.photos.splice(+b.dataset.ph, 1); drawDraft(); } };
+$("#dClear").onclick = async () => { if(await ask(T("dClearAsk"))){ draft = emptyDraft(); keepDraft(); dMsg(""); openDelivery(); } };
+$("#dSend").onclick = async () => {
+  if(dBusy) return;
+  const bad = k => { $("#dErr").textContent = T(k); }, sup = draft.sup.trim(), buyer = draft.buyer.trim();
+  if(!sup) return bad("dNeedSup");
+  if(!buyer) return bad("dNeedBuyer");
+  if(!draft.lines.length) return bad("dNeedLine");
+  if(dMust && !isMgr && !draft.photos.length) return bad("dNeedPhoto");
+  $("#dErr").textContent = "";
+  const lines = draft.lines.map(l => ({code: l.code, name: l.name, w: !!l.w, qty: l.qty, price: l.price}));
+  if(draft.id){
+    F.updateDoc(F.doc(fs, "deliveries", draft.id), {sup, buyer, lines}).catch(fail);
+    draft = stash || emptyDraft(); stash = null;
+    toast(T("saved")); history.back();
+    return;
+  }
+  const at = Date.now(), ref = F.doc(F.collection(fs, "deliveries")), b = F.writeBatch(fs), was = draft, mgr = isMgr;
+  b.set(ref, {sup, buyer, lines, photos: was.photos.length, by: whoName(), at, status: "new", seen: mgr, acct: user.email || "", server: F.serverTimestamp()});
+  was.photos.forEach((img, i) => b.set(F.doc(fs, "invoices", ref.id + "_" + i), {img, at, server: F.serverTimestamp()}));
+  let known = []; try { known = JSON.parse(ls.get("zs_sups") || "[]"); } catch(e) {}
+  ls.set("zs_sups", JSON.stringify([...new Set([sup, ...known])].slice(0, 40)));
+  draft = emptyDraft(); keepDraft(); openDelivery(); window.scrollTo(0, 0);
+  dBusy = online; dMsg(T(online ? "dSending" : "dSentOff"));
+  try { await b.commit(); dMsg(T("dSentOk", {t: when(at)})); if(mgr && curView === "delivery"){ dMsg(""); curDel = ref.id; location.replace("#dreport"); } }
+  catch(e) {   // refused: what was typed comes back, unless a new delivery was started
+    dMsg(T("dSentErr"), true);
+    if(!draft.lines.length && !draft.id){ draft = was; keepDraft(); if(curView === "delivery") openDelivery(); }
+  }
+  dBusy = false;
+};
+$("#dMust").onchange = e => {
+  const on = e.target.checked;
+  F.setDoc(F.doc(fs, "settings", "deliveries"), {photo: on, changedAt: Date.now()}).then(() => toast(T("saved")), err => { e.target.checked = !on; fail(err); });
+};
+function watchDels(){
+  if(!isMgr || !user){ if(unsubD) unsubD(); unsubD = null; DELS = []; curDel = null; for(const k in PHO) delete PHO[k]; return; }
+  if(unsubD) return;
+  delsBad = false;
+  unsubD = F.onSnapshot(F.query(F.collection(fs, "deliveries"), F.orderBy("at", "desc"), F.limit(100)), snap => {
+    DELS = snap.docs.map(d => ({...d.data(), id: d.id})); drawDels();
+  }, () => { DELS = []; delsBad = true; drawDels(); });
+}
+// "old" is kept in the delivery once approved, so the comparison never changes afterwards
+const oldPrice = (r, l) => r.status === "new" ? LASTS[l.code] || COSTS[l.code] || 0 : l.old || 0;
+const dSplit = r => {
+  const a = (r.lines || []).map(l => ({...l, old: oldPrice(r, l)}));
+  const jump = l => l.price / l.old;
+  return {up: a.filter(l => l.old && l.price > l.old).sort((x, y) => jump(y) - jump(x)), same: a.filter(l => l.old && l.price <= l.old), fresh: a.filter(l => !l.old)};
+};
+const pct = l => { const x = (l.price - l.old) / l.old * 100; return (x > 0 ? "+" : x < 0 ? "−" : "") + (Math.abs(x) < 10 ? +Math.abs(x).toFixed(1) : Math.round(Math.abs(x))) + " %"; };
+// Same margin as before, rounded up to 50 millimes
+const nextSell = (p, l) => Math.ceil(p.price * l.price / l.old / 50 - 1e-9) * 50;
+function drawDels(){
+  const n = DELS.filter(r => r.status === "new").length;
+  $("#delNew").hidden = !n || !isMgr; $("#delNew").textContent = n;
+  if(!isMgr) return;
+  if(curView === "deliveries") $("#delList").innerHTML = delsBad ? `<div class="empty">${esc(T("dRulesErr"))}</div>` : DELS.map(r => {
+    const k = dSplit(r), wait = r.status === "new";
+    return `<button class="repi${wait && k.up.length ? " new" : ""}" data-d="${esc(r.id)}"><span><b>${esc(r.sup)}</b><small>${esc(T("dBought", {n: r.buyer}))}</small><small>${esc(when(r.at))}</small><small>${esc(money(sumLines(r.lines || [])))} · ${wait ? "⏳" : "✓"} ${esc(T(wait ? "dWait" : "dDone"))}</small></span>${k.up.length ? `<span class="pill bad">${TRI}${esc(T("dUpN", {n: k.up.length}))}</span>` : `<span class="pill">✓ ${esc(T("dNoUp"))}</span>`}</button>`;
+  }).join("") || `<div class="empty">${esc(T("dNone"))}</div>`;
+  if(curView === "dreport") drawDel();
+}
+function drawDel(){
+  const r = DELS.find(x => x.id === curDel);
+  if(!r){ $("#dBody").innerHTML = `<div class="empty">${esc(T("dNone"))}</div>`; return; }
+  const k = dSplit(r), wait = r.status === "new", raised = r.raised || {};
+  const cell = (t, v) => `<div><span>${esc(T(t))}</span><strong>${esc(v)}</strong></div>`;
+  const row = (l, bad) => {
+    const p = P[l.code], u = per(l);
+    return `<div class="rrow${bad ? " bad" : ""}">${bad ? TRI : l.old ? TICK : "<span>🆕</span>"}<div><b class="nm">${esc(p ? pname(p) : l.name)}</b><small>${esc(T("dQtyS"))} : ${esc(fmtQ(l, l.qty))} · ${esc(money(lineSum(l)))}</small>
+      <div class="nums"${l.old ? "" : ' style="grid-template-columns:minmax(0,1fr)"'}>${l.old ? cell("dOld", money(l.old) + u) : ""}${cell("dNow", money(l.price) + u)}${l.old ? cell("gap", l.price === l.old ? "0" : pct(l)) : ""}</div>`
+      + (p ? `<small>${esc(T("dSell", {p: priceTxt(p)}))}</small>` + (p.price && p.price < l.price ? `<small class="warn"><b>⚠ ${esc(T("dLoss"))}</b></small>` : "") : `<small class="warn">${esc(T("dGone"))}</small>`)
+      + (raised[l.code] ? `<small>✓ ${esc(T("dRaised", {p: money(raised[l.code])}))}</small>` : bad && p && p.price ? `<button class="go" style="width:100%;margin-top:10px" data-up="${esc(l.code)}">${esc(T("dRaise", {p: money(nextSell(p, l)) + u}))}</button>` : "") + `</div></div>`;
+  };
+  const sec = (a, key, bad) => a.length ? `<h3 class="rsec${bad ? " bad" : ""}">${bad ? TRI : ""}${esc(T(key, {n: a.length}))}</h3>` + a.map(l => row(l, bad)).join("") : "";
+  $("#dBody").innerHTML = `<div class="rephead"><h3>${esc(r.sup)}</h3><p><b>${esc(T("dBought", {n: r.buyer}))}</b></p><p>${esc([r.by ? T("dEntered", {n: r.by}) : "", when(r.at)].filter(Boolean).join(" · "))}</p></div>
+    <div class="stats"><div><b>${esc(money(sumLines(r.lines || [])))}</b><span>${esc(T("dTotal"))}</span></div><div><b>${esc(T(wait ? "dWait" : "dDone"))}</b><span>${wait ? "⏳" : "✓ " + esc(when(r.doneAt))}</span></div></div>
+    ${sec(k.up, "dUpSec", true)}${sec(k.fresh, "dNewSec")}${sec(k.same, "dSameSec")}
+    <h3 class="rsec">${esc(T("dPhoto"))}</h3>${r.photos ? `<div class="shots">${Array.from({length: Math.min(3, r.photos)}, (_, i) => { const x = safeImg(PHO[r.id + "_" + i]); return x ? `<button data-pic="${i}"><img src="${x}" alt="${esc(T("dPhoto"))}"></button>` : `<p class="hmeta">${PHO[r.id + "_" + i] === "" ? esc(T("dPhotoErr")) : "⏳"}</p>`; }).join("")}</div>` : `<p class="hmeta">${esc(T("dNoPhoto"))}</p>`}
+    <div class="acts" style="margin-top:20px">${wait ? `<button class="go" data-da="apply">${esc(T("dApply"))}</button><button class="btn-o" data-da="fix">${esc(T("dFix"))}</button>` : ""}<button class="link warn" data-da="del">${esc(T("dDel"))}</button></div>`;
+  for(let i = 0; i < Math.min(3, r.photos || 0); i++){
+    const id = r.id + "_" + i; if(id in PHO) continue;
+    PHO[id] = null;
+    F.getDoc(F.doc(fs, "invoices", id)).then(d => { PHO[id] = d.exists() ? d.data().img : ""; }, () => { PHO[id] = ""; }).then(drawDels);
+  }
+}
+$("#dNew").onclick = () => { if(draft.id){ draft = stash || emptyDraft(); stash = null; } dMsg(""); go("delivery"); };
+$("#delList").onclick = e => { const b = e.target.closest("[data-d]"); if(b){ curDel = b.dataset.d; for(const k in PHO) if(!PHO[k]) delete PHO[k]; go("dreport"); } };
+$("#dBody").onclick = async e => {
+  const r = DELS.find(x => x.id === curDel), b = e.target.closest("button"); if(!r || !b) return;
+  const dref = F.doc(fs, "deliveries", r.id);
+  if(b.dataset.pic != null){ const im = $("#dBig img"); im.className = ""; im.src = safeImg(PHO[r.id + "_" + b.dataset.pic]); $("#dBig").hidden = false; return; }
+  if(b.dataset.up){
+    const code = b.dataset.up, p = P[code], l = dSplit(r).up.find(x => x.code === code); if(!p || !l || (r.raised || {})[code]) return;
+    const price = nextSell(p, l), was = p.price, at = Date.now();
+    r.raised = {...r.raised, [code]: price};
+    P[code] = {...p, price, changedAt: at, changedBy: whoName()};
+    const w = F.writeBatch(fs);
+    w.update(pref(code), {price, changedAt: at, changedBy: whoName()}); w.update(dref, {raised: r.raised}); w.commit().catch(fail);
+    logEv(code, "edit", {changes: [{f: "fPrice", a: money(was), b: money(price)}]});
+    toast(T("dRaised", {p: money(price)})); render(); return;
+  }
+  if(b.dataset.da === "fix"){
+    if(!draft.id) stash = draft;
+    draft = {id: r.id, sup: r.sup, buyer: r.buyer, lines: (r.lines || []).map(l => ({...l})), photos: []};
+    dMsg(""); go("delivery"); return;
+  }
+  if(b.dataset.da === "del"){
+    if(!(await ask(T("dDelAsk")))) return;
+    const w = F.writeBatch(fs); w.delete(dref);
+    for(let i = 0; i < (r.photos || 0); i++) w.delete(F.doc(fs, "invoices", r.id + "_" + i));
+    w.commit().catch(fail); curDel = null; go("deliveries"); return;
+  }
+  if(b.dataset.da === "apply" && r.status === "new"){
+    const okL = (r.lines || []).filter(l => P[l.code] && !!P[l.code].w === !!l.w);
+    if(!(await ask(T("dApplyAsk", {n: okL.length})))) return;
+    const now = DELS.find(x => x.id === r.id); if(!now || now.status !== "new") return;
+    const at = Date.now(), who = whoName(), w = F.writeBatch(fs), logs = [];
+    okL.forEach(l => {
+      const p = P[l.code], s = p.stock || 0, have = Math.max(0, s), c = COSTS[l.code] || l.price;
+      w.update(pref(l.code), {stock: F.increment(l.qty), lastMove: {op: "add", qty: l.qty, by: who, at}, changedAt: at, changedBy: who});
+      w.set(cref(l.code), {code: l.code, cost: Math.round((c * have + l.price * l.qty) / (have + l.qty)), last: l.price}, {merge: true});
+      logs.push([l.code, {qty: l.qty, from: s, to: s + l.qty, note: r.sup + " · " + T("dBought", {n: r.buyer})}]);
+    });
+    w.update(dref, {status: "done", doneAt: at, doneBy: who, lines: (r.lines || []).map(l => ({...l, old: oldPrice(r, l)}))});
+    w.commit().then(() => {}, fail);
+    logs.forEach(([c, d]) => logEv(c, "in", d));
+    toast(T("dApplied")); window.scrollTo(0, 0);
+  }
+};
+$("#dBigX").onclick = () => { $("#dBig").hidden = true; };
+$("#dBig img").onclick = e => e.target.classList.toggle("zoom");
+
 // ---------- Count reports ----------
 // Staff send their count as one document in "reports"; only managers can read them (see firestore.rules).
 // A report is a picture of the count at that moment: later changes to the stock don't alter it.
@@ -1739,6 +2037,7 @@ function restoreActor(){
   if(actor) lastAct = Date.now();
 }
 function lockNow(){
+  dMsg("");
   sent = null; sentMsg("");
   actor = null;
   saveActor();
@@ -1906,7 +2205,7 @@ $("#askYes").onclick = () => finish(true);
 $("#askNo").onclick = () => finish(false);
 let tt = 0;
 function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); }
-document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!$("#ask").hidden) finish(false); else if(!$("#cSheet").hidden) closeCount(); else if(!$("#hSheet").hidden) closeHist(); } });
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!$("#ask").hidden) finish(false); else if(!$("#cSheet").hidden) closeCount(); else if(!$("#dBig").hidden) $("#dBig").hidden = true; else if(!$("#dSheet").hidden) closeLine(); else if(!$("#hSheet").hidden) closeHist(); } });
 
 // ---------- Start ----------
 applyText();
