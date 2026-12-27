@@ -131,6 +131,32 @@ label.f i{color:var(--red);font-style:normal}
 .btn-b{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
 .btn-t{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
 .btns .full{grid-column:1/-1}
+/* count reports */
+.tile{position:relative}
+.nb{position:absolute;top:10px;inset-inline-end:12px;background:#d32f1f;color:#fff;border:2px solid #fff;border-radius:99px;min-width:32px;height:32px;padding:0 8px;display:grid;place-items:center;font-size:16px;font-weight:800}
+.nb[hidden]{display:none}
+.replist{display:grid;gap:10px;margin-top:12px}
+.repi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;width:100%;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.repi.new{border:2px solid var(--red)}
+.repi b{display:block;font-size:17px}.repi small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 12px;font-weight:700;background:var(--soft);color:var(--gd);white-space:nowrap}
+.pill.bad{background:light-dark(#fdeee7,#3a1f16);color:var(--red)}
+.tri{width:30px;height:28px;flex:none}
+.pill .tri{width:20px;height:19px}
+.rephead h3{font-size:24px;margin:0}.rephead p{margin:4px 0 0;color:var(--mut)}
+.rsec{display:flex;align-items:center;gap:10px;font-size:19px;margin:24px 0 10px}
+.rsec.bad{color:var(--red)}
+.rrow{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.rrow.bad{border:2px solid var(--red)}
+.rrow b.nm{font-size:18px;overflow-wrap:anywhere}
+.rrow small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 6px}
+.nums div{background:var(--soft);border-radius:10px;padding:8px 6px;text-align:center}
+.nums span{display:block;font-size:13px;color:var(--mut)}
+.nums strong{font-size:20px}
+.rrow.bad .nums div:last-child{background:light-dark(#fdeee7,#3a1f16);color:var(--red)}
+.sentline{margin:0;font-size:15px;font-weight:600;color:var(--gd)}
+.sentline.bad{color:var(--red)}
 /* history */
 .hlist{list-style:none;margin:12px 0 0;padding:0}
 .hlist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--line)}
@@ -296,11 +322,12 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <button class="tile mo" hidden style="background:var(--orange)" data-go="update"><svg viewBox="0 0 48 48"><path d="M24 6 42 14v20L24 42 6 34V14z" fill="#fff"/><path d="M6 14l18 8 18-8M24 22v20" stroke="#e8862b" stroke-width="2.5" fill="none"/><path d="M15 10l18 8" stroke="#e8862b" stroke-width="2.5"/></svg><span data-t="tUpd">Mettre à Jour Stock</span></button>
     <button class="tile" style="background:var(--purple)" data-go="products"><svg viewBox="0 0 48 48" fill="#fff"><circle cx="9" cy="12" r="4"/><circle cx="9" cy="24" r="4"/><circle cx="9" cy="36" r="4"/><rect x="18" y="9" width="24" height="6" rx="3"/><rect x="18" y="21" width="24" height="6" rx="3"/><rect x="18" y="33" width="24" height="6" rx="3"/></svg><span data-t="tList">Voir Produits (Stock Actuel)</span></button>
     <button class="tile wide" style="background:var(--teal)" data-go="count"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="38" rx="4"/><path d="M17 6v5h14V6M16 22l4 4 8-8M16 35h16"/></svg><span><span data-t="tCount">Inventaire (comptage)</span><small id="countSub"></small></span></button>
+    <button class="tile wide mo" hidden style="background:#8a4b2a" data-go="reports"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h20l9 9v29H10z"/><path d="M24.5 17 34 34H15z" fill="#fff"/><path d="M24.5 23v5M24.5 31v.2" stroke="#8a4b2a" stroke-width="3"/></svg><span data-t="hReps">Rapports de comptage</span><i class="nb" id="repNew" hidden style="font-style:normal"></i></button>
   </div>
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.4</span>
+    <span>v2.5</span>
   </div>
 </main>
 
@@ -396,8 +423,11 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     </div>
     <div class="acts">
       <button class="go mo" hidden id="applyBtn" style="background:var(--teal);border-color:var(--teal)" data-t="apply">Mettre le stock au compté</button>
-      <a class="btn-wa" id="waRep" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12l16-8-6 16-3-6zM11 14l9-10"/></svg><span data-t="waRep">Envoyer par WhatsApp</span></a>
-      <button class="btn-o" id="copyRep" data-t="copyRep">Copier le rapport</button>
+      <button class="go" id="sendRep" data-t="sendRep">Envoyer au responsable</button>
+      <p class="sentline" id="sentLine" role="status" hidden></p>
+      <button class="btn-b mo" hidden id="liveRep" data-t="liveRep">Voir le rapport complet</button>
+      <a class="btn-wa mo" hidden id="waRep" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12l16-8-6 16-3-6zM11 14l9-10"/></svg><span data-t="waRep">Envoyer par WhatsApp</span></a>
+      <button class="btn-o mo" hidden id="copyRep" data-t="copyRep">Copier le rapport</button>
       <button id="clearBtn" data-t="clear">Effacer les comptages</button>
       <p class="ownonly" id="applyNote" data-t="applyStaff"></p>
     </div>
@@ -408,6 +438,16 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <div class="plist" id="cRows"></div>
     <textarea id="outTxt" readonly hidden style="margin-top:12px;min-height:120px;font-size:14px"></textarea>
   </div>
+</main>
+
+<main class="view" id="v-reports" hidden>
+  <div class="bar" style="background:#8a4b2a"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hReps">Rapports de comptage</h2></div>
+  <div class="pad"><div class="replist" id="repList"></div></div>
+</main>
+
+<main class="view" id="v-report" hidden>
+  <div class="bar" style="background:#8a4b2a"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hRep">Rapport de comptage</h2></div>
+  <div class="pad" id="repBody"></div>
 </main>
 
 <main class="view" id="v-setup" hidden>
@@ -431,7 +471,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
       <label class="f" for="lockMin" style="margin-top:0" data-t="autoLock">Verrouillage automatique</label>
       <select id="lockMin"></select>
     </div>
-    <div class="card">
+    <div class="card mo" hidden>
       <h3 data-t="ioTitle">Synchroniser avec la caisse</h3>
       <p data-t="ioText"></p>
       <div class="stack">
@@ -648,6 +688,10 @@ Object.assign(TX.fr, {waRep:"Envoyer par WhatsApp", waMore:"… et {n} autres é
 Object.assign(TX.ar, {waRep:"إرسال عبر واتساب", waMore:"… و{n} فروقات أخرى. تم نسخ التقرير الكامل: الصقه عند الحاجة.", waOk:"تم نسخ التقرير أيضًا إذا لم يفتح واتساب", cat:"العائلة", unitL:"طريقة البيع", uPiece:"بالقطعة", uWeight:"بالوزن", ug:"غ", ukg:"كغ", perKg:"للكيلوغرام", famAll:"كل العائلات", sumW:"{x} بالوزن", fUnit:"طريقة البيع", unitStaff:"المسؤول فقط يمكنه التغيير بين القطعة والوزن.", eachKg:"تكلفة الكيلوغرام لهذه الدفعة (DT، اختياري)"});
 Object.assign(TX.en, {waRep:"Send by WhatsApp", waMore:"… and {n} more differences. The full report is copied: paste it if needed.", waOk:"Report copied too, in case WhatsApp does not open", cat:"Family", unitL:"Sold", uPiece:"By piece", uWeight:"By weight", ug:"g", ukg:"kg", perKg:"per kg", famAll:"All families", sumW:"{x} by weight", fUnit:"sold", unitStaff:"Only the manager can switch between piece and weight.", eachKg:"Cost per kg of this delivery (DT, optional)"});
 
+Object.assign(TX.fr, {"hReps": "Rapports de comptage", "hRep": "Rapport de comptage", "sendRep": "Envoyer au responsable", "sendAsk": "Envoyer ce comptage au responsable ? {n} produits comptés.", "sending": "Envoi du comptage…", "sentOk": "Comptage envoyé au responsable ({t})", "sentOff": "Hors ligne : le comptage partira tout seul au retour d'Internet. Ne fermez pas la session.", "sentErr": "Le comptage n'a pas été envoyé. Prévenez le responsable : les règles Firebase doivent être mises à jour.", "liveRep": "Voir le rapport complet", "liveT": "Comptage en cours", "liveS": "Ce qui est compté en ce moment", "noReps": "Aucun rapport envoyé pour l'instant.", "repsErr": "Rapports indisponibles. Publiez les nouvelles règles Firebase (version 2.5).", "newR": "Nouveau", "allOk": "Tout est juste", "nBad": "{n} à vérifier", "secBad": "À vérifier ({n})", "secOk": "Corrects ({n})", "secNote": "Remarques sur des produits non comptés ({n})", "expd": "Attendu", "cntd": "Compté", "gap": "Écart", "notCnt": "{n} produits n'ont pas été comptés.", "byWho": "Compté par {n}", "stBad": "À vérifier", "stOk": "Corrects", "stVal": "Écart en valeur (coût)", "openCnt": "Ouvrir l'inventaire pour corriger le stock", "delRep": "Supprimer ce rapport", "delRepAsk": "Supprimer ce rapport ? Le stock et les comptages ne changent pas.", "nothing": "Rien n'a encore été compté.", "sentBy": "Envoyé par {n}", "applyStaff": "Quand vous avez fini, appuyez sur « Envoyer au responsable ». Lui seul peut changer le stock."});
+Object.assign(TX.ar, {"hReps": "تقارير الجرد", "hRep": "تقرير الجرد", "sendRep": "إرسال إلى المسؤول", "sendAsk": "إرسال هذا الجرد إلى المسؤول؟ عدد المنتجات المجرودة: {n}.", "sending": "جارٍ إرسال الجرد…", "sentOk": "تم إرسال الجرد إلى المسؤول ({t})", "sentOff": "لا يوجد إنترنت: سيُرسل الجرد تلقائيًا عند عودة الاتصال. لا تسجّل الخروج.", "sentErr": "لم يُرسل الجرد. أخبر المسؤول: يجب تحديث قواعد Firebase.", "liveRep": "عرض التقرير الكامل", "liveT": "الجرد الحالي", "liveS": "ما تم جرده حتى الآن", "noReps": "لم يُرسل أي تقرير بعد.", "repsErr": "التقارير غير متاحة. انشر قواعد Firebase الجديدة (الإصدار 2.5).", "newR": "جديد", "allOk": "كل شيء صحيح", "nBad": "للتحقق: {n}", "secBad": "للتحقق ({n})", "secOk": "صحيح ({n})", "secNote": "ملاحظات على منتجات غير مجرودة ({n})", "expd": "المتوقع", "cntd": "المجرود", "gap": "الفرق", "notCnt": "منتجات لم تُجرد: {n}.", "byWho": "جرد: {n}", "stBad": "للتحقق", "stOk": "صحيح", "stVal": "قيمة الفرق (بالتكلفة)", "openCnt": "فتح الجرد لتصحيح المخزون", "delRep": "حذف هذا التقرير", "delRepAsk": "حذف هذا التقرير؟ لن يتغير المخزون ولا الجرد.", "nothing": "لم يُجرد أي شيء بعد.", "sentBy": "أرسله {n}", "applyStaff": "عند الانتهاء، اضغط على «إرسال إلى المسؤول». هو وحده يمكنه تغيير المخزون."});
+Object.assign(TX.en, {"hReps": "Count reports", "hRep": "Count report", "sendRep": "Send to the manager", "sendAsk": "Send this count to the manager? {n} products counted.", "sending": "Sending the count…", "sentOk": "Count sent to the manager ({t})", "sentOff": "Offline: the count will go by itself when the internet is back. Don't sign out.", "sentErr": "The count was not sent. Tell the manager: the Firebase rules need updating.", "liveRep": "See the full report", "liveT": "Count in progress", "liveS": "What has been counted so far", "noReps": "No report has been sent yet.", "repsErr": "Reports not available. Publish the new Firebase rules (version 2.5).", "newR": "New", "allOk": "All correct", "nBad": "{n} to check", "secBad": "To check ({n})", "secOk": "Correct ({n})", "secNote": "Notes on products not counted ({n})", "expd": "Expected", "cntd": "Counted", "gap": "Difference", "notCnt": "{n} products were not counted.", "byWho": "Counted by {n}", "stBad": "To check", "stOk": "Correct", "stVal": "Difference in value (cost)", "openCnt": "Open the count to correct the stock", "delRep": "Delete this report", "delRepAsk": "Delete this report? The stock and the counts don't change.", "nothing": "Nothing has been counted yet.", "sentBy": "Sent by {n}", "applyStaff": "When you have finished, tap “Send to the manager”. Only they can change the stock."});
+
 let lang = ls.get("zs_lang") || "fr";
 if(!TX[lang]) lang = "fr";
 const T = (k, v) => { let s = (TX[lang][k] ?? TX.fr[k] ?? k); if(v) for(const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
@@ -808,6 +852,7 @@ function stopData(){
   unsubP = unsubC = unsubT = null;
   if(unsubH){ unsubH(); unsubH = null; }
   P = {}; COSTS = {}; TEAM = {}; teamLoaded = false; isMgr = false; pending = false;
+  watchReps(); sent = null; sentMsg("");
 }
 // Name saved with each change: the person who unlocked the device, or the manager's own name
 const whoName = () => actor ? actor.name : (isMgr ? (ls.get("zs_who") || (user && user.email ? user.email.split("@")[0] : "")) : "");
@@ -918,8 +963,10 @@ function setStatus(){
 function applyRole(){
   $$(".mo").forEach(el => { el.hidden = !isMgr; });
   $("#applyNote").hidden = isMgr;
+  $("#sendRep").hidden = isMgr;
+  watchReps();
   if(curView === "add") openAddRole();
-  if(!isMgr && curView === "update") go("home");
+  if(!isMgr && ["update", "reports", "report"].includes(curView)) go("home");
   setStatus();
   // A manager's own device doesn't need the PIN screen
   if(isMgr && curView === "lock") show(location.hash.slice(1) || "home");
@@ -954,7 +1001,7 @@ $("#outBtn").onclick = async () => {
 };
 
 // ---------- Screens ----------
-const VIEWS = ["home", "scan", "add", "update", "products", "count", "setup"];
+const VIEWS = ["home", "scan", "add", "update", "products", "count", "reports", "report", "setup"];
 let curView = "home", sel = null, editCode = null, newCode = "";
 function go(v){ const h = v === "home" ? "" : v; if(location.hash.slice(1) === h) show(v); else location.hash = h; }
 function show(v){
@@ -962,7 +1009,8 @@ function show(v){
   if(!isMgr && !actorOk()){ showLock(); return; }
   if(!VIEWS.includes(v)) v = "home";
   // Only the owner changes stock
-  if(v === "update" && !isMgr) v = "home";
+  if(["update", "reports", "report"].includes(v) && !isMgr) v = "home";
+  if(v === "report" && !curRep) v = "reports";
   curView = v;
   $("#v-login").hidden = true;
   $("#v-lock").hidden = true;
@@ -1071,6 +1119,8 @@ function render(){
     }).join("") || `<div class="empty">${esc(T("noMatch"))}</div>`) : `<div class="empty">${esc(T("empty"))}</div>`;
   }
   if(curView === "update" && sel && P[sel] && !$("#updForm").hidden) updPreview();
+  $("#sendRep").disabled = !Object.values(P).some(p => p.counted != null || p.countNote);
+  drawReps();
 }
 
 // ---------- Barcode reading (photo) ----------
@@ -1494,6 +1544,95 @@ function reportText(max = Infinity){
   if(isMgr) out.push("", T("repVal", {c: money(t.cost), s: money(t.sale)}));
   return out.join("\n");
 }
+// ---------- Count reports ----------
+// Staff send their count as one document in "reports"; only managers can read them (see firestore.rules).
+// A report is a picture of the count at that moment: later changes to the stock don't alter it.
+const TRI = `<svg class="tri" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 2 31 28H1z" fill="#d32f1f" stroke="#d32f1f" stroke-width="2" stroke-linejoin="round"/><path d="M16 11v8M16 23.5v.3" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>`;
+const TICK = `<svg class="tri" viewBox="0 0 32 30" aria-hidden="true"><circle cx="16" cy="15" r="13" fill="#3f8f2c"/><path d="M10 15.5l4.5 4.5 8-9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+let REPS = [], unsubR = null, repsBad = false, curRep = null, sent = null;
+function snapReport(){
+  const all = list();
+  return {by: whoName(), at: Date.now(), total: all.length,
+    items: all.filter(p => p.counted != null || p.countNote).map(p => ({code: String(p.code), name: pname(p), w: !!p.w, sys: p.stock || 0,
+      counted: p.counted ?? null, note: p.countNote || "", by: p.countBy || "", at: p.countAt || 0}))};
+}
+function watchReps(){
+  if(!isMgr || !user){ if(unsubR) unsubR(); unsubR = null; REPS = []; curRep = null; return; }
+  if(unsubR) return;
+  repsBad = false;
+  unsubR = F.onSnapshot(F.query(F.collection(fs, "reports"), F.orderBy("at", "desc"), F.limit(60)), snap => {
+    REPS = snap.docs.map(d => ({...d.data(), id: d.id}));
+    drawReps();
+  }, () => { REPS = []; repsBad = true; drawReps(); });
+}
+const repSplit = r => {
+  const it = Array.isArray(r.items) ? r.items : [], c = it.filter(x => x.counted != null);
+  const val = x => worth(x, x.counted - x.sys, (P[x.code] || {}).cost);
+  const size = x => Math.abs(worth(x, x.counted - x.sys, (P[x.code] || {}).cost || (P[x.code] || {}).price));
+  return {c, val, bad: c.filter(x => x.counted !== x.sys).sort((a, b) => size(b) - size(a)), ok: c.filter(x => x.counted === x.sys), notes: it.filter(x => x.counted == null && x.note)};
+};
+const pillTxt = k => k.bad.length ? `<span class="pill bad">${TRI}${esc(T("nBad", {n: k.bad.length}))}</span>` : k.c.length ? `<span class="pill">✓ ${esc(T("allOk"))}</span>` : "";
+function drawReps(){
+  const n = REPS.filter(r => !r.seen).length;
+  $("#repNew").hidden = !n; $("#repNew").textContent = n;
+  if(!isMgr) return;
+  if(curView === "reports"){
+    const row = (r, id, title, sub, isNew) => `<button class="repi${isNew ? " new" : ""}" data-r="${esc(id)}"><span><b>${esc(title)}${isNew ? " · " + esc(T("newR")) : ""}</b><small>${esc(sub)}</small><small>${esc(T("countSub", {a: repSplit(r).c.length, b: r.total || 0}))}</small></span>${pillTxt(repSplit(r))}</button>`;
+    const live = snapReport();
+    $("#repList").innerHTML = (live.items.length ? row(live, "live", T("liveT"), T("liveS"), false) : "")
+      + (repsBad ? `<div class="empty">${esc(T("repsErr"))}</div>` : REPS.map(r => row(r, r.id, r.by || T("hRep"), when(r.at), !r.seen)).join("") || `<div class="empty">${esc(T("noReps"))}</div>`);
+  }
+  if(curView === "report") drawReport();
+}
+function drawReport(){
+  const live = curRep === "live", r = live ? snapReport() : REPS.find(x => x.id === curRep);
+  if(!r){ $("#repBody").innerHTML = `<div class="empty">${esc(T("noReps"))}</div>`; return; }
+  const k = repSplit(r), v = k.bad.reduce((a, x) => a + k.val(x), 0);
+  const row = (x, bad) => {
+    const d = x.counted == null ? 0 : x.counted - x.sys, p = P[x.code], meta = [x.by ? T("byWho", {n: x.by}) : "", when(x.at)].filter(Boolean).join(" · ");
+    return `<div class="rrow${bad ? " bad" : ""}">${bad ? TRI : x.counted == null ? "<span>📝</span>" : TICK}<div><b class="nm">${esc(p ? pname(p) : x.name)}</b><small>${esc(x.code)}</small>`
+      + (x.counted == null ? "" : `<div class="nums"><div><span>${esc(T("expd"))}</span><strong>${esc(fmtQ(x, x.sys))}</strong></div><div><span>${esc(T("cntd"))}</span><strong>${esc(fmtQ(x, x.counted))}</strong></div><div><span>${esc(T("gap"))}</span><strong>${d ? esc(sgnQ(x, d)) : "0"}</strong></div></div>`)
+      + (bad && p && p.cost ? `<small>${esc(T("stVal"))} : ${d < 0 ? "−" : "+"}${esc(money(Math.abs(k.val(x))))}</small>` : "")
+      + (x.note ? `<small>📝 ${esc(x.note)}</small>` : "") + (x.counted != null && meta ? `<small>${esc(meta)}</small>` : "") + `</div></div>`;
+  };
+  const left = Math.max(0, (r.total || 0) - k.c.length);
+  $("#repBody").innerHTML = `<div class="rephead"><h3>${esc(live ? T("liveT") : r.by ? T("sentBy", {n: r.by}) : T("hRep"))}</h3><p>${esc(when(r.at))}</p></div>
+    <div class="stats"><div><b>${k.c.length} / ${r.total || 0}</b><span>${esc(T("rCounted"))}</span></div><div><b class="${k.bad.length ? "warn" : ""}">${k.bad.length}</b><span>${esc(T("stBad"))}</span></div>
+      <div><b>${k.ok.length}</b><span>${esc(T("stOk"))}</span></div><div><b class="${v < 0 ? "warn" : ""}">${v < 0 ? "−" : v > 0 ? "+" : ""}${esc(money(Math.abs(v)))}</b><span>${esc(T("stVal"))}</span></div></div>
+    ${k.bad.length ? `<h3 class="rsec bad">${TRI}${esc(T("secBad", {n: k.bad.length}))}</h3>` + k.bad.map(x => row(x, true)).join("") : k.c.length ? `<h3 class="rsec">${TICK}${esc(T("allOk"))}</h3>` : `<div class="empty">${esc(T("nothing"))}</div>`}
+    ${k.ok.length ? `<h3 class="rsec">${TICK}${esc(T("secOk", {n: k.ok.length}))}</h3>` + k.ok.map(x => row(x, false)).join("") : ""}
+    ${k.notes.length ? `<h3 class="rsec">📝 ${esc(T("secNote", {n: k.notes.length}))}</h3>` + k.notes.map(x => row(x, false)).join("") : ""}
+    ${left ? `<p class="ownonly">${esc(T("notCnt", {n: left}))}</p>` : ""}
+    <div class="acts" style="margin-top:20px"><button class="btn-t" data-ra="count">${esc(T("openCnt"))}</button>${live ? "" : `<button class="link warn" data-ra="del">${esc(T("delRep"))}</button>`}</div>`;
+}
+$("#repList").onclick = e => {
+  const b = e.target.closest("[data-r]"); if(!b) return;
+  curRep = b.dataset.r;
+  const r = REPS.find(x => x.id === curRep);
+  if(r && !r.seen) F.updateDoc(F.doc(fs, "reports", r.id), {seen: true}).catch(fail);
+  go("report");
+};
+$("#repBody").onclick = async e => {
+  const b = e.target.closest("[data-ra]"); if(!b) return;
+  if(b.dataset.ra === "count") return go("count");
+  const id = curRep;
+  if(!(await ask(T("delRepAsk")))) return;
+  F.deleteDoc(F.doc(fs, "reports", id)).catch(fail);
+  curRep = null; go("reports");
+};
+$("#liveRep").onclick = () => { curRep = "live"; go("report"); };
+function sentMsg(txt, bad){ const l = $("#sentLine"); l.hidden = !txt; l.textContent = txt || ""; l.classList.toggle("bad", !!bad); }
+$("#sendRep").onclick = async () => {
+  const r = snapReport();
+  if(!r.items.length || !(await ask(T("sendAsk", {n: r.items.filter(x => x.counted != null).length})))) return;
+  const mine = sent = {};   // only the latest send writes the line
+  const say = (t, bad) => { if(sent === mine) sentMsg(t, bad); };
+  say(T(online ? "sending" : "sentOff"));
+  try {
+    await F.setDoc(F.doc(F.collection(fs, "reports")), {...r, seen: false, acct: user.email || "", server: F.serverTimestamp()});
+    say(T("sentOk", {t: when(r.at)}));
+  } catch(e) { say(T("sentErr"), true); }
+};
 async function copy(text){
   try { await navigator.clipboard.writeText(text); toast(T("copied")); }
   catch(e) { const o = $("#outTxt"); o.hidden = false; o.value = text; o.focus(); o.select(); toast(T("copyFail")); }
@@ -1600,6 +1739,7 @@ function restoreActor(){
   if(actor) lastAct = Date.now();
 }
 function lockNow(){
+  sent = null; sentMsg("");
   actor = null;
   saveActor();
   ["#cSheet", "#pinSheet", "#badgeSheet"].forEach(s => { $(s).hidden = true; });

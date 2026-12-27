@@ -1,4 +1,4 @@
-# Zitouna Stock – standalone app (v2.4)
+# Zitouna Stock – standalone app (v2.5)
 
 This is the stock check app as its own app. It installs on iPhone, iPad, Android and Windows from one link, opens with no internet, and sends every change to the shared stock list once the connection comes back.
 
@@ -138,7 +138,7 @@ Products, prices, cost prices and stock come across. **Photos and counts in prog
 
 ## Publishing a new version later
 1. Replace the files in `public/` with the new ones.
-2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.4.0";` to a new number, for example `v2.4.1`.
+2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.5.0";` to a new number, for example `v2.5.1`.
 3. Run `firebase deploy --project YOUR-PROJECT-ID` again.
 
 Devices pick up the new version the next time they open the app online. It may take two openings.
@@ -150,6 +150,14 @@ Devices pick up the new version the next time they open the app online. It may t
 
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
+
+## What's new in v2.5
+
+- **Staff send their count inside the app**, with **Send to the manager**. Nothing goes through WhatsApp, so no report stays on their phone.
+- **A full report page for the manager** (Home › Count reports). Products that don't match are at the top with a red triangle, showing expected, counted and difference, who counted and when. Correct products come below. New reports show a red number on the home screen.
+- **WhatsApp, Copy the report and the stock file are now for the manager only.**
+
+**Update the Firebase rules (needed for v2.5):** in the Firebase console, open Firestore Database › Rules, add the `match /reports/{id} { ... }` block from `firestore.rules` in this folder just above `match /costs/{id}`, keep your own emails, and click **Publish**. Until you do, staff see a message that their count was not sent. The counts themselves are still saved, and the manager can open them with **See the full report** on the count page.
 
 ## What's new in v2.4
 

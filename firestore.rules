@@ -62,6 +62,20 @@ service cloud.firestore {
       allow write: if isManager();
     }
 
+    // Count reports: staff can send one, only managers can read, mark as seen or delete them
+    match /reports/{id} {
+      allow create: if isStaff()
+        && request.resource.data.keys().hasOnly(['by', 'at', 'total', 'items', 'seen', 'acct', 'server'])
+        && request.resource.data.server == request.time
+        && request.resource.data.at is number
+        && request.resource.data.by is string
+        && request.resource.data.items is list
+        && request.resource.data.seen == false;
+      allow read, delete: if isManager();
+      allow update: if isManager()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen']);
+    }
+
     // Cost prices: managers only
     match /costs/{id} {
       allow read, write: if isManager();
