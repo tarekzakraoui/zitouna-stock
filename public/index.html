@@ -131,6 +131,15 @@ label.f i{color:var(--red);font-style:normal}
 .mrow b{display:block;font-size:18px}.mrow small{display:block;color:var(--mut);font-size:14px;font-weight:400}
 .mic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
 .chev{color:var(--mut)}[dir=rtl] .chev{transform:scaleX(-1)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 92px 34px 44px;gap:8px;align-items:center;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.srow b{display:block;overflow-wrap:anywhere}.srow small{display:block;color:var(--mut);font-size:13px}
+.srow input{text-align:center;font-weight:700;padding-inline:6px}.srow button{padding:0;min-width:44px;min-height:44px}
+.srow em{font-style:normal;color:var(--mut);font-size:14px}
+.tick{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;width:100%;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.tick i{width:32px;height:32px;border-radius:9px;border:3px solid var(--mut);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.tick.on i{background:#3f8f2c;border-color:#3f8f2c}.tick.on b{text-decoration:line-through;color:var(--mut)}
+.tick b{display:block;font-size:18px;overflow-wrap:anywhere}.tick small{display:block;color:var(--mut);font-size:13px;font-weight:400}.tick strong{font-size:19px;white-space:nowrap}
+.gotn{margin-top:12px}
 /* deliveries */
 .dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;width:100%;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-top:8px}
 .dl b{display:block;overflow-wrap:anywhere}.dl small{display:block;color:var(--mut);font-size:14px;font-weight:400}.dl strong{white-space:nowrap}
@@ -329,13 +338,14 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <button class="tile mo" hidden style="background:var(--orange)" data-go="update"><svg viewBox="0 0 48 48"><path d="M24 6 42 14v20L24 42 6 34V14z" fill="#fff"/><path d="M6 14l18 8 18-8M24 22v20" stroke="#e8862b" stroke-width="2.5" fill="none"/><path d="M15 10l18 8" stroke="#e8862b" stroke-width="2.5"/></svg><span data-t="tUpd">Mettre à Jour Stock</span></button>
     <button class="tile" style="background:var(--purple)" data-go="products"><svg viewBox="0 0 48 48" fill="#fff"><circle cx="9" cy="12" r="4"/><circle cx="9" cy="24" r="4"/><circle cx="9" cy="36" r="4"/><rect x="18" y="9" width="24" height="6" rx="3"/><rect x="18" y="21" width="24" height="6" rx="3"/><rect x="18" y="33" width="24" height="6" rx="3"/></svg><span data-t="tList">Voir Produits (Stock Actuel)</span></button>
     <button class="tile wide" style="background:#a3421f" data-go="deliveries"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h24v23H4zM28 19h9l7 8v7H28"/><circle cx="14" cy="36" r="4.5" fill="#a3421f"/><circle cx="35" cy="36" r="4.5" fill="#a3421f"/></svg><span data-t="hDels">Livraisons</span><i class="nb" id="delNew" hidden style="font-style:normal"></i></button>
+    <button class="tile wide" id="shopTile" hidden style="background:#1f6f8b" data-go="shop"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16h30l-3 26H12z"/><path d="M17 20v-6a7 7 0 0 1 14 0v6"/></svg><span data-t="hShop">Liste de courses</span><i class="nb" id="shopNew" style="font-style:normal"></i></button>
     <button class="tile wide" style="background:var(--teal)" data-go="count"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="38" rx="4"/><path d="M17 6v5h14V6M16 22l4 4 8-8M16 35h16"/></svg><span><span data-t="tCount">Inventaire (comptage)</span><small id="countSub"></small></span></button>
     <button class="tile wide mo" hidden style="background:#8a4b2a" data-go="reports"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h20l9 9v29H10z"/><path d="M24.5 17 34 34H15z" fill="#fff"/><path d="M24.5 23v5M24.5 31v.2" stroke="#8a4b2a" stroke-width="3"/></svg><span data-t="hReps">Rapports de comptage</span><i class="nb" id="repNew" hidden style="font-style:normal"></i></button>
   </div>
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.8</span>
+    <span>v2.9</span>
   </div>
 </main>
 
@@ -483,8 +493,34 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="bar"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hMenu">Menu</h2></div>
   <div class="pad">
     <button class="mrow" data-go="value"><span class="mic" style="background:#2c6b1d"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-7M12 21V9M18 21V4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b data-t="hVal"></b><small data-t="mValS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="mrow" data-go="shop"><span class="mic" style="background:#1f6f8b"><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 16h30l-3 26H12z"/><path d="M17 20v-6a7 7 0 0 1 14 0v6"/></svg></span><span><b data-t="mShop"></b><small data-t="mShopS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mrow" data-go="setup"><span class="mic" style="background:#4b5a3c"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span><span><b data-t="hSet"></b><small data-t="mSetS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
+</main>
+
+<main class="view" id="v-shop" hidden>
+  <div class="bar" style="background:#1f6f8b"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hShop"></h2></div>
+  <div class="pad"><button class="go mo" hidden id="sNew" data-t="sNew" style="width:100%"></button><div class="replist" id="shopList"></div></div>
+</main>
+
+<main class="view" id="v-shopnew" hidden>
+  <div class="bar" style="background:#1f6f8b"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hShopN"></h2></div>
+  <div class="pad">
+    <p style="margin:0 0 12px;color:var(--mut)" data-t="sHelp"></p>
+    <div id="sRows"></div>
+    <input type="search" id="sq" data-tp="sAdd">
+    <div class="plist" id="sFound" style="margin-top:8px"></div>
+    <label class="f" for="sNote" data-t="sNote"></label><input id="sNote" maxlength="200" autocomplete="off">
+    <div class="err" id="sErr"></div>
+    <div class="acts"><button class="go" id="sSend" data-t="sSend"></button><p class="sentline" id="sSent" role="status" hidden></p>
+      <a class="btn-wa" id="sWa" target="_blank" rel="noopener" href="#"><span data-t="waRep"></span></a></div>
+    <p class="ownonly" data-t="sPriv"></p>
+  </div>
+</main>
+
+<main class="view" id="v-shoplist" hidden>
+  <div class="bar" style="background:#1f6f8b"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hShop"></h2></div>
+  <div class="pad" id="sBody"></div>
 </main>
 
 <main class="view" id="v-value" hidden>
@@ -773,6 +809,10 @@ Object.assign(TX.en, {"hVal": "Stock value", "vMargin": "Possible profit", "vMar
 Object.assign(TX.fr, {"hMenu": "Menu", "mValS": "Au coût, au prix de vente et par famille", "mSetS": "Langue, équipe, livraisons, caisse, compte"});
 Object.assign(TX.ar, {"hMenu": "القائمة", "mValS": "بالتكلفة وبسعر البيع وحسب العائلة", "mSetS": "اللغة، الفريق، التوريدات، الكاسة، الحساب"});
 Object.assign(TX.en, {"hMenu": "Menu", "mValS": "At cost, at sale price and by family", "mSetS": "Language, team, deliveries, till, account"});
+Object.assign(TX.fr, {"hShop": "Liste de courses", "hShopN": "Nouvelle liste", "mShop": "Stock bas et courses", "mShopS": "Ce qui manque, à envoyer à l'acheteur", "sNew": "+ Nouvelle liste à partir du stock bas", "sHelp": "Les produits en stock bas sont déjà ajoutés. Changez les quantités, retirez ou ajoutez des produits.", "sAdd": "Ajouter un autre produit", "sNote": "Remarque pour l'acheteur (facultatif)", "sSend": "Envoyer sur les téléphones du magasin", "sPriv": "L'acheteur voit seulement les produits et les quantités à acheter. Pas le stock, ni les valeurs, ni les anciens prix.", "sLeft": "en stock : {q}", "sNoneLow": "Aucun produit en stock bas. Vous pouvez en ajouter ci-dessous.", "sNeed": "Ajoutez au moins un produit.", "sNeedQ": "Vérifiez la quantité de : {x}", "sSending": "Envoi de la liste…", "sOk": "Liste envoyée ({t})", "sOff": "Hors ligne : la liste partira toute seule au retour d'Internet.", "sBad": "La liste n'a pas été envoyée. Publiez les nouvelles règles Firebase (version 2.9).", "sNone": "Aucune liste pour l'instant.", "sRules": "Listes indisponibles. Les règles Firebase doivent être mises à jour (version 2.9).", "sGot": "{a} / {b} achetés", "sAll": "Tout est acheté", "sFrom": "Envoyée par {n}", "sTap": "Touchez un produit quand il est acheté.", "sBy": "Acheté par {n}", "sDel": "Créer la livraison avec les produits achetés", "sIn": "Déjà mis dans une livraison", "sClose": "Terminer cette liste", "sCloseAsk": "Terminer cette liste ? Elle disparaît des téléphones du magasin.", "sOpen": "Rouvrir cette liste", "sClosed": "Terminée", "sErase": "Supprimer cette liste", "sEraseAsk": "Supprimer cette liste ?", "sLong": "Liste trop longue pour WhatsApp : la liste complète est copiée, collez-la.", "dNeedPrice": "Il manque le prix d'achat de : {x}", "dNoP": "Prix à saisir", "kgU": "kg", "pcU": "pcs"});
+Object.assign(TX.ar, {"hShop": "قائمة المشتريات", "hShopN": "قائمة جديدة", "mShop": "المخزون المنخفض والمشتريات", "mShopS": "ما ينقص، لإرساله إلى المشتري", "sNew": "+ قائمة جديدة من المخزون المنخفض", "sHelp": "المنتجات المنخفضة مضافة مسبقًا. غيّر الكميات، احذف أو أضف منتجات.", "sAdd": "إضافة منتج آخر", "sNote": "ملاحظة للمشتري (اختياري)", "sSend": "إرسال إلى هواتف المتجر", "sPriv": "يرى المشتري المنتجات والكميات المطلوبة فقط، دون المخزون أو القيم أو الأسعار السابقة.", "sLeft": "في المخزون: {q}", "sNoneLow": "لا يوجد منتج منخفض. يمكنك إضافة منتجات أدناه.", "sNeed": "أضف منتجًا واحدًا على الأقل.", "sNeedQ": "تحقق من كمية: {x}", "sSending": "جارٍ إرسال القائمة…", "sOk": "تم إرسال القائمة ({t})", "sOff": "لا يوجد إنترنت: ستُرسل القائمة تلقائيًا عند عودة الاتصال.", "sBad": "لم تُرسل القائمة. انشر قواعد Firebase الجديدة (الإصدار 2.9).", "sNone": "لا توجد قوائم بعد.", "sRules": "القوائم غير متاحة. يجب تحديث قواعد Firebase (الإصدار 2.9).", "sGot": "تم شراء {a} / {b}", "sAll": "تم شراء كل شيء", "sFrom": "أرسلها {n}", "sTap": "اضغط على المنتج عند شرائه.", "sBy": "اشتراه {n}", "sDel": "إنشاء توريد بالمنتجات المشتراة", "sIn": "أُضيف إلى توريد", "sClose": "إنهاء هذه القائمة", "sCloseAsk": "إنهاء هذه القائمة؟ ستختفي من هواتف المتجر.", "sOpen": "إعادة فتح القائمة", "sClosed": "منتهية", "sErase": "حذف هذه القائمة", "sEraseAsk": "حذف هذه القائمة؟", "sLong": "القائمة طويلة على واتساب: تم نسخها كاملة، الصقها.", "dNeedPrice": "ينقص سعر الشراء: {x}", "dNoP": "أدخل السعر", "kgU": "كغ", "pcU": "قطعة"});
+Object.assign(TX.en, {"hShop": "Shopping list", "hShopN": "New list", "mShop": "Low stock and shopping", "mShopS": "What's running out, to send to the buyer", "sNew": "+ New list from low stock", "sHelp": "Products low in stock are already added. Change the quantities, remove or add products.", "sAdd": "Add another product", "sNote": "Note for the buyer (optional)", "sSend": "Send to the shop's phones", "sPriv": "The buyer only sees the products and how much to buy. Not the stock, the values or earlier prices.", "sLeft": "in stock: {q}", "sNoneLow": "Nothing is low in stock. You can add products below.", "sNeed": "Add at least one product.", "sNeedQ": "Check the quantity of: {x}", "sSending": "Sending the list…", "sOk": "List sent ({t})", "sOff": "Offline: the list will go by itself when the internet is back.", "sBad": "The list was not sent. Publish the new Firebase rules (version 2.9).", "sNone": "No lists yet.", "sRules": "Lists not available. The Firebase rules need updating (version 2.9).", "sGot": "{a} / {b} bought", "sAll": "Everything is bought", "sFrom": "Sent by {n}", "sTap": "Tap a product once it's bought.", "sBy": "Bought by {n}", "sDel": "Create the delivery from what was bought", "sIn": "Already put in a delivery", "sClose": "Finish this list", "sCloseAsk": "Finish this list? It disappears from the shop's phones.", "sOpen": "Reopen this list", "sClosed": "Finished", "sErase": "Delete this list", "sEraseAsk": "Delete this list?", "sLong": "List too long for WhatsApp: the full list is copied, paste it.", "dNeedPrice": "The price paid is missing for: {x}", "dNoP": "Price to enter", "kgU": "kg", "pcU": "pcs"});
+
 let lang = ls.get("zs_lang") || "fr";
 if(!TX[lang]) lang = "fr";
 const T = (k, v) => { let s = (TX[lang][k] ?? TX.fr[k] ?? k); if(v) for(const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
@@ -905,6 +945,7 @@ function startData(){
     renderTeam();
     setStatus();
   }, () => {});
+  watchShops();
   unsubM = F.onSnapshot(F.doc(fs, "settings", "deliveries"), d => { dMust = d.exists() && !!d.data().photo; $("#dMust").checked = dMust; dPhotoText(); }, () => {});
   unsubF = F.onSnapshot(F.doc(fs, "settings", "families"), d => {
     const c = d.exists() ? cleanCats(d.data().list) : null;
@@ -935,6 +976,7 @@ function stopData(){
   if(unsubH){ unsubH(); unsubH = null; }
   P = {}; COSTS = {}; LASTS = {}; TEAM = {}; teamLoaded = false; isMgr = false; pending = false;
   watchReps(); watchDels(); sent = null; sentMsg(""); dMust = false;
+  if(unsubS){ unsubS(); unsubS = null; } SHOPS = []; curShop = null; shopSel = null;
   if(unsubM){ unsubM(); unsubM = null; }
 }
 // Name saved with each change: the person who unlocked the device, or the manager's own name
@@ -1050,7 +1092,7 @@ function applyRole(){
   $("#gearBtn").hidden = isMgr;   // managers find the settings in the menu
   watchReps(); watchDels();
   if(curView === "add") openAddRole();
-  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "menu", "value"].includes(curView)) go("home");
+  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "menu", "shopnew", "value"].includes(curView)) go("home");
   setStatus();
   // A manager's own device doesn't need the PIN screen
   if(isMgr && curView === "lock") show(location.hash.slice(1) || "home");
@@ -1085,7 +1127,7 @@ $("#outBtn").onclick = async () => {
 };
 
 // ---------- Screens ----------
-const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "value", "setup"];
+const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "shop", "shopnew", "shoplist", "value", "setup"];
 let curView = "home", sel = null, editCode = null, newCode = "";
 function go(v){ const h = v === "home" ? "" : v; if(location.hash.slice(1) === h) show(v); else location.hash = h; }
 function show(v){
@@ -1094,8 +1136,9 @@ function show(v){
   if(!VIEWS.includes(v)) v = "home";
   // Only the owner changes stock
   if(v === "deliveries" && !isMgr) v = "delivery";   // staff only fill in deliveries, the list is for the manager
-  if(["update", "reports", "report", "dreport", "menu", "value"].includes(v) && !isMgr) v = "home";
+  if(["update", "reports", "report", "dreport", "menu", "shopnew", "value"].includes(v) && !isMgr) v = "home";
   if(v === "dreport" && !curDel) v = "deliveries";
+  if(v === "shoplist" && !curShop) v = "shop";
   if(v !== "add" && v !== "delivery") backTo = "";
   if(v === "report" && !curRep) v = "reports";
   curView = v;
@@ -1106,6 +1149,7 @@ function show(v){
   if(v === "add") openAdd();
   if(v === "update") openUpdate(sel);
   if(v === "delivery") openDelivery();
+  if(v === "shopnew") openShopNew();
   if(v === "scan"){ $("#scanRes").hidden = true; if(fine) $("#v-scan .codeIn").focus(); }
   if(v === "count" && fine) $("#v-count .codeIn").focus();
   setStatus();
@@ -1208,6 +1252,7 @@ function render(){
   $("#sendRep").disabled = !Object.values(P).some(p => p.counted != null || p.countNote);
   drawReps();
   drawDels();
+  drawShops();
   if(curView === "delivery") drawFound();
 }
 
@@ -1650,6 +1695,131 @@ function drawValue(){
 }
 $("#valBody").onclick = e => { const r = e.target.closest("[data-c]"); if(r){ editCode = r.dataset.c; go("add"); const d = $("#aCost").closest("details"); if(d) d.open = true; } };
 
+// ---------- Shopping lists ----------
+// The manager makes a list from the low stock ("shopping"); the shop's phones read it and tick what is bought.
+let SHOPS = [], unsubS = null, shopsBad = false, curShop = null, shopSel = null, sBusy = false, sWait = false;
+const WEI = 1000;
+// Suggested: enough to be well above the low level (20 pieces or 4 kg), by half kilos
+const suggest = p => { const n = lowOf(p) * 4 - Math.max(0, p.stock || 0); return p.w ? Math.max(500, Math.ceil(n / 500) * 500) : Math.max(1, n); };
+const typed = (p, v) => { v = latin(v); return p.w ? (/^(\d+\.?\d*|\.\d+)$/.test(v) ? Math.round(parseFloat(v) * WEI) : NaN) : /^\d+$/.test(v) ? parseInt(v, 10) : NaN; };
+const asTyped = (p, n) => p.w ? String(+(n / WEI).toFixed(3)) : String(n);
+function watchShops(){
+  if(unsubS || !user) return;
+  shopsBad = false;
+  unsubS = F.onSnapshot(F.query(F.collection(fs, "shopping"), F.orderBy("at", "desc"), F.limit(40)), snap => {
+    SHOPS = snap.docs.map(d => ({...d.data(), id: d.id})); drawShops();
+  }, () => { SHOPS = []; shopsBad = true; drawShops(); });
+}
+const isGot = (r, i) => !!(r.got && r.got["i" + i]);
+const gotN = r => (r.items || []).filter((x, i) => isGot(r, i)).length;
+const sName = x => P[x.code] ? pname(P[x.code]) : x.name;
+function drawShops(){
+  const open = SHOPS.filter(r => r.status === "open");
+  $("#shopTile").hidden = !open.length; $("#shopNew").textContent = open.length;
+  if(curView === "shop") $("#shopList").innerHTML = shopsBad ? `<div class="empty">${esc(T("sRules"))}</div>` : (isMgr ? SHOPS : open).map(r => {
+    const n = gotN(r), all = r.items.length, done = n === all;
+    return `<button class="repi" data-s1="${esc(r.id)}"><span><b>${esc(when(r.at))}</b><small>${esc(T("sFrom", {n: r.by || "?"}))}${r.status === "open" ? "" : " · " + esc(T("sClosed"))}</small>${r.note ? `<small>📝 ${esc(r.note)}</small>` : ""}</span><span class="pill">${done ? "✓ " : ""}${esc(T("sGot", {a: n, b: all}))}</span></button>`;
+  }).join("") || `<div class="empty">${esc(T("sNone"))}</div>`;
+  if(curView === "shoplist") drawShop();
+  if(curView === "shopnew" && sWait && list().length){ shopSel = null; openShopNew(); }
+}
+$("#shopList").onclick = e => { const b = e.target.closest("[data-s1]"); if(b){ curShop = b.dataset.s1; go("shoplist"); } };
+$("#sNew").onclick = () => { shopSel = null; go("shopnew"); };
+function openShopNew(){
+  if(!shopSel){ shopSel = list().filter(isLow).map(p => ({code: p.code, v: asTyped(p, suggest(p))})); $("#sNote").value = ""; }
+  sWait = !list().length;   // opened before the products arrived: filled in as soon as they do
+  $("#sq").value = ""; $("#sErr").textContent = ""; sMsg(""); drawSel(); drawSFound();
+}
+// Not redrawn when the stock changes elsewhere, so a quantity being typed is never lost
+function drawSel(){
+  shopSel = shopSel.filter(x => P[x.code]);
+  $("#sRows").innerHTML = shopSel.map((x, i) => { const p = P[x.code]; return `<div class="srow"><span><b>${esc(pname(p))}</b><small>${esc(T("sLeft", {q: fmtQ(p, p.stock)}))}</small></span><input data-sq="${i}" inputmode="${p.w ? "decimal" : "numeric"}" autocomplete="off" value="${esc(x.v)}" aria-label="${esc(pname(p))}"><em>${esc(T(p.w ? "kgU" : "pcU"))}</em><button type="button" data-sx="${i}" aria-label="✕">✕</button></div>`; }).join("") || `<div class="empty">${esc(T("sNoneLow"))}</div>`;
+}
+function drawSFound(){
+  const q = $("#sq").value.trim().toLowerCase();
+  $("#sFound").innerHTML = q ? list().filter(p => match(p, q) && !shopSel.some(x => x.code === p.code)).slice(0, 8).map(p => item(p, '<span class="st">+</span>')).join("") || `<div class="empty">${esc(T("noMatch"))}</div>` : "";
+}
+$("#sq").oninput = drawSFound;
+$("#sFound").onclick = e => { const r = e.target.closest("[data-c]"), p = r && P[r.dataset.c]; if(!p) return; shopSel.push({code: p.code, v: asTyped(p, suggest(p))}); $("#sq").value = ""; drawSel(); drawSFound(); };
+$("#sRows").oninput = e => { const i = e.target.dataset.sq; if(i != null){ shopSel[i].v = e.target.value; sMsg(""); $("#sErr").textContent = ""; } };
+$("#sRows").onclick = e => { const b = e.target.closest("[data-sx]"); if(b){ shopSel.splice(+b.dataset.sx, 1); drawSel(); drawSFound(); } };
+function sMsg(t, bad){ const l = $("#sSent"); l.hidden = !t; l.textContent = t || ""; l.classList.toggle("bad", !!bad); }
+function shopItems(){
+  $("#sErr").textContent = "";
+  const a = shopSel.filter(x => P[x.code]).map(x => { const p = P[x.code]; return {code: String(p.code), name: p.fr || String(p.code), w: !!p.w, qty: typed(p, x.v)}; });
+  const bad = a.find(x => !(x.qty > 0));
+  if(!a.length || bad){ $("#sErr").textContent = bad ? T("sNeedQ", {x: sName(bad)}) : T("sNeed"); return null; }
+  return a;
+}
+$("#sSend").onclick = async () => {
+  if(sBusy || !isMgr) return;
+  const items = shopItems(); if(!items) return;
+  const at = Date.now(), ref = F.doc(F.collection(fs, "shopping"));
+  sBusy = online; sMsg(T(online ? "sSending" : "sOff"));
+  const job = F.setDoc(ref, {items, note: $("#sNote").value.trim(), by: whoName(), at, status: "open", got: {}, server: F.serverTimestamp()});
+  if(!online) shopSel = [];   // queued: a second tap must not send it twice
+  if(!online) drawSel();
+  try { await job; toast(T("sOk", {t: when(at)})); if(curView === "shopnew"){ curShop = ref.id; location.replace("#shoplist"); } shopSel = null; }
+  catch(e) { sMsg(T("sBad"), true); }
+  sBusy = false;
+};
+function shopText(items, note, max = Infinity){
+  const L = ["🛒 " + T("hShop") + " – Zitouna Market", ""];
+  items.slice(0, max).forEach(x => L.push("• " + sName(x) + " : " + (x.w ? fmtG(x.qty) : x.qty)));
+  if(items.length > max) L.push("…");
+  if(note) L.push("", "📝 " + note);
+  return L.join("\n");
+}
+function shopWa(a, items, note){
+  const full = shopText(items, note); let txt = full, n = items.length;
+  while(encodeURIComponent(txt).length > 6000 && n > 1){ n = Math.floor(n * .7); txt = shopText(items, note, n); }
+  if(txt !== full) try { navigator.clipboard.writeText(full).then(() => toast(T("sLong")), () => {}); } catch(e) {}
+  a.href = "https://" + (/Android|iPhone|iPad|iPod/.test(navigator.userAgent) ? "wa.me/" : "api.whatsapp.com/send") + "?text=" + encodeURIComponent(txt);
+}
+$("#sWa").onclick = e => { const items = shopItems(); if(!items){ e.preventDefault(); return; } shopWa(e.currentTarget, items, $("#sNote").value.trim()); };
+function drawShop(){
+  const r = SHOPS.find(x => x.id === curShop);
+  if(!r || (!isMgr && r.status !== "open")){ $("#sBody").innerHTML = `<div class="empty">${esc(T("sNone"))}</div>`; return; }
+  const n = gotN(r), all = r.items.length, open = r.status === "open", ready = r.items.some((x, i) => isGot(r, i) && !r.got["i" + i].del);
+  $("#sBody").innerHTML = `<div class="rephead"><h3>${esc(n === all ? "✓ " + T("sAll") : T("sGot", {a: n, b: all}))}</h3><p>${esc(T("sFrom", {n: r.by || "?"}))} · ${esc(when(r.at))}</p>${r.note ? `<p>📝 ${esc(r.note)}</p>` : ""}</div>
+    <div class="prog" style="margin:12px 0"><i style="width:${n / all * 100}%"></i></div>
+    ${open ? `<p class="hmeta" style="margin-bottom:12px">${esc(T("sTap"))}</p>` : ""}
+    ${r.items.map((x, i) => { const g = isGot(r, i) ? r.got["i" + i] : null; return `<button class="tick${g ? " on" : ""}" data-t1="${i}" aria-pressed="${!!g}"${open ? "" : " disabled"}><i>${g ? "✓" : ""}</i><span><b>${esc(sName(x))}</b>${g ? `<small>${esc(T("sBy", {n: g.by || "?"}))} · ${esc(when(g.at))}${g.del ? " · " + esc(T("sIn")) : ""}</small>` : ""}</span><strong>${esc(fmtQ(x, x.qty))}</strong></button>`; }).join("")}
+    <div class="acts">${ready && open ? `<button class="go" data-sa="del">${esc(T("sDel"))}</button>` : ""}
+      ${isMgr ? `<a class="btn-wa" data-sa="wa" target="_blank" rel="noopener" href="#">${esc(T("waRep"))}</a><button class="btn-o" data-sa="${open ? "close" : "open"}">${esc(T(open ? "sClose" : "sOpen"))}</button><button class="link warn" data-sa="erase">${esc(T("sErase"))}</button>` : ""}</div>`;
+}
+$("#sBody").onclick = async e => {
+  const r = SHOPS.find(x => x.id === curShop); if(!r) return;
+  const ref = F.doc(fs, "shopping", r.id), t = e.target.closest("[data-t1]"), b = e.target.closest("[data-sa]");
+  if(t && r.status === "open"){
+    const i = "i" + t.dataset.t1, g = r.got && r.got[i];
+    if(g && g.del) return;   // already in a delivery
+    // Only this line is sent, so two phones can tick the same list
+    F.updateDoc(ref, {["got." + i]: g ? false : {by: whoName(), at: Date.now()}}).catch(fail);
+    return;
+  }
+  if(!b) return;
+  const a = b.dataset.sa;
+  if(a === "wa") return shopWa(b, r.items, r.note);
+  if(a === "del"){
+    if(draft.id){ draft = stash || emptyDraft(); stash = null; }
+    const upd = {}, at = Date.now();
+    r.items.forEach((x, i) => {
+      const g = isGot(r, i) ? r.got["i" + i] : null;
+      if(!g || g.del || !P[x.code] || draft.lines.length >= 150) return;
+      if(!draft.lines.some(l => l.code === x.code)) draft.lines.push({code: x.code, name: x.name, w: !!P[x.code].w, qty: x.qty, price: 0});
+      upd["got.i" + i] = {...g, del: at};
+    });
+    if(!draft.buyer){ const w = r.items.map((x, i) => isGot(r, i) ? r.got["i" + i].by : "").find(Boolean); draft.buyer = w || ""; }
+    keepDraft(); if(Object.keys(upd).length) F.updateDoc(ref, upd).catch(fail);
+    dMsg(""); go("delivery"); return;
+  }
+  if(!isMgr) return;
+  if(a === "close"){ if(await ask(T("sCloseAsk"))) F.updateDoc(ref, {status: "closed"}).catch(fail); }
+  if(a === "open") F.updateDoc(ref, {status: "open"}).catch(fail);
+  if(a === "erase" && await ask(T("sEraseAsk"))){ F.deleteDoc(ref).catch(fail); curShop = null; go("shop"); }
+};
+
 // ---------- Deliveries ----------
 // Staff write down what arrived, who bought it and the price paid ("deliveries"), with photos of the invoice ("invoices").
 // Nothing touches the stock until the manager approves. Only managers can read deliveries, invoices and earlier prices.
@@ -1679,7 +1849,7 @@ function drawFound(){
   $("#dFound").innerHTML = q ? list().filter(p => match(p, q)).slice(0, 8).map(p => item(p, "<span class=\"st\">+</span>")).join("") || `<div class="empty">${esc(T("noMatch"))}</div>` : "";
 }
 function drawDraft(){
-  $("#dLines").innerHTML = draft.lines.map(l => `<button type="button" class="dl" data-dl="${esc(l.code)}"><span><b>${esc(P[l.code] ? pname(P[l.code]) : l.name)}</b><small>${esc(fmtQ(l, l.qty))} × ${esc(money(l.price) + per(l))}</small></span><strong>${esc(money(lineSum(l)))}</strong></button>`).join("");
+  $("#dLines").innerHTML = draft.lines.map(l => `<button type="button" class="dl" data-dl="${esc(l.code)}"><span><b>${esc(P[l.code] ? pname(P[l.code]) : l.name)}</b><small>${esc(fmtQ(l, l.qty))} ${l.price ? "× " + esc(money(l.price) + per(l)) : `<span class="warn"><b>${esc(T("dNoP"))}</b></span>`}</small></span><strong>${l.price ? esc(money(lineSum(l))) : "✏️"}</strong></button>`).join("");
   $("#dTot").textContent = money(sumLines(draft.lines));
   $("#dShots").innerHTML = draft.photos.map((x, i) => `<button type="button" data-ph="${i}" aria-label="✕"><img src="${safeImg(x)}" alt=""><i>✕</i></button>`).join("");
   $("#dPhotoBtn").hidden = draft.photos.length >= 3;
@@ -1744,6 +1914,8 @@ $("#dSend").onclick = async () => {
   if(!sup) return bad("dNeedSup");
   if(!buyer) return bad("dNeedBuyer");
   if(!draft.lines.length) return bad("dNeedLine");
+  const np = draft.lines.find(l => !(l.price > 0));
+  if(np){ $("#dErr").textContent = T("dNeedPrice", {x: P[np.code] ? pname(P[np.code]) : np.name}); return; }
   if(dMust && !isMgr && !draft.photos.length) return bad("dNeedPhoto");
   $("#dErr").textContent = "";
   const lines = draft.lines.map(l => ({code: l.code, name: l.name, w: !!l.w, qty: l.qty, price: l.price}));

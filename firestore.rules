@@ -97,6 +97,15 @@ service cloud.firestore {
       allow read, delete: if isManager();
     }
 
+    // Shopping lists: made by managers; the shop's phones read them and can only tick what is bought
+    match /shopping/{id} {
+      allow read: if isStaff();
+      allow create, delete: if isManager();
+      allow update: if isManager()
+        || (isStaff() && resource.data.status == 'open'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['got']));
+    }
+
     // Cost prices: managers only
     match /costs/{id} {
       allow read, write: if isManager();
