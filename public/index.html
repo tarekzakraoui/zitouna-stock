@@ -28,19 +28,19 @@ input,select,textarea{width:100%;min-height:48px;font-size:17px;border:1px solid
 label.f{display:block;font-size:15px;font-weight:500;margin:12px 0 4px}
 label.f i{color:var(--red);font-style:normal}
 .go{background:var(--g);color:#fff;border-color:var(--g);font-weight:700;width:100%;min-height:56px;font-size:18px}
-.view{max-width:760px;margin:0 auto;min-height:100vh;background:var(--bg)}
+.view{max-width:760px;margin:0 auto;min-height:100vh;min-height:var(--full);background:var(--bg)}
 .pad{padding:16px}
 .warn{color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* login */
-.login{display:flex;flex-direction:column;justify-content:center;padding:24px 20px;gap:6px;min-height:100vh}
+.login{display:flex;flex-direction:column;justify-content:center;padding:24px 20px;gap:6px;min-height:100vh;min-height:var(--full)}
 .login .brand{text-align:center;margin-bottom:12px}
 .login form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .login .msg{color:var(--mut);font-size:15px;text-align:center;margin:10px 0 0}
 
 /* who-are-you screen */
-.lock{display:flex;flex-direction:column;align-items:center;padding:28px 20px;gap:8px;min-height:100vh}
+.lock{display:flex;flex-direction:column;align-items:center;padding:28px 20px;gap:8px;min-height:100vh;min-height:var(--full)}
 .lock h2{font-size:26px;color:var(--gd);margin-top:6px}
 .lock p{margin:0;color:var(--mut);text-align:center}
 .dots{display:flex;gap:16px;margin:14px 0 2px}
@@ -95,7 +95,30 @@ label.f i{color:var(--red);font-style:normal}
 .footband b{display:block;color:var(--gd)}
 .footband small{color:var(--mut);font-style:italic}
 .footband span:last-child{margin-inline-start:auto;color:var(--mut);font-size:14px}
-@media(min-width:620px){.tile{min-height:180px}}
+/* The screen that is really free: without the browser's bars, the notch and the home line */
+:root{--full:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+/* Home fits the screen without sliding: the buttons share the height that is left */
+#v-home:not([hidden]){display:flex;flex-direction:column}
+#v-home .homehead{padding:clamp(8px,2vh,22px) 16px clamp(4px,1vh,10px)}
+#v-home .logo{width:clamp(56px,10vh,84px);height:clamp(48px,8.8vh,74px)}
+#v-home h1{font-size:clamp(23px,min(8vw,4.4vh),46px)}
+#v-home .brand em{font-size:clamp(14px,min(4.5vw,2.5vh),24px);border-bottom-width:2px;margin-top:2px}
+#v-home .oprow{margin-top:6px;padding-block:3px}
+#v-home .tiles{flex:1;gap:clamp(7px,1.3vh,12px);padding:clamp(8px,1.6vh,16px) 16px;grid-template-rows:minmax(80px,2fr) minmax(80px,2fr);grid-auto-rows:minmax(48px,1fr)}
+#v-home .tile{min-height:0;padding:6px 10px;gap:clamp(4px,1vh,10px);font-size:clamp(15px,min(4.2vw,2.5vh),21px)}
+#v-home .tile svg{width:clamp(34px,6.6vh,64px);height:clamp(34px,6.6vh,64px)}
+#v-home .tile.wide svg{width:clamp(26px,4.4vh,40px);height:clamp(26px,4.4vh,40px)}
+#v-home .tile small{font-size:13px}
+#v-home .nb{top:6px;min-width:28px;height:28px;font-size:14px}
+#v-home .footband{margin:0 16px clamp(8px,1.4vh,16px);padding:clamp(4px,.9vh,10px) 14px;line-height:1.25}
+.tiles:has(> .tile.mo[hidden]) > [data-go="products"]{grid-column:1/-1}
+/* Small phones: every button takes half the width */
+@media(max-height:640px){
+  #v-home .tile.wide{grid-column:auto;gap:8px}
+  #v-home .tiles > [data-go="products"]{grid-column:auto}
+  #v-home .tiles{grid-template-rows:none;grid-auto-rows:minmax(64px,1fr)}
+  #v-home .footband svg,#v-home .footband small{display:none}
+}
 
 /* bars + scan */
 .bar{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:6px;padding:8px 8px;min-height:60px}
@@ -345,7 +368,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.9.1</span>
+    <span>v2.9.2</span>
   </div>
 </main>
 
