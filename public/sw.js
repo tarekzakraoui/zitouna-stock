@@ -1,6 +1,6 @@
 // Keeps the app on the device so it opens with no internet.
 // Change VERSION whenever you publish a new version of the app.
-const VERSION = "zitouna-stock-v2.9.0";
+const VERSION = "zitouna-stock-v2.9.1";
 const SHELL = [
   "./", "./index.html", "./config.js", "./manifest.webmanifest",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/icon-maskable-512.png",
@@ -17,7 +17,7 @@ const KEEP = ["www.gstatic.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fo
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all([
-    ...SHELL.map(u => c.add(u).catch(() => {})),
+    ...SHELL.map(u => c.add(new Request(u, {cache: "reload"})).catch(() => {})),
     ...LIBS.map(u => c.add(new Request(u, {mode: "cors"})).catch(() => {}))
   ])).then(() => self.skipWaiting()));
 });
@@ -40,7 +40,8 @@ self.addEventListener("fetch", e => {
     e.respondWith((async () => {
       const cache = await caches.open(VERSION);
       try {
-        const res = await Promise.race([fetch(req), timeout(5000)]);
+        // "no-cache": asks the server every time, so the browser's own copy never hides an update
+        const res = await Promise.race([fetch(req, {cache: "no-cache"}).catch(() => fetch(req)), timeout(5000)]);
         if(res && res.ok) cache.put(req, res.clone());
         return res;
       } catch(err) {

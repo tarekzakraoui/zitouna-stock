@@ -1,4 +1,4 @@
-# Zitouna Stock – standalone app (v2.9)
+# Zitouna Stock – standalone app (v2.9.1)
 
 This is the stock check app as its own app. It installs on iPhone, iPad, Android and Windows from one link, opens with no internet, and sends every change to the shared stock list once the connection comes back.
 
@@ -138,7 +138,7 @@ Products, prices, cost prices and stock come across. **Photos and counts in prog
 
 ## Publishing a new version later
 1. Replace the files in `public/` with the new ones.
-2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.9.0";` to a new number, for example `v2.9.1`.
+2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.9.1";` to a new number, for example `v2.9.2`.
 3. Run `firebase deploy --project YOUR-PROJECT-ID` again.
 
 Devices pick up the new version the next time they open the app online. It may take two openings.
@@ -150,6 +150,10 @@ Devices pick up the new version the next time they open the app online. It may t
 
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
+
+## What's new in v2.9.1
+
+- **The app updates itself.** It looks for a new version when it's opened or comes back on screen, and changes over when nothing is being typed or sent. Devices still on an older version need to be closed and reopened once or twice to get this one.
 
 ## What's new in v2.9
 

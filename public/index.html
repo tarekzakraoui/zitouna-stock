@@ -345,7 +345,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.9</span>
+    <span>v2.9.1</span>
   </div>
 </main>
 
@@ -2411,7 +2411,24 @@ document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!$("#ask"
 applyText();
 showLogin();
 loginMsg(T("loading"));
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// Updates by itself: looks for a new version when opened, when it comes back on screen and every half hour,
+// and changes over only on a quiet screen, never while something is being typed or sent.
+let newVer = false;
+function useNew(){
+  if(!newVer || !["home", "menu", "lock", "login"].includes(curView)) return;
+  if($$(".sheet").some(x => !x.hidden) || $("#lgEmail").value || $("#lgPass").value || pinBuf.length || dBusy || sBusy || draft.photos.length || shopSel) return;
+  newVer = false; location.reload();
+}
+if("serviceWorker" in navigator){
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if(had){ newVer = true; useNew(); } });
+  navigator.serviceWorker.register("sw.js").then(r => {
+    let last = Date.now();
+    const look = () => { if(!document.hidden && Date.now() - last > 20000){ last = Date.now(); r.update().catch(() => {}); } };
+    document.addEventListener("visibilitychange", look); window.addEventListener("pageshow", look); setInterval(look, 1800000);
+  }).catch(() => {});
+  setInterval(useNew, 5000);
+}
 boot();
 // Load the barcode tools early so they are kept for offline use
 setTimeout(() => { loadJB().catch(() => {}); loadZX().catch(() => {}); }, 4000);
