@@ -5,21 +5,24 @@
 // so what is on the screen and what will be printed are the same.
 
 const TX = {
-fr: {title: "Étiquettes de rayon", add: "+ Nouvelle étiquette", newT: "Nouvelle étiquette", editT: "Modifier l'étiquette", search: "Chercher une étiquette", empty: "Pas encore d'étiquette.", emptyQ: "Aucune étiquette trouvée.", load: "Chargement…", back: "Retour",
+fr: {prT: "Imprimer des étiquettes", pr: "Imprimer des étiquettes", prHelp: "Choisissez combien d'étiquettes imprimer de chaque modèle.", all: "Une de chaque", none0: "Tout enlever", less: "Moins", more: "Plus", sum: "Étiquettes : {n} · Feuilles A4 : {p}", make: "Créer le PDF", making: "Création du PDF…", open: "Ouvrir le PDF", share: "Imprimer ou partager", dl: "Télécharger", how: "Dans la fenêtre d'impression, choisissez A4 et « 100 % » ou « Taille réelle ». Mesurez ensuite le trait en bas de la feuille : il doit faire 50 mm.", rule: "Ce trait doit mesurer 50 mm. Sinon, réimprimez à « 100 % » ou « Taille réelle ».", page: "Feuille {a} / {b}", chgS: "Le prix du produit a changé ({b} DT). Demandez au responsable avant d'imprimer.", pdfErr: "Le PDF n'a pas pu être créé. Réessayez.", morePg: "Autres feuilles dans le PDF : {n}", noneS: "Pas encore d'étiquette. Le responsable doit d'abord en créer.", noRulesS: "Les étiquettes ne sont pas encore disponibles. Prévenez le responsable.",
+  title: "Étiquettes de rayon", add: "+ Nouvelle étiquette", newT: "Nouvelle étiquette", editT: "Modifier l'étiquette", search: "Chercher une étiquette", empty: "Pas encore d'étiquette.", emptyQ: "Aucune étiquette trouvée.", load: "Chargement…", back: "Retour",
   noRules: "Les étiquettes ne sont pas encore autorisées dans Firebase. Publiez les nouvelles règles (firestore.rules), puis revenez ici.", noFont: "Les polices n'ont pas pu se charger. Ouvrez cette page une fois avec Internet.", edit: "Modifier", dup: "Dupliquer", del: "Supprimer", delQ: "Supprimer l'étiquette « {x} » ? Le produit n'est pas touché.", deleted: "Étiquette supprimée",
   save: "Enregistrer l'étiquette", saved: "Étiquette enregistrée", copyMsg: "Copie prête. Changez-la puis enregistrez.", leave: "Quitter sans enregistrer les changements ?", unsaved: "Une étiquette n'est pas enregistrée", go: "Continuer",
   imp: "Remplir depuis un produit", impPh: "Nom ou code-barres du produit", impNo: "Aucun produit trouvé.", linked: "Produit lié : {x}", unlink: "Détacher", gone: "Le produit n'est plus dans le stock.", chg: "Le prix du produit a changé : {a} → {b}", upd: "Mettre à jour", updDone: "Prix de l'étiquette mis à jour",
   style: "Style", simple: "Simple", promo: "Promo", weight: "Au poids", new: "Nouveau", fr: "Nom en français", ar: "Nom en arabe", qty: "Contenu (facultatif)", none: "Aucun", price: "Prix (DT)", priceK: "Prix du kilo (DT)", old: "Ancien prix (DT)", w: "Vendu au kilo", tagF: "Mention en français", tagA: "Mention en arabe", code: "Code-barres",
   colors: "Couleurs", cBand: "Bandeau", cBg: "Fond", cPrice: "Prix", reset: "Couleurs du style", size: "Taille et mise en page", custom: "Autre taille", wmm: "Largeur (mm)", hmm: "Hauteur (mm)", sBar: "Afficher le code-barres", sUnit: "Afficher le prix au kilo ou au litre", left: "Code-barres à gauche",
   eName: "Écrivez un nom.", ePrice: "Vérifiez le prix.", eOld: "L'ancien prix doit être plus haut que le prix promo.", eSize: "Largeur : 60 à 190 mm. Hauteur : 26 à 120 mm.", eQty: "Vérifiez le contenu.", wBar: "Le code-barres est trop large pour cette étiquette. Agrandissez-la ou masquez le code-barres.", wName: "Le nom est trop long pour cette étiquette.", real: "Taille réelle : {a} × {b} mm", preview: "Aperçu de l'étiquette"},
-ar: {title: "ملصقات الرفوف", add: "+ ملصق جديد", newT: "ملصق جديد", editT: "تعديل الملصق", search: "ابحث عن ملصق", empty: "لا توجد ملصقات بعد.", emptyQ: "لم يتم العثور على أي ملصق.", load: "جارٍ التحميل…", back: "رجوع",
+ar: {prT: "طباعة الملصقات", pr: "طباعة الملصقات", prHelp: "اختر عدد النسخ من كل ملصق.", all: "واحد من كل ملصق", none0: "إزالة الكل", less: "أقل", more: "أكثر", sum: "الملصقات: {n} · أوراق A4: {p}", make: "إنشاء ملف PDF", making: "جارٍ إنشاء الملف…", open: "فتح الملف", share: "طباعة أو مشاركة", dl: "تنزيل", how: "في نافذة الطباعة اختر A4 و«100%» أو «الحجم الحقيقي». ثم قِس الخط أسفل الورقة: يجب أن يكون طوله 50 مم.", rule: "يجب أن يكون طول هذا الخط 50 مم. وإلا أعد الطباعة بنسبة 100% أو بالحجم الحقيقي.", page: "ورقة {a} / {b}", chgS: "تغيّر سعر المنتج ({b} د.ت). اسأل المسؤول قبل الطباعة.", pdfErr: "تعذر إنشاء الملف. حاول مرة أخرى.", morePg: "أوراق أخرى في الملف: {n}", noneS: "لا توجد ملصقات بعد. يجب أن ينشئها المسؤول أولاً.", noRulesS: "الملصقات غير متاحة بعد. أخبر المسؤول.",
+  title: "ملصقات الرفوف", add: "+ ملصق جديد", newT: "ملصق جديد", editT: "تعديل الملصق", search: "ابحث عن ملصق", empty: "لا توجد ملصقات بعد.", emptyQ: "لم يتم العثور على أي ملصق.", load: "جارٍ التحميل…", back: "رجوع",
   noRules: "الملصقات غير مسموح بها بعد في Firebase. انشر القواعد الجديدة (firestore.rules) ثم عد إلى هنا.", noFont: "تعذر تحميل الخطوط. افتح هذه الصفحة مرة واحدة مع الإنترنت.", edit: "تعديل", dup: "نسخ", del: "حذف", delQ: "حذف الملصق «{x}»؟ لن يتغير المنتج.", deleted: "تم حذف الملصق",
   save: "حفظ الملصق", saved: "تم حفظ الملصق", copyMsg: "النسخة جاهزة. عدّلها ثم احفظها.", leave: "الخروج دون حفظ التغييرات؟", unsaved: "يوجد ملصق غير محفوظ", go: "متابعة",
   imp: "تعبئة من منتج", impPh: "اسم المنتج أو الباركود", impNo: "لم يتم العثور على أي منتج.", linked: "المنتج المرتبط: {x}", unlink: "فك الارتباط", gone: "المنتج لم يعد في المخزون.", chg: "تغيّر سعر المنتج: {a} ← {b}", upd: "تحديث", updDone: "تم تحديث سعر الملصق",
   style: "النمط", simple: "عادي", promo: "تخفيض", weight: "بالوزن", new: "جديد", fr: "الاسم بالفرنسية", ar: "الاسم بالعربية", qty: "المحتوى (اختياري)", none: "بدون", price: "السعر (د.ت)", priceK: "سعر الكيلو (د.ت)", old: "السعر القديم (د.ت)", w: "يباع بالكيلو", tagF: "العبارة بالفرنسية", tagA: "العبارة بالعربية", code: "الباركود",
   colors: "الألوان", cBand: "الشريط", cBg: "الخلفية", cPrice: "السعر", reset: "ألوان النمط", size: "الحجم والتخطيط", custom: "حجم آخر", wmm: "العرض (مم)", hmm: "الارتفاع (مم)", sBar: "إظهار الباركود", sUnit: "إظهار سعر الكيلو أو اللتر", left: "الباركود على اليسار",
   eName: "اكتب الاسم.", ePrice: "تحقق من السعر.", eOld: "يجب أن يكون السعر القديم أعلى من سعر التخفيض.", eSize: "العرض: من 60 إلى 190 مم. الارتفاع: من 26 إلى 120 مم.", eQty: "تحقق من المحتوى.", wBar: "الباركود أعرض من هذا الملصق. كبّر الملصق أو أخفِ الباركود.", wName: "الاسم طويل جدًا لهذا الملصق.", real: "الحجم الحقيقي: {a} × {b} مم", preview: "معاينة الملصق"},
-en: {title: "Shelf labels", add: "+ New label", newT: "New label", editT: "Edit label", search: "Find a label", empty: "No labels yet.", emptyQ: "No label found.", load: "Loading…", back: "Back",
+en: {prT: "Print labels", pr: "Print labels", prHelp: "Choose how many of each label to print.", all: "One of each", none0: "Clear all", less: "Fewer", more: "More", sum: "Labels: {n} · A4 sheets: {p}", make: "Create the PDF", making: "Creating the PDF…", open: "Open the PDF", share: "Print or share", dl: "Download", how: "In the print window, choose A4 and “100%” or “Actual size”. Then measure the line at the bottom of the sheet: it must be 50 mm.", rule: "This line must measure 50 mm. If not, print again at “100%” or “Actual size”.", page: "Sheet {a} / {b}", chgS: "The product's price has changed ({b} DT). Ask the manager before printing.", pdfErr: "The PDF could not be created. Try again.", morePg: "More sheets in the PDF: {n}", noneS: "No labels yet. The manager needs to create them first.", noRulesS: "Labels aren't available yet. Tell the manager.",
+  title: "Shelf labels", add: "+ New label", newT: "New label", editT: "Edit label", search: "Find a label", empty: "No labels yet.", emptyQ: "No label found.", load: "Loading…", back: "Back",
   noRules: "Labels aren't allowed in Firebase yet. Publish the new rules (firestore.rules), then come back here.", noFont: "The fonts could not load. Open this page once with the internet on.", edit: "Edit", dup: "Duplicate", del: "Delete", delQ: "Delete the label “{x}”? The product is not touched.", deleted: "Label deleted",
   save: "Save label", saved: "Label saved", copyMsg: "Copy ready. Change it, then save.", leave: "Leave without saving your changes?", unsaved: "A label is not saved", go: "Continue",
   imp: "Fill from a product", impPh: "Product name or barcode", impNo: "No product found.", linked: "Linked product: {x}", unlink: "Unlink", gone: "The product is no longer in the stock.", chg: "The product's price has changed: {a} → {b}", upd: "Update", updDone: "Label price updated",
@@ -166,13 +169,128 @@ export function layout(L, enc){
 // Draws the shapes on a canvas: s is the number of dots per mm
 export function paint(cv, lay, s){
   cv.width = Math.round(lay.W * s); cv.height = Math.round(lay.H * s);
-  const c = cv.getContext("2d"); c.textBaseline = "alphabetic";
-  lay.ops.forEach(o => {
+  drawOps(cv.getContext("2d"), lay.ops, s);
+}
+function setText(c, o, s){ c.textBaseline = "alphabetic"; c.font = `${o.wt} ${o.size * s}px ${FONT}`; c.textAlign = o.al; c.direction = o.rtl ? "rtl" : "ltr"; }
+function drawOps(c, ops, s, ox = 0, oy = 0){
+  ops.forEach(o => {
     c.fillStyle = o.c;
-    if(o.t === "r"){ c.fillRect(o.x * s, o.y * s, o.w * s, o.h * s); return; }
-    c.font = `${o.wt} ${o.size * s}px ${FONT}`; c.textAlign = o.al; c.direction = o.rtl ? "rtl" : "ltr";
-    c.fillText(o.s, o.x * s, o.y * s);
+    if(o.t === "r"){ c.fillRect((ox + o.x) * s, (oy + o.y) * s, o.w * s, o.h * s); return; }
+    setText(c, o, s);
+    c.fillText(o.s, (ox + o.x) * s, (oy + o.y) * s);
   });
+}
+
+// ---------- A4 sheets ----------
+// Labels are placed in rows of the same height, the biggest first, so every row is cut with one straight line.
+const A4 = {w: 210, h: 297, x: 10, y: 14, uw: 190, uh: 246, rule: 266};
+export function arrange(items){   // items: [{lay, key}], one entry per printed label
+  const by = [...items].sort((a, b) => b.lay.H - a.lay.H || b.lay.W - a.lay.W || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  const rows = [];
+  by.forEach(it => {
+    let r = rows.find(r => r.h === it.lay.H && r.w + it.lay.W <= A4.uw + .001);
+    if(!r) rows.push(r = {h: it.lay.H, w: 0, it: []});
+    r.it.push({...it, x: r.w}); r.w += it.lay.W;
+  });
+  const pages = [];
+  rows.forEach(r => {
+    let p = pages.find(p => p.h + r.h <= A4.uh + .001);
+    if(!p) pages.push(p = {h: 0, rows: []});
+    p.rows.push({...r, y: p.h}); p.h += r.h;
+  });
+  return pages.map((p, i) => {
+    const w = Math.max(...p.rows.map(r => r.w)), x0 = (A4.w - w) / 2, cells = [], cuts = new Map(), marks = [];
+    const line = (m, x1, y1, x2, y2) => m.set([x1, y1, x2, y2].map(v => v.toFixed(2)).join(), [x1, y1, x2, y2]);
+    const mk = new Map();
+    p.rows.forEach((r, n) => {
+      const y = A4.y + r.y;
+      r.it.forEach(c => {
+        const x = x0 + c.x, W = c.lay.W;
+        cells.push({lay: c.lay, key: c.key, x, y});
+        line(cuts, x, y, x + W, y); line(cuts, x, y + r.h, x + W, y + r.h); line(cuts, x, y, x, y + r.h); line(cuts, x + W, y, x + W, y + r.h);
+        for(const vx of [x, x + W]){ if(!n) line(mk, vx, y - 6, vx, y - 1); if(n === p.rows.length - 1) line(mk, vx, y + r.h + 1, vx, y + r.h + 6); }
+      });
+      for(const hy of [y, y + r.h]){ line(mk, x0 - 6, hy, x0 - 1, hy); line(mk, x0 + w + 1, hy, x0 + w + 6, hy); }
+    });
+    marks.push(...mk.values());
+    return {cells, cuts: [...cuts.values()], marks, x0, n: i + 1};
+  });
+}
+// The line to check with a ruler, and the note under it
+function footer(pg, total, txt, rtl){
+  const x = A4.x + 5, y = A4.rule, k = "#000000", o = [{t: "r", x, y: y + 1.85, w: 50, h: .3, c: k}, {t: "r", x, y, w: .3, h: 4, c: k}, {t: "r", x: x + 49.7, y, w: .3, h: 4, c: k}];
+  o.push({t: "t", s: txt.rule, x: rtl ? A4.w - x : x, y: y + 9, size: 3.2, wt: 700, c: k, al: rtl ? "right" : "left", rtl});
+  o.push({t: "t", s: txt.page(pg.n, total), x: rtl ? A4.w - x : x, y: y + 14, size: 3, wt: 500, c: k, al: rtl ? "right" : "left", rtl});
+  return o;
+}
+export function paintSheet(cv, pg, total, txt, rtl, s){
+  cv.width = A4.w * s; cv.height = A4.h * s;
+  const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height);
+  pg.cells.forEach(l => drawOps(c, l.lay.ops, s, l.x, l.y));
+  const lines = (a, col, dash, w) => { c.strokeStyle = col; c.lineWidth = w * s; c.setLineDash(dash.map(d => d * s)); c.beginPath(); a.forEach(([a, b, d, e]) => { c.moveTo(a * s, b * s); c.lineTo(d * s, e * s); }); c.stroke(); };
+  lines(pg.cuts, "#8a8a8a", [1, 1], .2); lines(pg.marks, "#000", [], .25); c.setLineDash([]);
+  drawOps(c, footer(pg, total, txt, rtl), s);
+}
+
+// ---------- PDF ----------
+// Written here directly, in real millimetres, so no browser setting can resize the page. Bars, colours and cutting guides are
+// exact shapes; each text is a very fine stencil (about 900 dots per inch), which keeps Arabic exactly as on the screen.
+const MM = 72 / 25.4, DOTS = 36;
+async function pack(bytes){
+  if(typeof CompressionStream !== "function") return null;
+  try { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer()); } catch(e) { return null; }
+}
+export async function makePdf(pages, txt, rtl){
+  const enc = new TextEncoder(), objs = [], f = n => String(+n.toFixed(4));
+  const add = (dict, data) => { objs.push({dict, data}); return objs.length; };
+  const stream = async (dict, data) => { const z = await pack(data); return add(`<< ${dict}${z ? " /Filter /FlateDecode" : ""} /Length ${(z || data).length} >>`, z || data); };
+  const rgb = h => [1, 3, 5].map(i => f(parseInt(h.slice(i, i + 2), 16) / 255)).join(" ");
+  const cv = document.createElement("canvas"), c = cv.getContext("2d", {willReadFrequently: true});
+  // Shapes to PDF drawing commands; H is the height of the box, since PDF counts from the bottom
+  async function draw(ops, H, res){
+    let out = "";
+    for(const o of ops){
+      if(o.t === "r"){ out += `${rgb(o.c)} rg ${f(o.x * MM)} ${f((H - o.y - o.h) * MM)} ${f(o.w * MM)} ${f(o.h * MM)} re f\n`; continue; }
+      if(!o.s.trim()) continue;
+      setText(c, o, DOTS);
+      const m = c.measureText(o.s), l = Math.ceil(m.actualBoundingBoxLeft) + 3, a = Math.ceil(m.actualBoundingBoxAscent) + 3;
+      const w = l + Math.ceil(m.actualBoundingBoxRight) + 3, h = a + Math.ceil(m.actualBoundingBoxDescent) + 3;
+      if(!(w > 6 && h > 6)) continue;
+      cv.width = w; cv.height = h; setText(c, o, DOTS); c.fillStyle = "#000"; c.fillText(o.s, l, a);
+      const px = c.getImageData(0, 0, w, h).data, row = (w + 7) >> 3, bits = new Uint8Array(row * h);
+      for(let y = 0; y < h; y++) for(let x = 0; x < w; x++) if(px[(y * w + x) * 4 + 3] > 127) bits[y * row + (x >> 3)] |= 128 >> (x & 7);
+      const id = await stream(`/Type /XObject /Subtype /Image /ImageMask true /Decode [1 0] /Width ${w} /Height ${h} /BitsPerComponent 1`, bits);
+      res.push(id);
+      out += `q ${rgb(o.c)} rg ${f(w / DOTS * MM)} 0 0 ${f(h / DOTS * MM)} ${f((o.x - l / DOTS) * MM)} ${f((H - o.y - (h - a) / DOTS) * MM)} cm /X${id} Do Q\n`;
+    }
+    return out;
+  }
+  const xo = res => `/Resources << /XObject << ${[...new Set(res)].map(i => `/X${i} ${i} 0 R`).join(" ")} >> >>`;
+  add(""); add("");   // 1: catalogue, 2: page list, written at the end
+  const forms = new Map(), kids = [];
+  for(const pg of pages){
+    const res = []; let out = "";
+    for(const l of pg.cells){
+      // The same label printed several times is stored once
+      if(!forms.has(l.key)){ const r = [], d = await draw(l.lay.ops, l.lay.H, r); forms.set(l.key, await stream(`/Type /XObject /Subtype /Form /BBox [0 0 ${f(l.lay.W * MM)} ${f(l.lay.H * MM)}] ${xo(r)}`, enc.encode(d))); }
+      const id = forms.get(l.key); res.push(id);
+      out += `q 1 0 0 1 ${f(l.x * MM)} ${f((A4.h - l.y - l.lay.H) * MM)} cm /X${id} Do Q\n`;
+    }
+    const lines = a => a.map(([x1, y1, x2, y2]) => `${f(x1 * MM)} ${f((A4.h - y1) * MM)} m ${f(x2 * MM)} ${f((A4.h - y2) * MM)} l`).join(" ") + " S\n";
+    out += `0.54 G ${f(.12 * MM)} w [${f(MM)} ${f(MM)}] 0 d ` + lines(pg.cuts) + `0 G ${f(.2 * MM)} w [] 0 d ` + lines(pg.marks);
+    out += await draw(footer(pg, pages.length, txt, rtl), A4.h, res);
+    const body = await stream("", enc.encode(out));
+    kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(A4.w * MM)} ${f(A4.h * MM)}] ${xo(res)} /Contents ${body} 0 R >>`));
+  }
+  objs[0].dict = "<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None >> >>";
+  objs[1].dict = `<< /Type /Pages /Count ${kids.length} /Kids [${kids.map(k => k + " 0 R").join(" ")}] >>`;
+  const parts = [], off = []; let at = 0;
+  const put = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); at += b.length; };
+  put("%PDF-1.5\n"); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  objs.forEach((o, i) => { off.push(at); put(`${i + 1} 0 obj\n${o.dict}\n`); if(o.data){ put("stream\n"); put(o.data); put("\nendstream\n"); } put("endobj\n"); });
+  const x = at;
+  put(`xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`);
+  return new Blob(parts, {type: "application/pdf"});
 }
 let fonts = null;
 function loadFonts(){
@@ -184,13 +302,14 @@ function loadFonts(){
   return fonts;
 }
 
-// ---------- The two pages ----------
+// ---------- The pages ----------
 export function init(app){
   const {F, fs, esc, toM} = app;
   const t = (k, v) => { let s = (TX[app.lang()] || TX.fr)[k] ?? TX.fr[k] ?? k; for(const x in v || {}) s = s.split("{" + x + "}").join(v[x]); return s; };
-  const $ = s => document.querySelector(s), elL = $("#v-labels"), elE = $("#v-labeledit");
+  const $ = s => document.querySelector(s), elL = $("#v-labels"), elE = $("#v-labeledit"), elP = $("#v-labelprint");
   const col = () => F.collection(fs, "labels");
   let LAB = {}, unsub = null, got = false, denied = false, J = null, fontOk = null, q = "", view = "", lastLang = "", drawn = "", eye = null;
+  let SEL = {}, pdf = null, busyPdf = false;   // SEL: how many of each label to print
   let D = null, id = null, orig = "";   // the label being edited, its id (null when new), and how it was when opened
   const dirty = () => !!D && JSON.stringify(D) !== orig;
   const lname = L => (app.lang() === "ar" ? L.ar || L.fr : L.fr || L.ar);
@@ -201,10 +320,10 @@ export function init(app){
     unsub = F.onSnapshot(col(), s => {
       const n = {}; s.docs.forEach(d => { n[d.id] = {...clean(d.data()), at: d.data().changedAt || 0}; });
       LAB = n; got = got || !s.metadata.fromCache || s.size > 0;
-      if(view === "labels") drawList();
-    }, () => { denied = true; unsub = null; if(view === "labels") drawList(); });
+      if(view === "labels") drawList(); else if(view === "labelprint") drawPick();
+    }, () => { denied = true; unsub = null; if(view === "labels") drawList(); else if(view === "labelprint") drawPick(); });
   }
-  const ready = Promise.all([loadFonts().then(() => { fontOk = true; }, () => { fontOk = false; }), app.loadJB().then(j => { J = j; }, () => {})]).then(() => { if(view === "labels") drawList(); else if(view === "labeledit" && D) preview(); });
+  const ready = Promise.all([loadFonts().then(() => { fontOk = true; }, () => { fontOk = false; }), app.loadJB().then(j => { J = j; }, () => {})]).then(() => { if(view === "labels") drawList(); else if(view === "labeledit" && D) preview(); else if(view === "labelprint") drawPick(); });
   const lay = L => layout(L, J && L.bar ? encode(J, L.code) : null);
 
   // The label keeps its own price. It only says that the product's price is no longer the one it was made with.
@@ -231,9 +350,10 @@ export function init(app){
   const bar = title => `<div class="bar"><button class="back" aria-label="${esc(t("back"))}"><svg width="28" height="28"><use href="#backI"/></svg></button><h2>${esc(title)}</h2></div>`;
 
   function openList(){
-    elL.innerHTML = bar(t("title")) + `<div class="pad"><button class="go" id="lbNew">${esc(t("add"))}</button><div id="lbDraft"></div>
+    elL.innerHTML = bar(t("title")) + `<div class="pad"><button class="go" id="lbNew">${esc(t("add"))}</button><button class="lbprint" id="lbPrint">🖨️ ${esc(t("pr"))}</button><div id="lbDraft"></div>
       <input id="lbQ" class="lbq" type="search" placeholder="${esc(t("search"))}" aria-label="${esc(t("search"))}" value="${esc(q)}"><div id="lbList" class="lblist"></div></div>`;
     elL.querySelector(".back").onclick = () => app.go("menu");
+    $("#lbPrint").onclick = () => app.go("labelprint");
     $("#lbNew").onclick = async () => { if(await canDrop()) edit(null, blank()); };
     $("#lbQ").oninput = e => { q = e.target.value; drawList(); };
     drawList();
@@ -241,7 +361,7 @@ export function init(app){
   const canDrop = async () => !dirty() || await app.ask(t("leave"));
   function drawList(){
     const box = $("#lbList"); if(!box) return;
-    $("#lbNew").disabled = denied;
+    $("#lbNew").disabled = denied; $("#lbPrint").hidden = denied || !Object.keys(LAB).length;
     $("#lbDraft").innerHTML = dirty() ? `<div class="lbnote"><span>${esc(t("unsaved"))}: <b>${esc(lname(D) || "…")}</b></span><button id="lbGo">${esc(t("go"))}</button></div>` : "";
     if(dirty()) $("#lbGo").onclick = () => app.go("labeledit");
     if(denied){ box.innerHTML = `<p class="lbnote bad">${esc(t("noRules"))}</p>`; return; }
@@ -257,12 +377,7 @@ export function init(app){
       return `<article class="lbcard" data-i="${esc(i)}"><button class="lbprev" data-a="edit" aria-label="${esc(t("edit") + " " + lname(L))}"><canvas width="1" height="1" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></button>
         ${c ? `<div class="lbnote ${c.gone ? "" : "bad"}"><span>${c.gone ? "" : "⚠ "}${esc(c.gone ? t("gone") : t("chg", {a: dt(c.a), b: dt(c.b)}))}</span>${c.gone ? "" : `<button data-a="upd">${esc(t("upd"))}</button>`}</div>` : ""}
         <div class="lbacts"><button data-a="edit">${esc(t("edit"))}</button><button data-a="dup">${esc(t("dup"))}</button><button data-a="del" class="warn">${esc(t("del"))}</button></div></article>`; }).join("");
-    // Only the labels on screen are drawn, so a long list stays light on a phone
-    if(eye) eye.disconnect();
-    if(fontOk !== null){
-      eye = new IntersectionObserver(es => es.forEach(e => { const L = LAB[e.target.closest(".lbcard").dataset.i]; if(e.isIntersecting && L) paint(e.target, lay(L), 8); else e.target.width = e.target.height = 1; }), {rootMargin: "500px"});
-      box.querySelectorAll("canvas").forEach(cv => eye.observe(cv));
-    }
+    watch(box);
     box.querySelectorAll("[data-a]").forEach(b => b.onclick = () => act(b.dataset.a, b.closest(".lbcard").dataset.i));
   }
   async function act(a, i){
@@ -392,16 +507,92 @@ export function init(app){
     D = null; id = null; app.toast(t("saved")); app.go("labels");
   }
 
+  // ---------- Printing (managers and the shop's phones) ----------
+  const txt = () => ({rule: t("rule"), page: (a, b) => t("page", {a, b})});
+  const dropPdf = () => { if(pdf) URL.revokeObjectURL(pdf.url); pdf = null; };
+  function sheets(){
+    const items = [];
+    Object.keys(SEL).forEach(i => { if(!LAB[i]){ delete SEL[i]; return; } const l = lay(LAB[i]); for(let n = 0; n < SEL[i]; n++) items.push({lay: l, key: i}); });
+    return items.length ? arrange(items) : [];
+  }
+  const nSel = () => Object.values(SEL).reduce((a, b) => a + b, 0);
+  function openPrint(){
+    dropPdf(); drawn = "";
+    elP.innerHTML = bar(t("prT")) + `<div class="pad"><p class="lbhelp">${esc(t("prHelp"))}</p><div class="lbacts" id="lpTop"><button id="lpAll">${esc(t("all"))}</button><button id="lpNone">${esc(t("none0"))}</button></div>
+      <input id="lpQ" class="lbq" type="search" placeholder="${esc(t("search"))}" aria-label="${esc(t("search"))}"><div id="lpList" class="lblist"></div>
+      <div id="lpPrev" class="lpprev"></div></div><div class="lpbar" id="lpBar" hidden></div>`;
+    elP.querySelector(".back").onclick = () => app.go(app.isMgr() ? "labels" : "home");
+    $("#lpAll").onclick = () => { Object.keys(LAB).forEach(i => { SEL[i] = SEL[i] || 1; }); picked(true); };
+    $("#lpNone").onclick = () => { SEL = {}; picked(true); };
+    $("#lpQ").oninput = () => drawPick();
+    drawPick();
+  }
+  function drawPick(){
+    const box = $("#lpList"); if(!box) return;
+    const all = Object.entries(LAB), s = $("#lpQ").value.trim().toLowerCase();
+    $("#lpTop").hidden = $("#lpQ").hidden = denied || !all.length;
+    if(denied || !all.length){ box.innerHTML = `<p class="${denied ? "lbnote bad" : "lbempty"}">${esc(t(denied ? (app.isMgr() ? "noRules" : "noRulesS") : !got ? "load" : app.isMgr() ? "empty" : "noneS"))}</p>`; drawn = ""; picked(); return; }
+    const rows = all.filter(([, L]) => !s || [L.fr, L.ar, L.code].some(x => x.toLowerCase().includes(s))).sort((a, b) => lname(a[1]).localeCompare(lname(b[1])));
+    const now = JSON.stringify([rows, rows.map(([, L]) => change(L)), fontOk, !!J, app.lang(), app.isMgr()]);
+    if(now === drawn && box.firstElementChild) return;
+    drawn = now;
+    box.innerHTML = rows.length ? rows.map(([i, L]) => { const c = change(L);
+      return `<article class="lbcard" data-i="${esc(i)}"><div class="lbprev"><canvas width="1" height="1" role="img" aria-label="${esc(lname(L))}" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></div>
+        ${c && !c.gone ? `<p class="lbnote bad">⚠ ${esc(app.isMgr() ? t("chg", {a: dt(c.a), b: dt(c.b)}) : t("chgS", {b: dt(c.b)}))}</p>` : ""}
+        <div class="lpq"><button data-d="-1" aria-label="${esc(t("less") + " " + lname(L))}">−</button><output>${SEL[i] || 0}</output><button data-d="1" aria-label="${esc(t("more") + " " + lname(L))}">+</button></div></article>`; }).join("") : `<p class="lbempty">${esc(t("emptyQ"))}</p>`;
+    watch(box);
+    box.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const i = b.closest(".lbcard").dataset.i, n = Math.min(99, Math.max(0, (SEL[i] || 0) + +b.dataset.d)); if(n) SEL[i] = n; else delete SEL[i]; picked(true); });
+    picked(true);
+  }
+  function picked(changed){
+    if(changed) dropPdf();
+    elP.querySelectorAll(".lbcard").forEach(el => { const n = SEL[el.dataset.i] || 0; el.querySelector("output").textContent = n; el.classList.toggle("on", n > 0); el.querySelector('[data-d="-1"]').disabled = !n; });
+    const pg = denied || fontOk === null ? [] : sheets(), prev = $("#lpPrev"), foot = $("#lpBar"), rtl = app.lang() === "ar", SHOW = 4;
+    foot.hidden = !pg.length;
+    prev.innerHTML = pg.slice(0, SHOW).map((p, i) => `<canvas role="img" aria-label="${esc(t("page", {a: i + 1, b: pg.length}))}"></canvas>`).join("") + (pg.length > SHOW ? `<p class="lbempty">${esc(t("morePg", {n: pg.length - SHOW}))}</p>` : "");
+    prev.querySelectorAll("canvas").forEach((cv, i) => paintSheet(cv, pg[i], pg.length, txt(), rtl, 4));
+    if(!pg.length) return;
+    const sum = `<b>${esc(t("sum", {n: nSel(), p: pg.length}))}</b>`;
+    if(!pdf){
+      foot.innerHTML = `${sum}<button class="go" id="lpMake" ${busyPdf ? "disabled" : ""}>${esc(t(busyPdf ? "making" : "make"))}</button>`;
+      $("#lpMake").onclick = make; return;
+    }
+    const can = navigator.canShare && navigator.canShare({files: [pdf.file]});
+    foot.innerHTML = `${sum}<p>${esc(t("how"))}</p><div class="lbacts"><a class="lpa pri" href="${pdf.url}" target="_blank" rel="noopener">${esc(t("open"))}</a>${can ? `<button id="lpShare">${esc(t("share"))}</button>` : `<a class="lpa" href="${pdf.url}" download="${pdf.file.name}">${esc(t("dl"))}</a>`}</div>`;
+    if(can) $("#lpShare").onclick = async () => { try { await navigator.share({files: [pdf.file]}); } catch(e) {} };
+  }
+  async function make(){
+    if(busyPdf) return;
+    busyPdf = true; dropPdf(); picked();
+    const was = JSON.stringify([SEL, drawn, app.lang()]);
+    try {
+      await ready;
+      const blob = await makePdf(sheets(), txt(), app.lang() === "ar"), d = new Date(), z = n => String(n).padStart(2, "0");
+      const file = new File([blob], `Zitouna_etiquettes_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.pdf`, {type: "application/pdf"});
+      // If the choice changed while it was being made, that PDF is thrown away
+      if(was === JSON.stringify([SEL, drawn, app.lang()])) pdf = {file, url: URL.createObjectURL(file)};
+    } catch(e) { app.toast(t("pdfErr")); }
+    busyPdf = false; if(view === "labelprint") picked();
+  }
+  // Only the labels on screen are drawn, so a long list stays light on a phone
+  function watch(box){
+    if(eye) eye.disconnect();
+    if(fontOk === null) return;
+    eye = new IntersectionObserver(es => es.forEach(e => { const L = LAB[e.target.closest(".lbcard").dataset.i]; if(e.isIntersecting && L) paint(e.target, lay(L), 8); else e.target.width = e.target.height = 1; }), {rootMargin: "500px"});
+    box.querySelectorAll("canvas").forEach(cv => eye.observe(cv));
+  }
+  const open = v => { drawn = ""; if(v === "labels") openList(); else if(v === "labelprint") openPrint(); else openEdit(); };
+
   return {
-    show(v){ view = v; lastLang = app.lang(); start(); if(v === "labels") openList(); else openEdit(); },
+    show(v){ view = v; lastLang = app.lang(); start(); open(v); },
     // Called when the products or the language change; what is being typed is never redrawn
     refresh(v){
-      view = v; if(v !== "labels" && v !== "labeledit") return;
-      if(lastLang !== app.lang()){ lastLang = app.lang(); if(v === "labels") openList(); else openEdit(); }
-      else if(v === "labels") drawList(); else if(D) link();
+      view = v; if(v !== "labels" && v !== "labeledit" && v !== "labelprint") return;
+      if(lastLang !== app.lang()){ lastLang = app.lang(); open(v); }
+      else if(v === "labels") drawList(); else if(v === "labelprint") drawPick(); else if(D) link();
     },
     busy: dirty,
-    stop(){ if(unsub) unsub(); unsub = null; LAB = {}; got = false; D = null; id = null; elL.innerHTML = elE.innerHTML = ""; },
+    stop(){ if(unsub) unsub(); unsub = null; LAB = {}; got = false; D = null; id = null; SEL = {}; dropPdf(); elL.innerHTML = elE.innerHTML = elP.innerHTML = ""; },
     ready
   };
 }

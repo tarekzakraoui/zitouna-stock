@@ -1,4 +1,4 @@
-# Zitouna Stock – standalone app (v2.10)
+# Zitouna Stock – standalone app (v2.11)
 
 This is the stock check app as its own app. It installs on iPhone, iPad, Android and Windows from one link, opens with no internet, and sends every change to the shared stock list once the connection comes back.
 
@@ -139,7 +139,7 @@ Products, prices, cost prices and stock come across. **Photos and counts in prog
 
 ## Publishing a new version later
 1. Replace the files in `public/` with the new ones.
-2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.10";` to a new number, for example `v2.10.1`.
+2. In `public/sw.js`, change the line `const VERSION = "zitouna-stock-v2.11";` to a new number, for example `v2.11.1`.
 3. Run `firebase deploy --project YOUR-PROJECT-ID` again.
 
 Devices pick up the new version the next time they open the app online. It may take two openings.
@@ -152,13 +152,20 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.11
+
+- **Print shelf labels on A4.** Choose how many of each label, see the sheets, then create the PDF. Different labels and sizes can go on the same sheet, with cutting guides.
+- **Real size.** In the print window choose A4 and "100%" or "Actual size". A line at the bottom of each sheet must measure exactly 50 mm.
+- **The shop's phones** get a Print shelf labels button. They can print but not create, change or delete labels, and they are warned when a product's price has changed.
+- The PDF is made on the device, so it works offline. Open the labels once with the internet on first.
+- Same Firebase rules as v2.10.
+
 ## What's new in v2.10
 
 - **Shelf labels** (Menu › Shelf labels, manager only). Make a price label in French and Arabic, filled from a product or typed by hand. Each label is saved on its own and can be edited, duplicated or deleted.
 - **Products are never changed.** A label keeps its own price. When the product's price changes, the label says so, and one tap updates it.
 - Four styles (simple, promo, by weight, new), your own colours, and sizes from 60 × 26 mm to 190 × 120 mm. The usual size is 80 × 39 mm.
 - The code is in `public/labels.js` and `public/labels.css`, and the label fonts are in `public/fonts/`.
-- Printing on A4 comes in the next version.
 
 **Update the Firebase rules (needed for v2.10):** publish the whole of `firestore.rules` with your own emails in the two lists at the top. Until you do, labels can't be saved. Everything else works as before.
 
