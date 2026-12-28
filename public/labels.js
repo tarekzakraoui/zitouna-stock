@@ -5,30 +5,36 @@
 // so what is on the screen and what will be printed are the same.
 
 const TX = {
-fr: {prT: "Imprimer des étiquettes", pr: "Imprimer des étiquettes", prHelp: "Choisissez combien d'étiquettes imprimer de chaque modèle.", all: "Une de chaque", none0: "Tout enlever", less: "Moins", more: "Plus", sum: "Étiquettes : {n} · Feuilles A4 : {p}", make: "Créer le PDF", making: "Création du PDF…", open: "Ouvrir le PDF", share: "Imprimer ou partager", dl: "Télécharger", how: "Dans la fenêtre d'impression, choisissez A4 et « 100 % » ou « Taille réelle ». Mesurez ensuite le trait en bas de la feuille : il doit faire 50 mm.", rule: "Ce trait doit mesurer 50 mm. Sinon, réimprimez à « 100 % » ou « Taille réelle ».", page: "Feuille {a} / {b}", chgS: "Le prix du produit a changé ({b} DT). Demandez au responsable avant d'imprimer.", pdfErr: "Le PDF n'a pas pu être créé. Réessayez.", morePg: "Autres feuilles dans le PDF : {n}", noneS: "Pas encore d'étiquette. Le responsable doit d'abord en créer.", noRulesS: "Les étiquettes ne sont pas encore disponibles. Prévenez le responsable.",
+fr: {deal: "Type d'offre", d_price: "Prix baissé", d_pct: "Remise en %", d_nfor: "Plusieurs pour un prix (2 pour…)", d_bogo: "1 acheté = 1 offert", d_xfory: "Achetés + offerts (2 + 1…)", d_second: "Remise sur le 2e, 3e…", d_custom: "Votre propre offre", normal: "Prix normal (DT)", dpct: "Remise (%)", nItems: "Nombre d'articles", nKilo: "Nombre de kilos", dealP: "Prix pour le tout (DT)", nPay: "Achetés", nFree: "Offerts", nth: "Sur le combien ?", dF: "Texte de l'offre en français", dA: "Texte de l'offre en arabe", eDeal: "Vérifiez les chiffres de l'offre.", eDealT: "Écrivez le texte de l'offre.", eCheaper: "L'offre doit coûter moins cher que le prix normal.",
+  pfT: "Votre bénéfice (vous seul le voyez)", pfNoLink: "Choisissez d'abord un produit pour voir le bénéfice.", pfNoCost: "Ajoutez le prix d'achat du produit pour voir le bénéfice.", pfNorm: "Sans offre", pfDeal: "Avec l'offre", pfEach: "{x} DT par article ({p} %)", pfKilo: "{x} DT par kilo ({p} %)", pfTot: "Le client paie {t} DT pour {n}, qui vous coûte {c} DT : il vous reste {x} DT.", pfMore: "Il faut vendre environ {k} fois plus d'articles pour gagner autant qu'avant.", pfLoss: "Attention : vous perdez {x} DT à chaque vente de cette offre.", pfZero: "Attention : vous ne gagnez rien sur cette offre.", till: "L'étiquette affiche l'offre. Vérifiez que la caisse applique le même prix.",
+  prT: "Imprimer des étiquettes", pr: "Imprimer des étiquettes", prHelp: "Choisissez combien d'étiquettes imprimer de chaque modèle.", all: "Une de chaque", none0: "Tout enlever", less: "Moins", more: "Plus", sum: "Étiquettes : {n} · Feuilles A4 : {p}", make: "Créer le PDF", making: "Création du PDF…", open: "Ouvrir le PDF", share: "Imprimer ou partager", dl: "Télécharger", how: "Dans la fenêtre d'impression, choisissez A4 et « 100 % » ou « Taille réelle ». Mesurez ensuite le trait en bas de la feuille : il doit faire 50 mm.", rule: "Ce trait doit mesurer 50 mm. Sinon, réimprimez à « 100 % » ou « Taille réelle ».", page: "Feuille {a} / {b}", chgS: "Le prix du produit a changé ({b} DT). Demandez au responsable avant d'imprimer.", pdfErr: "Le PDF n'a pas pu être créé. Réessayez.", morePg: "Autres feuilles dans le PDF : {n}", noneS: "Pas encore d'étiquette. Le responsable doit d'abord en créer.", noRulesS: "Les étiquettes ne sont pas encore disponibles. Prévenez le responsable.",
   title: "Étiquettes de rayon", add: "+ Nouvelle étiquette", newT: "Nouvelle étiquette", editT: "Modifier l'étiquette", search: "Chercher une étiquette", empty: "Pas encore d'étiquette.", emptyQ: "Aucune étiquette trouvée.", load: "Chargement…", back: "Retour",
   noRules: "Les étiquettes ne sont pas encore autorisées dans Firebase. Publiez les nouvelles règles (firestore.rules), puis revenez ici.", noFont: "Les polices n'ont pas pu se charger. Ouvrez cette page une fois avec Internet.", edit: "Modifier", dup: "Dupliquer", del: "Supprimer", delQ: "Supprimer l'étiquette « {x} » ? Le produit n'est pas touché.", deleted: "Étiquette supprimée",
   save: "Enregistrer l'étiquette", saved: "Étiquette enregistrée", copyMsg: "Copie prête. Changez-la puis enregistrez.", leave: "Quitter sans enregistrer les changements ?", unsaved: "Une étiquette n'est pas enregistrée", go: "Continuer",
   imp: "Remplir depuis un produit", impPh: "Nom ou code-barres du produit", impNo: "Aucun produit trouvé.", linked: "Produit lié : {x}", unlink: "Détacher", gone: "Le produit n'est plus dans le stock.", chg: "Le prix du produit a changé : {a} → {b}", upd: "Mettre à jour", updDone: "Prix de l'étiquette mis à jour",
   style: "Style", simple: "Simple", promo: "Promo", weight: "Au poids", new: "Nouveau", fr: "Nom en français", ar: "Nom en arabe", qty: "Contenu (facultatif)", none: "Aucun", price: "Prix (DT)", priceK: "Prix du kilo (DT)", old: "Ancien prix (DT)", w: "Vendu au kilo", tagF: "Mention en français", tagA: "Mention en arabe", code: "Code-barres",
   colors: "Couleurs", cBand: "Bandeau", cBg: "Fond", cPrice: "Prix", reset: "Couleurs du style", size: "Taille et mise en page", custom: "Autre taille", wmm: "Largeur (mm)", hmm: "Hauteur (mm)", sBar: "Afficher le code-barres", sUnit: "Afficher le prix au kilo ou au litre", left: "Code-barres à gauche",
-  eName: "Écrivez un nom.", ePrice: "Vérifiez le prix.", eOld: "L'ancien prix doit être plus haut que le prix promo.", eSize: "Largeur : 60 à 190 mm. Hauteur : 26 à 120 mm.", eQty: "Vérifiez le contenu.", wBar: "Le code-barres est trop large pour cette étiquette. Agrandissez-la ou masquez le code-barres.", wName: "Le nom est trop long pour cette étiquette.", real: "Taille réelle : {a} × {b} mm", preview: "Aperçu de l'étiquette"},
-ar: {prT: "طباعة الملصقات", pr: "طباعة الملصقات", prHelp: "اختر عدد النسخ من كل ملصق.", all: "واحد من كل ملصق", none0: "إزالة الكل", less: "أقل", more: "أكثر", sum: "الملصقات: {n} · أوراق A4: {p}", make: "إنشاء ملف PDF", making: "جارٍ إنشاء الملف…", open: "فتح الملف", share: "طباعة أو مشاركة", dl: "تنزيل", how: "في نافذة الطباعة اختر A4 و«100%» أو «الحجم الحقيقي». ثم قِس الخط أسفل الورقة: يجب أن يكون طوله 50 مم.", rule: "يجب أن يكون طول هذا الخط 50 مم. وإلا أعد الطباعة بنسبة 100% أو بالحجم الحقيقي.", page: "ورقة {a} / {b}", chgS: "تغيّر سعر المنتج ({b} د.ت). اسأل المسؤول قبل الطباعة.", pdfErr: "تعذر إنشاء الملف. حاول مرة أخرى.", morePg: "أوراق أخرى في الملف: {n}", noneS: "لا توجد ملصقات بعد. يجب أن ينشئها المسؤول أولاً.", noRulesS: "الملصقات غير متاحة بعد. أخبر المسؤول.",
+  eName: "Écrivez un nom.", ePrice: "Vérifiez le prix.", eOld: "L'ancien prix doit être plus haut que le prix promo.", eSize: "Largeur : 60 à 190 mm. Hauteur : 26 à 120 mm.", eQty: "Vérifiez le contenu.", wBar: "Le code-barres est trop large pour cette étiquette. Agrandissez-la ou masquez le code-barres.", wName: "Le nom est trop long pour cette étiquette.", wDeal: "Le texte de l'offre est trop long pour cette étiquette.", real: "Taille réelle : {a} × {b} mm", preview: "Aperçu de l'étiquette"},
+ar: {deal: "نوع العرض", d_price: "سعر مخفّض", d_pct: "تخفيض بالنسبة المئوية", d_nfor: "عدة قطع بسعر واحد (2 بـ…)", d_bogo: "اشترِ 1 وخذ 1 مجانًا", d_xfory: "مشتراة + مجانية (2 + 1…)", d_second: "تخفيض على القطعة 2 أو 3…", d_custom: "عرض خاص بك", normal: "السعر العادي (د.ت)", dpct: "التخفيض (%)", nItems: "عدد القطع", nKilo: "عدد الكيلوغرامات", dealP: "السعر الإجمالي (د.ت)", nPay: "مدفوعة", nFree: "مجانية", nth: "على القطعة رقم", dF: "نص العرض بالفرنسية", dA: "نص العرض بالعربية", eDeal: "تحقق من أرقام العرض.", eDealT: "اكتب نص العرض.", eCheaper: "يجب أن يكون العرض أرخص من السعر العادي.",
+  pfT: "ربحك (أنت وحدك تراه)", pfNoLink: "اختر منتجًا أولاً لترى الربح.", pfNoCost: "أضف سعر شراء المنتج لترى الربح.", pfNorm: "بدون عرض", pfDeal: "مع العرض", pfEach: "{x} د.ت لكل قطعة ({p}%)", pfKilo: "{x} د.ت لكل كيلو ({p}%)", pfTot: "يدفع الزبون {t} د.ت مقابل {n}، وتكلفك {c} د.ت: يبقى لك {x} د.ت.", pfMore: "يجب أن تبيع حوالي {k} أضعاف الكمية لتربح مثل السابق.", pfLoss: "انتبه: تخسر {x} د.ت في كل مرة يباع فيها هذا العرض.", pfZero: "انتبه: لا تربح شيئًا من هذا العرض.", till: "الملصق يعرض العرض فقط. تأكد من أن الكاسة تطبق السعر نفسه.",
+  prT: "طباعة الملصقات", pr: "طباعة الملصقات", prHelp: "اختر عدد النسخ من كل ملصق.", all: "واحد من كل ملصق", none0: "إزالة الكل", less: "أقل", more: "أكثر", sum: "الملصقات: {n} · أوراق A4: {p}", make: "إنشاء ملف PDF", making: "جارٍ إنشاء الملف…", open: "فتح الملف", share: "طباعة أو مشاركة", dl: "تنزيل", how: "في نافذة الطباعة اختر A4 و«100%» أو «الحجم الحقيقي». ثم قِس الخط أسفل الورقة: يجب أن يكون طوله 50 مم.", rule: "يجب أن يكون طول هذا الخط 50 مم. وإلا أعد الطباعة بنسبة 100% أو بالحجم الحقيقي.", page: "ورقة {a} / {b}", chgS: "تغيّر سعر المنتج ({b} د.ت). اسأل المسؤول قبل الطباعة.", pdfErr: "تعذر إنشاء الملف. حاول مرة أخرى.", morePg: "أوراق أخرى في الملف: {n}", noneS: "لا توجد ملصقات بعد. يجب أن ينشئها المسؤول أولاً.", noRulesS: "الملصقات غير متاحة بعد. أخبر المسؤول.",
   title: "ملصقات الرفوف", add: "+ ملصق جديد", newT: "ملصق جديد", editT: "تعديل الملصق", search: "ابحث عن ملصق", empty: "لا توجد ملصقات بعد.", emptyQ: "لم يتم العثور على أي ملصق.", load: "جارٍ التحميل…", back: "رجوع",
   noRules: "الملصقات غير مسموح بها بعد في Firebase. انشر القواعد الجديدة (firestore.rules) ثم عد إلى هنا.", noFont: "تعذر تحميل الخطوط. افتح هذه الصفحة مرة واحدة مع الإنترنت.", edit: "تعديل", dup: "نسخ", del: "حذف", delQ: "حذف الملصق «{x}»؟ لن يتغير المنتج.", deleted: "تم حذف الملصق",
   save: "حفظ الملصق", saved: "تم حفظ الملصق", copyMsg: "النسخة جاهزة. عدّلها ثم احفظها.", leave: "الخروج دون حفظ التغييرات؟", unsaved: "يوجد ملصق غير محفوظ", go: "متابعة",
   imp: "تعبئة من منتج", impPh: "اسم المنتج أو الباركود", impNo: "لم يتم العثور على أي منتج.", linked: "المنتج المرتبط: {x}", unlink: "فك الارتباط", gone: "المنتج لم يعد في المخزون.", chg: "تغيّر سعر المنتج: {a} ← {b}", upd: "تحديث", updDone: "تم تحديث سعر الملصق",
   style: "النمط", simple: "عادي", promo: "تخفيض", weight: "بالوزن", new: "جديد", fr: "الاسم بالفرنسية", ar: "الاسم بالعربية", qty: "المحتوى (اختياري)", none: "بدون", price: "السعر (د.ت)", priceK: "سعر الكيلو (د.ت)", old: "السعر القديم (د.ت)", w: "يباع بالكيلو", tagF: "العبارة بالفرنسية", tagA: "العبارة بالعربية", code: "الباركود",
   colors: "الألوان", cBand: "الشريط", cBg: "الخلفية", cPrice: "السعر", reset: "ألوان النمط", size: "الحجم والتخطيط", custom: "حجم آخر", wmm: "العرض (مم)", hmm: "الارتفاع (مم)", sBar: "إظهار الباركود", sUnit: "إظهار سعر الكيلو أو اللتر", left: "الباركود على اليسار",
-  eName: "اكتب الاسم.", ePrice: "تحقق من السعر.", eOld: "يجب أن يكون السعر القديم أعلى من سعر التخفيض.", eSize: "العرض: من 60 إلى 190 مم. الارتفاع: من 26 إلى 120 مم.", eQty: "تحقق من المحتوى.", wBar: "الباركود أعرض من هذا الملصق. كبّر الملصق أو أخفِ الباركود.", wName: "الاسم طويل جدًا لهذا الملصق.", real: "الحجم الحقيقي: {a} × {b} مم", preview: "معاينة الملصق"},
-en: {prT: "Print labels", pr: "Print labels", prHelp: "Choose how many of each label to print.", all: "One of each", none0: "Clear all", less: "Fewer", more: "More", sum: "Labels: {n} · A4 sheets: {p}", make: "Create the PDF", making: "Creating the PDF…", open: "Open the PDF", share: "Print or share", dl: "Download", how: "In the print window, choose A4 and “100%” or “Actual size”. Then measure the line at the bottom of the sheet: it must be 50 mm.", rule: "This line must measure 50 mm. If not, print again at “100%” or “Actual size”.", page: "Sheet {a} / {b}", chgS: "The product's price has changed ({b} DT). Ask the manager before printing.", pdfErr: "The PDF could not be created. Try again.", morePg: "More sheets in the PDF: {n}", noneS: "No labels yet. The manager needs to create them first.", noRulesS: "Labels aren't available yet. Tell the manager.",
+  eName: "اكتب الاسم.", ePrice: "تحقق من السعر.", eOld: "يجب أن يكون السعر القديم أعلى من سعر التخفيض.", eSize: "العرض: من 60 إلى 190 مم. الارتفاع: من 26 إلى 120 مم.", eQty: "تحقق من المحتوى.", wBar: "الباركود أعرض من هذا الملصق. كبّر الملصق أو أخفِ الباركود.", wName: "الاسم طويل جدًا لهذا الملصق.", wDeal: "نص العرض طويل جدًا لهذا الملصق.", real: "الحجم الحقيقي: {a} × {b} مم", preview: "معاينة الملصق"},
+en: {deal: "Type of deal", d_price: "Lower price", d_pct: "% off", d_nfor: "Several for one price (2 for…)", d_bogo: "Buy one, get one free", d_xfory: "Buy some, get some free (2 + 1…)", d_second: "% off the 2nd, 3rd…", d_custom: "Your own deal", normal: "Normal price (DT)", dpct: "Discount (%)", nItems: "Number of items", nKilo: "Number of kilos", dealP: "Price for all of them (DT)", nPay: "Paid for", nFree: "Free", nth: "Which one is reduced?", dF: "Deal text in French", dA: "Deal text in Arabic", eDeal: "Check the numbers of the deal.", eDealT: "Write the text of the deal.", eCheaper: "The deal must cost less than the normal price.",
+  pfT: "Your profit (only you see this)", pfNoLink: "Choose a product first to see the profit.", pfNoCost: "Add the product's cost price to see the profit.", pfNorm: "Without the deal", pfDeal: "With the deal", pfEach: "{x} DT per item ({p}%)", pfKilo: "{x} DT per kilo ({p}%)", pfTot: "The customer pays {t} DT for {n}, which cost you {c} DT: you keep {x} DT.", pfMore: "You need to sell about {k} times as many to earn the same as before.", pfLoss: "Careful: you lose {x} DT each time this deal is sold.", pfZero: "Careful: you earn nothing on this deal.", till: "The label only shows the deal. Check that the till charges the same price.",
+  prT: "Print labels", pr: "Print labels", prHelp: "Choose how many of each label to print.", all: "One of each", none0: "Clear all", less: "Fewer", more: "More", sum: "Labels: {n} · A4 sheets: {p}", make: "Create the PDF", making: "Creating the PDF…", open: "Open the PDF", share: "Print or share", dl: "Download", how: "In the print window, choose A4 and “100%” or “Actual size”. Then measure the line at the bottom of the sheet: it must be 50 mm.", rule: "This line must measure 50 mm. If not, print again at “100%” or “Actual size”.", page: "Sheet {a} / {b}", chgS: "The product's price has changed ({b} DT). Ask the manager before printing.", pdfErr: "The PDF could not be created. Try again.", morePg: "More sheets in the PDF: {n}", noneS: "No labels yet. The manager needs to create them first.", noRulesS: "Labels aren't available yet. Tell the manager.",
   title: "Shelf labels", add: "+ New label", newT: "New label", editT: "Edit label", search: "Find a label", empty: "No labels yet.", emptyQ: "No label found.", load: "Loading…", back: "Back",
   noRules: "Labels aren't allowed in Firebase yet. Publish the new rules (firestore.rules), then come back here.", noFont: "The fonts could not load. Open this page once with the internet on.", edit: "Edit", dup: "Duplicate", del: "Delete", delQ: "Delete the label “{x}”? The product is not touched.", deleted: "Label deleted",
   save: "Save label", saved: "Label saved", copyMsg: "Copy ready. Change it, then save.", leave: "Leave without saving your changes?", unsaved: "A label is not saved", go: "Continue",
   imp: "Fill from a product", impPh: "Product name or barcode", impNo: "No product found.", linked: "Linked product: {x}", unlink: "Unlink", gone: "The product is no longer in the stock.", chg: "The product's price has changed: {a} → {b}", upd: "Update", updDone: "Label price updated",
   style: "Style", simple: "Simple", promo: "Promo", weight: "By weight", new: "New", fr: "Name in French", ar: "Name in Arabic", qty: "Contents (optional)", none: "None", price: "Price (DT)", priceK: "Price per kilo (DT)", old: "Old price (DT)", w: "Sold by the kilo", tagF: "Tag in French", tagA: "Tag in Arabic", code: "Barcode",
   colors: "Colours", cBand: "Band", cBg: "Background", cPrice: "Price", reset: "Style colours", size: "Size and layout", custom: "Other size", wmm: "Width (mm)", hmm: "Height (mm)", sBar: "Show the barcode", sUnit: "Show the price per kilo or litre", left: "Barcode on the left",
-  eName: "Write a name.", ePrice: "Check the price.", eOld: "The old price must be higher than the promo price.", eSize: "Width: 60 to 190 mm. Height: 26 to 120 mm.", eQty: "Check the contents.", wBar: "The barcode is too wide for this label. Make the label bigger or hide the barcode.", wName: "The name is too long for this label.", real: "Real size: {a} × {b} mm", preview: "Label preview"}
+  eName: "Write a name.", ePrice: "Check the price.", eOld: "The old price must be higher than the promo price.", eSize: "Width: 60 to 190 mm. Height: 26 to 120 mm.", eQty: "Check the contents.", wBar: "The barcode is too wide for this label. Make the label bigger or hide the barcode.", wName: "The name is too long for this label.", wDeal: "The deal text is too long for this label.", real: "Real size: {a} × {b} mm", preview: "Label preview"}
 };
 
 // ---------- What a label is ----------
@@ -42,12 +48,15 @@ const SIZES = [[80, 39], [60, 39]];
 const UNITS = {g: ["g", "غ", 1000, "kg"], kg: ["kg", "كغ", 1, "kg"], ml: ["ml", "مل", 1000, "L"], L: ["L", "ل", 1, "L"]};
 const HEX = /^#[0-9a-f]{6}$/i;
 export const blank = () => ({fr: "", ar: "", q: 0, qu: "", price: 0, w: false, old: 0, tagF: "", tagA: "", code: "", style: "simple", ...STYLES.simple,
-  mmW: 80, mmH: 39, bar: true, unit: true, left: false, pcode: "", base: 0});
+  mmW: 80, mmH: 39, bar: true, unit: true, left: false, pcode: "", base: 0,
+  deal: "price", dn: 2, dm: 1, dp: 20, dF: "", dA: ""});
 // Anything read from the database is put back into a known shape
 function clean(v){
   const b = blank(), o = {};
   for(const k in b){ const t = typeof b[k]; o[k] = typeof v[k] === t && (t !== "number" || isFinite(v[k])) ? v[k] : b[k]; }
   if(!STYLES[o.style]) o.style = "simple";
+  if(!DEALS.includes(o.deal)) o.deal = "price";
+  o.dn = Math.min(20, Math.max(1, Math.round(o.dn))); o.dm = Math.min(20, Math.max(1, Math.round(o.dm))); o.dp = Math.min(100, Math.max(0, Math.round(o.dp)));
   for(const k of ["band", "bg", "pc"]) if(!HEX.test(o[k])) o[k] = STYLES[o.style][k];
   if(!UNITS[o.qu]){ o.qu = ""; o.q = 0; }
   o.mmW = Math.min(190, Math.max(60, o.mmW)); o.mmH = Math.min(120, Math.max(26, o.mmH));
@@ -55,6 +64,27 @@ function clean(v){
 }
 export const dt = m => ((m || 0) / 1000).toFixed(3).replace(".", ",");
 const num = q => String(+(+q).toFixed(3)).replace(".", ",");
+
+// ---------- Deals ----------
+// A deal belongs to the promo style. "old" is always the normal price of one item (or one kilo) and "price" is the big price:
+// what the customer pays for one, or for the whole deal when it covers several.
+const DEALS = ["price", "pct", "nfor", "xfory", "second", "custom"];
+const kindOf = L => L.style === "promo" ? L.deal : "";
+// Prices worked out from the deal (rounded to 10 millimes); typed ones are left alone
+export function derive(L){
+  const k = kindOf(L), ten = x => Math.round(x / 10) * 10;
+  if(k === "pct") L.price = ten(L.old * (1 - L.dp / 100));
+  if(k === "xfory") L.price = L.old * L.dn;
+  if(k === "second") L.price = L.old * (L.dn - 1) + ten(L.old * (1 - L.dp / 100));
+  return L;
+}
+// How many items (or kilos) the customer takes home with one deal
+export const taken = L => ({nfor: L.dn, xfory: L.dn + L.dm, second: L.dn})[kindOf(L)] || 1;
+// What is earned, in millimes. cost: what one item (or one kilo) costs the shop. Never saved in the label, since the shop's phones read it
+export function profit(L, cost){
+  const n = taken(L), keep = L.price - n * cost, normal = L.old - cost;
+  return {n, pay: L.price, cost: n * cost, keep, each: keep / n, pct: L.price ? keep / L.price * 100 : 0, normal, npct: L.old ? normal / L.old * 100 : 0, times: keep > 0 && normal > 0 ? normal / (keep / n) : 0};
+}
 
 // ---------- Barcode ----------
 // Returns the bars as 0/1 text and the empty margins the scanner needs on each side
@@ -106,41 +136,64 @@ export function layout(L, enc){
     if(qA) text(qA, W - px - tw(L.ar, nm[1] * k, 700) - sp, yA, nm[2] * k, 500, bink, "right", true);
   }
 
+  // The deal: a line above the price ("2 pour"), or big words in place of the price ("2+1 gratuit")
+  const kind = kindOf(L), hs = (wide ? 4 : 3.3) * u, kg = L.w ? " kg" : "";
+  const head = kind === "nfor" ? [L.dn + kg + " pour", L.dn + (L.w ? " كغ" : "") + " بـ"] : kind === "custom" ? [L.dF.trim(), L.dA.trim()] : ["", ""];
+  let hk = 1;
+  // On small labels a deal in your own words takes two lines
+  const two = !wide && kind === "custom" && !!head[0] && !!head[1];
+  const headW = () => { const a = head.map(x => x ? tw(x, hs * hk, 800) : 0); return two ? Math.max(...a) : a[0] + a[1] + (a[0] && a[1] ? 2 * u : 0); };
+  const [din, mil] = dt(L.price).split(",");
+  const big = kind === "xfory" ? {a: L.dn + "+" + L.dm, b: ["gratuit", .27, false], c: ["مجانًا", .3, true]}
+    : kind === "second" ? {a: "−" + L.dp + "%", b: ["sur le " + L.dn + "e", .25, false], c: ["على الـ" + L.dn, .28, true]}
+    : {a: din, b: ["," + mil, .435, false], c: ["DT", .25, false]};
+
   // Small lines under the price
   const sub = [], sz = (wide ? 2.9 : 2.5) * u;
-  if(L.w){
+  if(["nfor", "xfory", "second"].includes(kind)){
+    const one = "1" + kg + " = " + dt(L.old) + " DT", all = kind === "nfor" ? "" : taken(L) + " = " + dt(L.price) + " DT";
+    if(wide) sub.push([[one + (all ? "   " + all : ""), 700, false]]); else { sub.push([[one, 700, false]]); if(all) sub.push([[all, 700, false]]); }
+  } else if(L.w){
     const kilo = [["le kg · ", 700, false], ["الكيلو", 700, true]], c = L.unit ? "100 g = " + dt(Math.round(L.price / 10)) + " DT" : "";
     if(wide) sub.push(c ? [...kilo, ["   " + c, 500, false]] : kilo); else { sub.push(kilo); if(c) sub.push([[c, 500, false]]); }
   } else if(hasQ && L.unit) sub.push([[dt(Math.round(L.price * U[2] / L.q)) + " DT / " + U[3], 500, false]]);
   const lineW = l => l.reduce((a, [s, w]) => a + tw(s, sz, w), 0), subW = Math.max(0, ...sub.map(lineW));
 
   // Right side: tag and barcode. Bars are never thinner than a scanner can read (0.264 mm)
-  const tags = L.style === "promo" ? ["Promo", dt(L.old), "تخفيض"] : [L.tagF, "", L.tagA], hasT = L.style === "promo" || !!(L.tagF || L.tagA);
+  const tags = kind ? [kind === "pct" ? "−" + L.dp + " %" : "Promo", (["price", "pct"].includes(kind) || kind === "custom" && L.old > L.price) ? dt(L.old) : "", ["price", "pct"].includes(kind) ? "تخفيض" : "عرض"] : [L.tagF, "", L.tagA], hasT = L.style === "promo" || !!(L.tagF || L.tagA);
   const mods = L.bar && enc ? enc.bits.length + enc.l + enc.r : 0;
   let ts = (wide ? 3.5 : 2.9) * u * (mods ? 1 : 1.35);
   const chip = L.style === "promo", pad = chip ? 1.4 * u : 0, gap = 1.6 * u;
   const parts = () => [tags[0] ? tw(tags[0], ts, 700) + 2 * pad : 0, tags[1] ? tw(tags[1], ts * 1.05, 500) : 0, tags[2] ? tw(tags[2], ts, 700) : 0];
   const tagW = () => { const p = parts().filter(Boolean); return p.reduce((a, b) => a + b, 0) + gap * (p.length - 1); };
   const base = wide ? 17 : 11.5; let ps = base * u;
-  const [din, mil] = dt(L.price).split(",");
-  const priceW = s => tw(din, s, 800) + s * .035 + Math.max(tw("," + mil, s * .435, 800), s * .07 + tw("DT", s * .25, 800));
-  const free = () => W - px - 2 * u - 1.5 * u - Math.max(priceW(ps), subW);
+  const words = kind === "xfory" || kind === "second", off = words ? .07 : 0;
+  const priceW = s => tw(big.a, s, 800) + s * .035 + Math.max(s * off + tw(big.b[0], s * big.b[1], 800), s * .07 + tw(big.c[0], s * big.c[1], 800));
+  const leftW = () => Math.max(priceW(ps), subW, headW());
+  const free = () => W - px - 2 * u - 1.5 * u - leftW();
   let mod = Math.max(.264, Math.min(.6, .3 * u));
   const rw = () => Math.max(mods * mod, hasT ? tagW() : 0);
   if(mods) mod = Math.max(.264, Math.min(mod, free() / mods));
   while(hasT && tagW() > Math.max(free(), mods * mod) && ts > 2.2) ts -= .1;
-  while(rw() > free() && ps > base * u * .6) ps -= .25;
-  if(rw() > free()) warn.push(mods * mod > free() ? "wBar" : "wName");
+  const least = base * u * (words ? .42 : .6);
+  while(rw() > free()){ if(headW() >= priceW(ps) && hk > .5) hk -= .03; else if(ps > least && priceW(ps) >= Math.max(subW, headW())) ps -= .2; else break; }
+  if(rw() > free()) warn.push(headW() >= leftW() ? "wDeal" : mods * mod > free() ? "wBar" : "wName");
   const top = hh, bh = H - hh, R = rw();
-  const pL = L.left && R ? W - px - Math.max(priceW(ps), subW) : px, rR = L.left ? 2 * u + R : W - 2 * u;
+  const pL = L.left && R ? W - px - leftW() : px, rR = L.left ? 2 * u + R : W - 2 * u;
 
   // Price: large dinars, small millimes
-  const cap = ps * .7, sg = sub.length ? 3.1 * u : 0, blockH = cap + sg + sub.length * sz * .75 + (sub.length - 1 > 0 ? 1.1 * u : 0);
-  const y0 = top + (bh - blockH) / 2, by = y0 + cap;
-  text(din, pL, by, ps, 800, L.pc);
-  const mx = pL + tw(din, ps, 800) + ps * .035;
-  text("," + mil, mx, y0 + ps * .435 * .7, ps * .435, 800, L.pc);
-  text("DT", mx + ps * .07, by, ps * .25, 800, L.pc);
+  const cap = ps * .7, sg = sub.length ? 3.1 * u : 0, hh2 = head[0] || head[1] ? hs * hk * (two ? 1.85 : .72) + (two ? 1.4 : 2) * u : 0, blockH = hh2 + cap + sg + sub.length * sz * .75 + (sub.length - 1 > 0 ? 1.1 * u : 0);
+  const yh = top + (bh - blockH) / 2, y0 = yh + hh2, by = y0 + cap;
+  if(hh2){
+    let x = pL; const hy = yh + hs * hk * .72;
+    if(head[0]){ text(head[0], x, hy, hs * hk, 800, L.pc); x += tw(head[0], hs * hk, 800) + 2 * u; }
+    if(two) x = pL;
+    if(head[1]) text(head[1], x + tw(head[1], hs * hk, 800), hy + (two ? hs * hk * 1.1 : 0), hs * hk, 800, L.pc, "right", true);
+  }
+  text(big.a, pL, by, ps, 800, L.pc);
+  const mx = pL + tw(big.a, ps, 800) + ps * .035;
+  const side = ([w, k, rtl], x, y) => text(w, rtl ? x + tw(w, ps * k, 800) : x, y, ps * k, 800, L.pc, rtl ? "right" : "left", rtl);
+  side(big.b, mx + ps * off, y0 + ps * big.b[1] * .7); side(big.c, mx + ps * .07, by);
   sub.forEach((l, i) => { let x = pL; const y = by + sg + sz * .75 + i * (sz * .75 + 1.1 * u); l.forEach(([s, w, rtl]) => { const ww = tw(s, sz, w); text(s, rtl ? x + ww : x, y, sz, w, ink, rtl ? "right" : "left", rtl); x += ww; }); });
 
   // Tag, then barcode on a white patch
@@ -296,7 +349,7 @@ let fonts = null;
 function loadFonts(){
   if(!fonts) fonts = Promise.all(["latin", "arabic"].flatMap(s => [500, 700, 800].map(async w => {
     const f = new FontFace("ZLabel", `url(${new URL(`fonts/rubik-${s}-${w}-normal.woff2`, import.meta.url)})`, {weight: String(w),
-      unicodeRange: s === "arabic" ? "U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC" : "U+0000-05FF,U+2000-200B,U+2010-206F,U+20AC,U+2122"});
+      unicodeRange: s === "arabic" ? "U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC" : "U+0000-05FF,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212"});
     document.fonts.add(await f.load());
   }))).catch(e => { fonts = null; throw e; });
   return fonts;
@@ -334,10 +387,12 @@ export function init(app){
     return (p.price || 0) !== L.base || !!p.w !== L.w ? {a: L.base, b: p.price || 0, w: !!p.w} : null;
   }
   // On a promotion the product's price is the crossed-out one, so the promo price is left alone
+  // Free items and "% off the 2nd" make no sense by the kilo
+  function fixW(L){ if(L.w && ["xfory", "second"].includes(L.deal)){ L.deal = "price"; if(L.style === "promo") L.price = 0; } return L; }
   function applied(L, c){
     const n = {...L, base: c.b, w: c.w};
     if(L.style === "promo") n.old = c.b; else n.price = c.b;
-    return n;
+    return fixW(derive(n));
   }
   function write(i, L, isNew){
     const o = {...L, changedAt: Date.now(), changedBy: app.who()}; delete o.at;
@@ -403,8 +458,17 @@ export function init(app){
 
   function check(L){
     if(!L.fr.trim() && !L.ar.trim()) return "eName";
+    const k = kindOf(L), whole = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+    if(k && k !== "custom"){
+      if(!(L.old > 0)) return "ePrice";
+      if(["pct", "second"].includes(k) && !whole(L.dp, 1, k === "pct" ? 99 : 100)) return "eDeal";
+      if(["nfor", "second"].includes(k) && !whole(L.dn, 2, 20)) return "eDeal";
+      if(k === "xfory" && !(whole(L.dn, 1, 20) && whole(L.dm, 1, 20))) return "eDeal";
+    }
     if(!(L.price > 0)) return "ePrice";
-    if(L.style === "promo" && !(L.old > L.price)) return "eOld";
+    if(k === "custom" && !L.dF.trim() && !L.dA.trim()) return "eDealT";
+    if(k === "price" && !(L.old > L.price)) return "eOld";
+    if(k === "nfor" && !(L.price < L.old * L.dn)) return "eCheaper";
     if(!(L.q >= 0)) return "eQty";
     if(!(L.mmW >= 60 && L.mmW <= 190 && L.mmH >= 26 && L.mmH <= 120)) return "eSize";
     return "";
@@ -415,6 +479,16 @@ export function init(app){
     if(!D){ app.go("labels"); return; }
     const inp = (k, type, extra = "") => `<label class="f" for="lb_${k}">${esc(t(k === "price" && D.w ? "priceK" : k))}</label><input id="lb_${k}" ${type} ${extra}>`;
     const chk = (k, l) => `<label class="lbchk"><input type="checkbox" id="lb_${k}" ${D[k] ? "checked" : ""}><span>${esc(t(l))}</span></label>`;
+    // Each kind of deal asks only for what it needs
+    const box = (k, l, dec) => `<div><label class="f" for="lb_${k}">${esc(t(l))}</label><input id="lb_${k}" inputmode="${dec ? "decimal" : "numeric"}" autocomplete="off"></div>`;
+    const dealForm = () => {
+      const k = D.deal, now = k === "xfory" && D.dn === 1 && D.dm === 1 ? "bogo" : k, opts = D.w ? ["price", "pct", "nfor", "custom"] : ["price", "pct", "nfor", "bogo", "xfory", "second", "custom"];
+      const f = {price: [["price", D.w ? "priceK" : "price", 1], ["old", "old", 1]], pct: [["old", "normal", 1], ["dp", "dpct"]], nfor: [["dn", D.w ? "nKilo" : "nItems"], ["price", "dealP", 1], ["old", "normal", 1]],
+        xfory: [["dn", "nPay"], ["dm", "nFree"], ["old", "normal", 1]], second: [["dn", "nth"], ["dp", "dpct"], ["old", "normal", 1]], custom: [["price", D.w ? "priceK" : "price", 1], ["old", "normal", 1]]}[k];
+      return `<label class="f" for="lbDeal">${esc(t("deal"))}</label><select id="lbDeal">${opts.map(o => `<option value="${o}" ${o === now ? "selected" : ""}>${esc(t("d_" + o))}</option>`).join("")}</select>
+        ${k === "custom" ? `<div class="lb2"><div>${inp("dF", 'autocomplete="off" dir="ltr" maxlength="40"')}</div><div>${inp("dA", 'autocomplete="off" dir="rtl" maxlength="40"')}</div></div>` : ""}
+        <div class="lb2 lbdeal">${f.map(a => box(...a)).join("")}</div><div id="lbProfit"></div><p class="lbtill">${esc(t("till"))}</p>`;
+    };
     const color = (k, l) => `<label class="lbcol"><input type="color" id="lb_${k}" value="${D[k]}"><span>${esc(t(l))}</span></label>`;
     const std = SIZES.findIndex(s => s[0] === D.mmW && s[1] === D.mmH);
     elE.innerHTML = bar(t(id ? "editT" : "newT")) + `
@@ -423,7 +497,7 @@ export function init(app){
         <label class="f" for="lbImp" style="margin-top:0">${esc(t("imp"))}</label><input id="lbImp" type="search" autocomplete="off" placeholder="${esc(t("impPh"))}"><div id="lbHits"></div><div id="lbLink"></div>
         <div class="f lbh">${esc(t("style"))}</div><div class="lbseg">${Object.keys(STYLES).map(s => `<button type="button" data-s="${s}" aria-pressed="${s === D.style}" class="${s === D.style ? "on" : ""}">${esc(t(s))}</button>`).join("")}</div>
         ${inp("fr", 'autocomplete="off" dir="ltr"')}${inp("ar", 'autocomplete="off" dir="rtl"')}
-        <div class="lb2"><div>${inp("price", 'inputmode="decimal" autocomplete="off"')}</div>${D.style === "promo" ? `<div>${inp("old", 'inputmode="decimal" autocomplete="off"')}</div>` : ""}</div>
+        ${D.style === "promo" ? dealForm() : `<div class="lb2"><div>${inp("price", 'inputmode="decimal" autocomplete="off"')}</div></div>`}
         ${chk("w", "w")}
         ${D.w ? "" : `<label class="f" for="lb_q">${esc(t("qty"))}</label><div class="lb2"><input id="lb_q" inputmode="decimal" autocomplete="off"><select id="lb_qu" aria-label="${esc(t("qty"))}"><option value="">${esc(t("none"))}</option>${Object.keys(UNITS).map(x => `<option ${x === D.qu ? "selected" : ""}>${x}</option>`).join("")}</select></div>`}
         ${D.style === "promo" ? "" : `<div class="lb2"><div>${inp("tagF", 'autocomplete="off" dir="ltr"')}</div><div>${inp("tagA", 'autocomplete="off" dir="rtl"')}</div></div>`}
@@ -438,15 +512,25 @@ export function init(app){
         ${id ? `<div class="lbacts" style="margin-top:12px"><button type="button" id="lbDup">${esc(t("dup"))}</button><button type="button" id="lbDel" class="warn">${esc(t("del"))}</button></div>` : ""}
       </form>`;
     const n = v => { const x = parseFloat(app.latin(v)); return isFinite(x) ? x : 0; };
-    const V = {fr: D.fr, ar: D.ar, tagF: D.tagF, tagA: D.tagA, code: D.code, price: dec(D.price), old: dec(D.old), q: D.q ? num(D.q) : "", mmW: D.mmW, mmH: D.mmH};
+    const V = {fr: D.fr, ar: D.ar, tagF: D.tagF, tagA: D.tagA, code: D.code, price: dec(D.price), old: dec(D.old), q: D.q ? num(D.q) : "", dF: D.dF, dA: D.dA, dn: D.dn, dm: D.dm, dp: D.dp, mmW: D.mmW, mmH: D.mmH};
     for(const k in V){
       const e = $("#lb_" + k); if(!e) continue;
       e.value = V[k];
-      e.oninput = () => { const v = e.value; D[k] = k === "price" || k === "old" ? Math.max(0, toM(app.latin(v)) || 0) : ["q", "mmW", "mmH"].includes(k) ? n(v) : v; err(""); preview(); };
+      e.oninput = () => { const v = e.value; D[k] = k === "price" || k === "old" ? Math.max(0, toM(app.latin(v)) || 0) : ["q", "mmW", "mmH", "dn", "dm", "dp"].includes(k) ? n(v) : v; derive(D); err(""); preview(); };
     }
-    for(const k of ["w", "bar", "unit", "left"]) $("#lb_" + k).onchange = e => { D[k] = e.target.checked; if(k === "w") redraw(); else preview(); };
+    for(const k of ["w", "bar", "unit", "left"]) $("#lb_" + k).onchange = e => { D[k] = e.target.checked; if(k === "w"){ fixW(D); derive(D); redraw(); } else preview(); };
     for(const k of ["band", "bg", "pc"]) $("#lb_" + k).oninput = e => { D[k] = e.target.value; preview(); };
     if($("#lb_qu")) $("#lb_qu").onchange = e => { D.qu = e.target.value; preview(); };
+    if($("#lbDeal")) $("#lbDeal").onchange = e => {
+      const v = e.target.value, was = D.deal; D.deal = v === "bogo" ? "xfory" : v;
+      if(v === "bogo") D.dn = D.dm = 1;
+      if(v === "xfory"){ D.dn = 2; D.dm = 1; }
+      if(v === "nfor" || v === "second") D.dn = Math.max(2, D.dn);
+      if(v === "pct") D.dp = 20;
+      if(v === "second") D.dp = 50;
+      if(D.deal !== was) D.price = 0;   // a typed price means something else in another deal
+      derive(D); redraw(); $("#lbDeal").focus();
+    };
     elE.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { setStyle(b.dataset.s); redraw(); });
     $("#lbReset").onclick = () => { Object.assign(D, STYLES[D.style]); redraw(); };
     $("#lbDc").ontoggle = e => { openD.c = e.target.open; }; $("#lbDs").ontoggle = e => { openD.s = e.target.open; };
@@ -465,6 +549,7 @@ export function init(app){
     // The product's own price becomes the crossed-out price of a promotion, and comes back when leaving it
     if(s === "promo" && old !== "promo" && !D.old) D.old = D.price;
     if(old === "promo" && s !== "promo"){ if(D.old) D.price = D.old; D.old = 0; }
+    if(s === "promo"){ fixW(D); derive(D); }
     if(s === "new" && !D.tagF && !D.tagA){ D.tagF = "Nouveau"; D.tagA = "جديد"; }
     if(old === "new" && s !== "new" && D.tagF === "Nouveau"){ D.tagF = ""; D.tagA = ""; }
     if(s === "weight") D.w = true;
@@ -479,7 +564,7 @@ export function init(app){
     Object.assign(D, {fr: p.fr || "", ar: p.ar || "", code: String(p.code), pcode: String(p.code), price: p.price || 0, base: p.price || 0, w: !!p.w, old: 0, q: 0, qu: ""});
     if(p.w && D.style === "simple") setStyle("weight"); else if(!p.w && D.style === "weight") setStyle("simple");
     D.w = !!p.w;
-    if(D.style === "promo") D.old = p.price || 0;
+    if(D.style === "promo"){ D.old = p.price || 0; D.price = 0; fixW(D); derive(D); }
     redraw();
   }
   function link(){
@@ -491,11 +576,23 @@ export function init(app){
   }
   function preview(){
     const cv = $("#lbCv"); if(!cv || fontOk === null) return;
+    showProfit();
     const L = clean(D), l = lay(L);
     paint(cv, l, Math.max(8, 700 / l.W));
     cv.setAttribute("aria-label", t("preview") + ": " + [L.fr, L.ar, dt(L.price) + " DT"].filter(Boolean).join(", "));
     $("#lbReal").textContent = t("real", {a: num(L.mmW), b: num(L.mmH)});
     $("#lbWarn").textContent = [...l.warn, ...(fontOk ? [] : ["noFont"])].map(k => t(k)).join(" ");
+  }
+  // What the deal really earns, from the product's cost price (managers only)
+  function showProfit(){
+    const box = $("#lbProfit"); if(!box) return;
+    const p = D.pcode && app.P()[D.pcode], c = p ? p.cost || 0 : 0, two = x => dt(Math.abs(Math.round(x))), sg = x => (x < 0 ? "−" : "") + two(x), pc = x => (x < 0 ? "−" : "") + Math.abs(Math.round(x));
+    if(!p || !c){ box.innerHTML = `<div class="lbpf"><b>${esc(t("pfT"))}</b><p>${esc(t(p ? "pfNoCost" : "pfNoLink"))}</p></div>`; return; }
+    const L = clean(D); if(!(L.price > 0 && L.old > 0)){ box.innerHTML = ""; return; }
+    const r = profit(L, c), each = L.w ? "pfKilo" : "pfEach";
+    box.innerHTML = `<div class="lbpf ${r.keep <= 0 ? "bad" : ""}"><b>${esc(t("pfT"))}</b><dl><dt>${esc(t("pfNorm"))}</dt><dd>${esc(t(each, {x: sg(r.normal), p: pc(r.npct)}))}</dd><dt>${esc(t("pfDeal"))}</dt><dd>${esc(t(each, {x: sg(r.each), p: pc(r.pct)}))}</dd></dl>
+      ${r.n > 1 ? `<p>${esc(t("pfTot", {t: dt(r.pay), n: r.n + (L.w ? " kg" : ""), c: dt(r.cost), x: sg(r.keep)}))}</p>` : ""}
+      ${r.keep < 0 ? `<p class="warn">⚠ ${esc(t("pfLoss", {x: two(r.keep)}))}</p>` : r.keep === 0 ? `<p class="warn">⚠ ${esc(t("pfZero"))}</p>` : r.times > 1.05 ? `<p>${esc(t("pfMore", {k: r.times.toFixed(1).replace(".", ",")}))}</p>` : ""}</div>`;
   }
   function save(){
     const e = check(D); err(e);
