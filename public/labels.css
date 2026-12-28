@@ -1,0 +1,35 @@
+/* Shelf labels (labels.js). Every class starts with "lb", so nothing else in the app is touched. */
+.lbq{margin:14px 0 0}
+.lblist{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
+.lblist>p{grid-column:1/-1}
+.lbempty{color:var(--mut);text-align:center;margin:18px 0}
+.lbcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.lbprev{padding:0;border:1px solid #cfd4c6;border-radius:4px;overflow:hidden;background:#fff;display:block;min-height:0}
+.lbprev canvas,.lbstage canvas{display:block;width:100%;height:auto}
+.lbacts{display:flex;gap:8px}
+.lbacts button{flex:1;padding:0 8px;min-height:44px;font-size:15px}
+.lbnote{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:10px;padding:8px 8px 8px 12px;margin:0;font-size:15px}
+#lbDraft .lbnote,#lbLink .lbnote{margin-top:12px}
+.lbnote.bad{background:light-dark(#fdeee7,#3a1f16);color:var(--red)}
+p.lbnote{padding:12px}
+.lbnote button{min-height:44px;font-size:15px;flex:none;color:var(--ink)}
+.lbstage{position:sticky;top:60px;z-index:4;background:var(--bg);padding:12px 16px 8px;border-bottom:1px solid var(--line);text-align:center}
+.lbstage canvas{width:min(100%,360px);max-height:34vh;object-fit:contain;margin:0 auto;border:1px solid #cfd4c6}
+.lbstage small{color:var(--mut);font-size:13px}
+.lbstage p{margin:2px 0 0;font-size:14px}.lbstage p:empty{display:none}
+.lbh{font-size:15px;font-weight:500;margin:14px 0 4px}
+.lbseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lbseg button{padding:0 4px;font-size:14px}
+.lbseg button.on{background:var(--g);border-color:var(--g);color:#fff}
+.lb2{display:flex;gap:10px}.lb2>*{flex:1}
+.lbchk{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;cursor:pointer}
+.lbchk input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--g)}
+.lbcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.lbcol{display:grid;gap:4px;font-size:14px;text-align:center;cursor:pointer}
+.lbcol input{padding:4px}
+#lbForm details{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+#lbForm summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+#lbForm summary::before{content:"+";width:22px;font-size:20px;color:var(--gd)}
+#lbForm details[open] summary::before{content:"−"}
+.lbhit{display:block;width:100%;text-align:start;margin-top:6px;padding:8px 12px}
+.lbhit b{display:block}.lbhit small{color:var(--mut)}

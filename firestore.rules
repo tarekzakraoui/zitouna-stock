@@ -106,6 +106,12 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['got']));
     }
 
+    // Shelf labels: made and changed by managers, the shop's phones can only read them (to print)
+    match /labels/{id} {
+      allow read: if isStaff();
+      allow write: if isManager();
+    }
+
     // Cost prices: managers only
     match /costs/{id} {
       allow read, write: if isManager();
