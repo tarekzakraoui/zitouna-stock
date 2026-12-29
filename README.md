@@ -155,7 +155,7 @@ The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 wr
 ## What's new in v2.13
 
 - Ready for the till (version 6.0): sales made at the till show in each product's history.
-- **New Firebase rules** (`firestore.rules`): they add `sales` and `customers`. A sale can never be changed or deleted. On the shop account, stock, debts and points only move together with a recorded sale.
+- **New Firebase rules** (`firestore.rules`): they add `sales`, `customers` and `voids`. A sale can never be changed. Only a manager can cancel one, or delete it while the till's switch for that is on; a trace always stays. On the shop account, stock, debts and points only move together with a recorded sale.
 
 ## What's new in v2.12
 

@@ -1063,10 +1063,13 @@ function metaText(p){
   if(p.changedAt) out.push(p.changedBy ? T("metaChg", {n: p.changedBy, t: when(p.changedAt)}) : T("metaChgT", {t: when(p.changedAt)}));
   return out.join(" · ");
 }
+Object.assign(TX.fr, {evVoid: "Vente annulée +{q} · stock {a} → {b}"});
+Object.assign(TX.ar, {evVoid: "إلغاء بيع +{q} · المخزون {a} ← {b}"});
+Object.assign(TX.en, {evVoid: "Sale cancelled +{q} · stock {a} → {b}"});
 Object.assign(TX.fr, {evSale: "Vendu à la caisse −{q} · stock {a} → {b}"});
 Object.assign(TX.ar, {evSale: "بيع في الصندوق −{q} · المخزون {a} ← {b}"});
 Object.assign(TX.en, {evSale: "Sold at the till −{q} · stock {a} → {b}"});
-const EV_IC = {sale: "🛒", add: "🆕", edit: "✏️", in: "📦", out: "➖", count: "📋", count1: "📋", countClear: "🧹", apply: "✅", import: "📥", delete: "🗑️"};
+const EV_IC = {sale: "🛒", void: "↩️", add: "🆕", edit: "✏️", in: "📦", out: "➖", count: "📋", count1: "📋", countClear: "🧹", apply: "✅", import: "📥", delete: "🗑️"};
 function evText(e){
   switch(e.type){
     case "add": return T("evAdd", {n: fmtQ(e, e.stock)});
@@ -1074,6 +1077,7 @@ function evText(e){
     case "in": return T("evIn", {q: fmtQ(e, e.qty), a: fmtQ(e, e.from), b: fmtQ(e, e.to)});
     case "out": return T("evOut", {q: fmtQ(e, e.qty), a: fmtQ(e, e.from), b: fmtQ(e, e.to)});
     case "sale": return T("evSale", {q: fmtQ(e, e.qty), a: fmtQ(e, e.from), b: fmtQ(e, e.to)});
+    case "void": return T("evVoid", {q: fmtQ(e, e.qty), a: fmtQ(e, e.from), b: fmtQ(e, e.to)});
     case "count": return T("evCount", {q: fmtQ(e, e.qty), s: fmtQ(e, e.sys)});
     case "count1": return T("evCount1", {q: e.qty});
     case "countClear": return T("evCountClr");
