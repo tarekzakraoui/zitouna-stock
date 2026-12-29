@@ -152,6 +152,11 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.17
+
+- **Voice messages in Messages**, up to 30 seconds, for people who would rather not type. Tap the microphone, speak, send. They are kept in the same database (no paid Firebase Storage) and deleted after 30 days.
+- **Update the Firebase rules**: publish the whole `firestore.rules` file (new `chatvoice` and `voidvoice` blocks). Without them a voice message is refused.
+
 ## What's new in v2.16
 
 - **Fresh start** (owner's menu): clears the test data before the shop opens. Choose what to clear, save a copy, type a word. A linked till (version 6.5) empties its own lists too.

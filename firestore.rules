@@ -273,7 +273,8 @@ service cloud.firestore {
     match /chat/{id} {
       allow read: if isStaff();
       allow create: if isStaff()
-        && request.resource.data.keys().hasOnly(['text', 'by', 'byId', 'acct', 'at', 'server'])
+        && request.resource.data.keys().hasOnly(['text', 'by', 'byId', 'acct', 'at', 'server', 'voice'])
+        && (!('voice' in request.resource.data) || (request.resource.data.voice is string && request.resource.data.voice.size() <= 40))
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
         && request.resource.data.by is string && request.resource.data.by.size() <= 60
@@ -303,6 +304,33 @@ service cloud.firestore {
       allow list: if isManager();
       allow update: if false;
       allow delete: if isManager() && testing();
+    }
+
+    // Voice messages: the sound of a chat message ("chatvoice"), heard by the whole team, and of a cancelled sale ("voidvoice"),
+    // heard by managers and by the account that sent it. Added once, never changed.
+    function goodVoice() {
+      return request.resource.data.keys().hasOnly(['audio', 'sec', 'by', 'at', 'acct', 'server'])
+        && request.resource.data.audio is string
+        && request.resource.data.audio.size() <= 900000
+        && request.resource.data.audio.matches('data:audio/.*')
+        && request.resource.data.sec is number
+        && request.resource.data.by is string && request.resource.data.by.size() <= 60
+        && request.resource.data.at is number
+        && request.resource.data.acct == request.auth.token.email
+        && request.resource.data.server == request.time;
+    }
+    match /chatvoice/{id} {
+      allow read: if isStaff();
+      allow create: if isStaff() && goodVoice();
+      allow update: if false;
+      allow delete: if isManager();
+    }
+    match /voidvoice/{id} {
+      allow get: if isManager() || (isStaff() && (resource == null || resource.data.acct == request.auth.token.email));
+      allow list: if isManager();
+      allow create: if (isManager() || (isStaff() && allowed('cancel'))) && goodVoice();
+      allow update: if false;
+      allow delete: if isManager() && (testing() || resource.data.at < request.time.toMillis() - 2592000000);
     }
 
     // Cost prices: managers only

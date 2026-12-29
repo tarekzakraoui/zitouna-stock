@@ -97,6 +97,7 @@ label.f i{color:var(--red);font-style:normal}
 .chm .chd{display:none;margin-top:8px;color:#c21d12;border-color:#c21d12;min-height:44px;width:100%}.chm.sel .chd{display:block}
 @media(prefers-color-scheme:dark){.chm b{color:#d3a4ec}}
 .chform{display:flex;gap:10px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.chform[hidden]{display:none}.chrec span{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-size:20px}.chrec i{width:14px;height:14px;border-radius:50%;background:#c21d12}.chrec #chRecNo{background:#5d6655;color:#fff;font-size:22px}.chplay{display:block;min-height:48px;padding:0 18px;border-radius:24px;border:0;background:#7a3e9d;color:#fff;font-size:18px;font-weight:700}
 .chform textarea{flex:1;resize:none;max-height:140px;min-height:50px;padding:13px 14px;border-radius:16px}.chform button{flex:none;width:52px;height:50px;min-height:50px;padding:0;border:0;border-radius:16px;background:#7a3e9d;display:grid;place-items:center}
 [dir=rtl] .chform button svg{transform:scaleX(-1)}
 .status{margin:0 16px;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
@@ -389,7 +390,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.16</span>
+    <span>v2.17</span>
   </div>
 </main>
 
@@ -571,7 +572,8 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 <main class="view" id="v-chat" hidden>
   <div class="bar" style="background:#7a3e9d"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hChat">Messages</h2></div>
   <div class="chlist" id="chList" role="log" aria-live="polite"></div>
-  <form class="chform" id="chForm"><textarea id="chIn" rows="1" maxlength="1000" data-tp="chPh" data-ta="chPh"></textarea><button type="submit" data-ta="chSend" aria-label="Envoyer"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-5 16-3.500-6.500z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></button></form>
+  <form class="chform" id="chForm"><textarea id="chIn" rows="1" maxlength="1000" data-tp="chPh" data-ta="chPh"></textarea><button type="button" id="chMic" data-ta="chRec" aria-label="Message vocal" hidden><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="submit" data-ta="chSend" aria-label="Envoyer"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-5 16-3.500-6.500z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></button></form>
+  <div class="chform chrec" id="chRecBar" hidden><button type="button" id="chRecNo" data-ta="chDrop" aria-label="Annuler">✕</button><span role="status"><i></i><b id="chRecT">0:00</b> / 0:30</span><button type="button" id="chRecOk" data-ta="chSend" aria-label="Envoyer"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-5 16-3.500-6.500z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></button></div>
 </main>
 
 <main class="view" id="v-shop" hidden>
@@ -1183,7 +1185,7 @@ function applyRole(){
   $("#sendRep").hidden = isMgr;
   $("#labTile").hidden = isMgr;   // managers find the labels in the menu
   $("#gearBtn").hidden = isMgr;   // managers find the settings in the menu
-  watchReps(); watchDels(); drawChat();
+  watchReps(); watchDels(); drawChat(); tidyVoice();
   if(curView === "add") openAddRole();
   if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "menu", "approve", "fresh", "shopnew", "value", "labels", "labeledit"].includes(curView)) go("home");
   setStatus();
@@ -2171,7 +2173,7 @@ Object.assign(TX.ar, {hFresh:"بداية جديدة", mFreshS:"مسح التجا
 Object.assign(TX.en, {hFresh:"Fresh start", mFreshS:"Clear the tests, open the shop", frStep:"Step {n} of 3", frIntro:"Choose what to clear. The team, their codes, the families and the deals stay.", frNext:"Continue", frNone:"Tick at least one line.", frLoad:"Reading the data…", frRev:"This is what will be cleared:", frCopy:"1. Save a copy", frCopied:"✓ Copy saved", frCopyH:"Keep this file: it is the only way to see this data again.", frEmpty:"There is nothing to clear here.", frWarn:"This is final, on every phone and on the till.", frType:"To confirm, type the word {w}", frWord:"DELETE", frGo:"Clear for good", frBad:"That is not the right word.", frRun:"Clearing… {a} of {b}. Don't close the app.", frDone:"All clean. {n} items cleared.", frStop:"Stopped on the way: {n} cleared. Start again to finish.", frNet:"This needs the internet.", frRules:"Refused by Firebase: publish the new rules (version 2.16).", frStockN:"The stock only changes if you tick “Stock to zero”.",
   fr_sales:"Sales from the till", fr_customers:"Customers, points and debts", fr_deliveries:"Deliveries and invoice photos", fr_reports:"Count reports", fr_shopping:"Shopping lists", fr_chat:"Messages", fr_history:"Product history", fr_labels:"Shelf labels", fr_stock:"Stock to zero", fr_products:"All the products", frh_stock:"The products stay, their quantities become 0", frh_products:"Names, prices, photos: all to do again",
   frOpenT:"All ready?", frOpenH:"On opening day, tap here. After that nobody can clear anything, not even you.", frOpen:"Open the shop", frOpenAsk:"Open the shop for good? The clearing button will disappear for ever.", frLive:"The shop is open. Clearing is blocked for ever."});
-const FRK = {sales: ["sales", "voids"], customers: ["customers"], deliveries: ["deliveries", "invoices"], reports: ["reports"], shopping: ["shopping"], chat: ["chat"], history: [], labels: ["labels"], stock: [], products: ["products", "costs"]};
+const FRK = {sales: ["sales", "voids", "voidvoice", "activity"], customers: ["customers"], deliveries: ["deliveries", "invoices"], reports: ["reports"], shopping: ["shopping"], chat: ["chat", "chatvoice"], history: [], labels: ["labels"], stock: [], products: ["products", "costs"]};
 let shopLive = false, unsubL = null, fr = {step: 1, on: {sales: 1, customers: 1, deliveries: 1, reports: 1, shopping: 1, chat: 1, history: 1}, D: null, msg: ""};
 const frCount = (k, D) => k === "stock" ? D.stock.length : k === "history" ? D.history.length : FRK[k].filter(c => c !== "costs" && c !== "invoices" && c !== "voids").reduce((a, c) => a + D[c].length, 0);
 function drawFresh(){
@@ -2282,14 +2284,71 @@ $("#apList").onclick = async e => {
 // ---------- Messages between the owner and the team ----------
 // One conversation for everyone, in "chat": added, never changed; only the owner can delete one. Written offline, a message
 // waits on the phone and leaves with the internet. The name is the person who unlocked the shop's phone with their PIN.
-Object.assign(TX.fr, {hChat:"Messages", mChatS:"Écrire à l'équipe du magasin", chPh:"Écrire un message…", chSend:"Envoyer", chNone:"Pas encore de message. Tout le monde dans l'équipe voit ce que vous écrivez ici.", chMgr:"Responsable", chDel:"Supprimer ce message", chDelAsk:"Supprimer ce message pour tout le monde ?", chNew:"{n} : {x}", chErr:"Les messages ne sont pas encore activés : publiez les nouvelles règles Firebase (version 2.14).", chErrS:"Les messages ne sont pas encore activés. Prévenez le responsable.", chNo:"Message non envoyé. Il est revenu dans la case.", chToday:"Aujourd'hui", chYest:"Hier"});
-Object.assign(TX.ar, {hChat:"الرسائل", mChatS:"الكتابة إلى فريق المتجر", chPh:"اكتب رسالة…", chSend:"إرسال", chNone:"لا توجد رسائل بعد. كل الفريق يرى ما تكتبه هنا.", chMgr:"المسؤول", chDel:"حذف هذه الرسالة", chDelAsk:"حذف هذه الرسالة لدى الجميع؟", chNew:"{n}: {x}", chErr:"الرسائل غير مفعّلة بعد: انشر قواعد Firebase الجديدة (الإصدار 2.14).", chErrS:"الرسائل غير مفعّلة بعد. أخبر المسؤول.", chNo:"لم تُرسل الرسالة. عادت إلى الخانة.", chToday:"اليوم", chYest:"أمس"});
-Object.assign(TX.en, {hChat:"Messages", mChatS:"Write to the shop's team", chPh:"Write a message…", chSend:"Send", chNone:"No messages yet. Everyone on the team sees what you write here.", chMgr:"Manager", chDel:"Delete this message", chDelAsk:"Delete this message for everyone?", chNew:"{n}: {x}", chErr:"Messages are not switched on yet: publish the new Firebase rules (version 2.14).", chErrS:"Messages are not switched on yet. Tell the manager.", chNo:"Message not sent. It is back in the box.", chToday:"Today", chYest:"Yesterday"});
+Object.assign(TX.fr, {chRec:"Enregistrer un message vocal", chDrop:"Annuler", chNoMic:"Micro indisponible. Autorisez-le dans les réglages du téléphone.", chNoPlay:"Lecture impossible. Vérifiez Internet. Les messages vocaux sont effacés après 30 jours.", chPlay:"Écouter", hChat:"Messages", mChatS:"Écrire à l'équipe du magasin", chPh:"Écrire un message…", chSend:"Envoyer", chNone:"Pas encore de message. Tout le monde dans l'équipe voit ce que vous écrivez ici.", chMgr:"Responsable", chDel:"Supprimer ce message", chDelAsk:"Supprimer ce message pour tout le monde ?", chNew:"{n} : {x}", chErr:"Les messages ne sont pas encore activés : publiez les nouvelles règles Firebase (version 2.14).", chErrS:"Les messages ne sont pas encore activés. Prévenez le responsable.", chNo:"Message non envoyé. Il est revenu dans la case.", chToday:"Aujourd'hui", chYest:"Hier"});
+Object.assign(TX.ar, {chRec:"تسجيل رسالة صوتية", chDrop:"إلغاء", chNoMic:"الميكروفون غير متاح. اسمح به في إعدادات الهاتف.", chNoPlay:"تعذر التشغيل. تحقق من الإنترنت. تُحذف الرسائل الصوتية بعد 30 يومًا.", chPlay:"استماع", hChat:"الرسائل", mChatS:"الكتابة إلى فريق المتجر", chPh:"اكتب رسالة…", chSend:"إرسال", chNone:"لا توجد رسائل بعد. كل الفريق يرى ما تكتبه هنا.", chMgr:"المسؤول", chDel:"حذف هذه الرسالة", chDelAsk:"حذف هذه الرسالة لدى الجميع؟", chNew:"{n}: {x}", chErr:"الرسائل غير مفعّلة بعد: انشر قواعد Firebase الجديدة (الإصدار 2.14).", chErrS:"الرسائل غير مفعّلة بعد. أخبر المسؤول.", chNo:"لم تُرسل الرسالة. عادت إلى الخانة.", chToday:"اليوم", chYest:"أمس"});
+Object.assign(TX.en, {chRec:"Record a voice message", chDrop:"Cancel", chNoMic:"The microphone can't be used. Allow it in the phone's settings.", chNoPlay:"Can't play it. Check the internet. Voice messages are deleted after 30 days.", chPlay:"Listen", hChat:"Messages", mChatS:"Write to the shop's team", chPh:"Write a message…", chSend:"Send", chNone:"No messages yet. Everyone on the team sees what you write here.", chMgr:"Manager", chDel:"Delete this message", chDelAsk:"Delete this message for everyone?", chNew:"{n}: {x}", chErr:"Messages are not switched on yet: publish the new Firebase rules (version 2.14).", chErrS:"Messages are not switched on yet. Tell the manager.", chNo:"Message not sent. It is back in the box.", chToday:"Today", chYest:"Yesterday"});
+// ---------- Voice messages ----------
+// At most 30 seconds, kept as text (data:audio/…) of at most 900 000 characters. Only one recording and one playback at a time.
+const Mic = {
+  MAX:30, rec:null, run:0, au:null, key:"",
+  ok(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
+  good:a => typeof a === "string" && a.length <= 900000 && /^data:audio\/(mp4|webm|ogg|aac|mpeg)[\w;=., -]*;base64,[A-Za-z0-9+/=]+$/.test(a),
+  time:s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"),
+  // tick(seconds) while recording; done({a, s}) at the end, done(null) if dropped; fail() when the microphone can't be used
+  async start(tick, done, fail){
+    Mic.drop(); Mic.quiet();
+    const run = ++Mic.run;
+    let st;
+    try { st = await navigator.mediaDevices.getUserMedia({audio:true}); } catch(e) { if(run === Mic.run) fail(); return; }
+    const off = () => st.getTracks().forEach(t => t.stop());
+    if(run !== Mic.run) return off();   // left the page while the permission was being asked
+    const type = ["audio/mp4;codecs=mp4a.40.2", "audio/mp4", "audio/webm;codecs=opus", "audio/webm"].find(x => MediaRecorder.isTypeSupported(x));
+    let r;
+    try { r = new MediaRecorder(st, {...(type ? {mimeType:type} : {}), audioBitsPerSecond:32000}); } catch(e) { off(); fail(); return; }
+    const parts = [], t0 = Date.now(), me = {r, keep:true};
+    const timer = setInterval(() => { const s = (Date.now() - t0) / 1000; if(tick(Math.min(s, Mic.MAX)) === false) Mic.drop(); else if(s >= Mic.MAX) Mic.stop(); }, 250);
+    r.ondataavailable = e => { if(e.data && e.data.size) parts.push(e.data); };
+    r.onstop = () => {
+      clearInterval(timer); off();
+      if(Mic.rec === me) Mic.rec = null;
+      const s = Math.max(1, Math.round((Date.now() - t0) / 1000));
+      if(!me.keep || !parts.length) return done(null);
+      const f = new FileReader();
+      f.onload = () => { const a = String(f.result); if(Mic.good(a)) done({a, s:Math.min(s, Mic.MAX)}); else fail(); };
+      f.onerror = () => fail();
+      f.readAsDataURL(new Blob(parts, {type:r.mimeType || type || "audio/webm"}));
+    };
+    Mic.rec = me; r.start(); tick(0);
+  },
+  stop(){ if(Mic.rec && Mic.rec.r.state !== "inactive") Mic.rec.r.stop(); },
+  drop(){ Mic.run++; if(Mic.rec){ Mic.rec.keep = false; Mic.stop(); } },
+  // look() redraws the play buttons; Mic.key says which one is playing
+  quiet(){ if(Mic.au){ const a = Mic.au; Mic.au = null; Mic.key = ""; a.onended = a.onerror = null; a.pause(); if(Mic.look) Mic.look(); } },
+  async play(key, get, look, fail){
+    const again = Mic.key === key;
+    Mic.quiet(); if(again) return;
+    Mic.look = look; Mic.key = key; look();
+    const au = Mic.au = new Audio(), end = () => { if(Mic.au === au) Mic.quiet(); };
+    try {
+      const a = await get();
+      if(Mic.au !== au) return;
+      if(!Mic.good(a)) throw 0;
+      au.onended = end; au.onerror = () => { end(); fail(); };
+      au.src = a; await au.play();
+    } catch(e) { if(Mic.au === au){ end(); fail(); } }
+  }
+};
 let CHAT = [], unsubCh = null, chBad = false, chFirst = true, chSel = "";
 const chMe = () => isMgr ? "owner" : actor ? actor.id : "";
 const chKey = () => "zs_chat_" + (user ? user.uid : "") + "_" + chMe();
 const chMine = m => m.byId === chMe();
 const chUnread = () => { const t = +ls.get(chKey()) || 0; return chMe() ? CHAT.filter(m => !chMine(m) && m.sv > t).length : 0; };
+// Voice messages older than 30 days are deleted when the manager opens the app; the line with their time stays in the chat
+let voTidy = false;
+async function tidyVoice(){
+  if(voTidy || !isMgr) return; voTidy = true;
+  try { for(const c of ["chatvoice", "voidvoice"]){ const s = await F.getDocs(F.query(F.collection(fs, c), F.where("at", "<", Date.now() - 2592000000), F.limit(100))); for(const d of s.docs) await F.deleteDoc(d.ref); } } catch(e) {}
+}
 function watchChat(){
   chBad = false; chFirst = true;
   unsubCh = F.onSnapshot(F.query(F.collection(fs, "chat"), F.orderBy("at", "desc"), F.limit(150)), {includeMetadataChanges: true}, snap => {
@@ -2309,13 +2368,14 @@ function drawChat(down){
   if(curView === "chat" && user && CHAT.length && document.visibilityState !== "hidden") ls.set(chKey(), String(Math.max(+ls.get(chKey()) || 0, ...CHAT.map(m => m.sv))));
   const n = chUnread();
   $$(".chn:not(.apn)").forEach(el => { el.hidden = !n; el.textContent = n > 99 ? "99+" : n; });
-  if(curView !== "chat") return;
+  if(curView !== "chat"){ Mic.drop(); Mic.quiet(); return; }
+  $("#chMic").hidden = !Mic.ok();
   const L = $("#chList"), low = L.scrollHeight - L.scrollTop - L.clientHeight < 80;
   let day = "";
-  $("#chForm").hidden = chBad;
+  $("#chForm").hidden = chBad || !!Mic.rec; $("#chRecBar").hidden = chBad || !Mic.rec;
   L.innerHTML = chBad ? `<div class="empty">${esc(T(isMgr ? "chErr" : "chErrS"))}</div>` : CHAT.map(m => {
     const d = chDay(m.at), h = d !== day ? `<div class="chday">${esc(d)}</div>` : ""; day = d;
-    return `${h}<div class="chm${chMine(m) ? " me" : ""}${m.id === chSel ? " sel" : ""}" data-m="${esc(m.id)}">${chMine(m) ? "" : `<b>${esc(m.by)}${m.byId === "owner" ? " · " + esc(T("chMgr")) : ""}</b>`}<p dir="auto">${esc(m.text)}</p><small>${m.pend ? "⏳ " : ""}${esc(new Date(m.at).toLocaleTimeString(loc(), {hour: "2-digit", minute: "2-digit"}))}</small>${isMgr ? `<button type="button" class="chd" data-del>${esc(T("chDel"))}</button>` : ""}</div>`;
+    return `${h}<div class="chm${chMine(m) ? " me" : ""}${m.id === chSel ? " sel" : ""}" data-m="${esc(m.id)}">${chMine(m) ? "" : `<b>${esc(m.by)}${m.byId === "owner" ? " · " + esc(T("chMgr")) : ""}</b>`}${m.voice ? `<button type="button" class="chplay" data-play="${esc(m.voice)}" aria-label="${esc(T("chPlay"))}">${Mic.key === m.voice ? "■" : "▶"} ${esc(m.text)}</button>` : `<p dir="auto">${esc(m.text)}</p>`}<small>${m.pend ? "⏳ " : ""}${esc(new Date(m.at).toLocaleTimeString(loc(), {hour: "2-digit", minute: "2-digit"}))}</small>${isMgr ? `<button type="button" class="chd" data-del>${esc(T("chDel"))}</button>` : ""}</div>`;
   }).join("") || `<div class="empty">${esc(T("chNone"))}</div>`;
   if(down || low) L.scrollTop = L.scrollHeight;
 }
@@ -2331,10 +2391,31 @@ $("#chForm").onsubmit = e => {
     .catch(() => { if(!i.value) i.value = text; chGrow(); toast(T("chNo")); });
   drawChat(true);
 };
+// A voice message: the chat line and its sound leave together
+$("#chMic").onclick = () => {
+  if(!user || !chMe()) return;
+  Mic.start(s => { if(curView !== "chat") return false; $("#chForm").hidden = true; $("#chRecBar").hidden = false; $("#chRecT").textContent = Mic.time(s); },
+    x => {
+      drawChat();
+      if(!x || !user || !chMe()) return;
+      const v = F.doc(F.collection(fs, "chatvoice")), b = F.writeBatch(fs), who = {by: whoName() || "?", acct: user.email || "", at: Date.now(), server: F.serverTimestamp()};
+      b.set(v, {audio: x.a, sec: x.s, ...who});
+      b.set(F.doc(F.collection(fs, "chat")), {text: "🎤 " + Mic.time(x.s), voice: v.id, byId: chMe(), ...who});
+      b.commit().catch(() => toast(T("chNo"))); drawChat(true);
+    }, () => { drawChat(); toast(T("chNoMic")); });
+};
+$("#chRecOk").onclick = () => Mic.stop();
+$("#chRecNo").onclick = () => Mic.drop();
 $("#chList").onclick = async e => {
+  const pl = e.target.closest("[data-play]");
+  if(pl) return Mic.play(pl.dataset.play, async () => { const d = await F.getDoc(F.doc(fs, "chatvoice", pl.dataset.play)); return d.exists() ? d.data().audio : ""; }, () => drawChat(), () => toast(T("chNoPlay")));
   const b = e.target.closest("[data-m]"); if(!b || !isMgr) return;
   if(!e.target.closest("[data-del]")){ chSel = chSel === b.dataset.m ? "" : b.dataset.m; drawChat(); return; }
-  if(await ask(T("chDelAsk"))) F.deleteDoc(F.doc(fs, "chat", b.dataset.m)).catch(fail);
+  if(await ask(T("chDelAsk"))){
+    const m = CHAT.find(x => x.id === b.dataset.m), w = F.writeBatch(fs);
+    w.delete(F.doc(fs, "chat", b.dataset.m)); if(m && m.voice) w.delete(F.doc(fs, "chatvoice", m.voice));
+    w.commit().catch(fail);
+  }
 };
 document.addEventListener("visibilitychange", () => { if(user) drawChat(); });
 let REPS = [], unsubR = null, repsBad = false, curRep = null, sent = null;
