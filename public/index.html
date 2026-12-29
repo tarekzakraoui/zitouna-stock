@@ -2205,7 +2205,7 @@ function chDay(ms){
 function drawChat(down){
   if(curView === "chat" && user && CHAT.length && document.visibilityState !== "hidden") ls.set(chKey(), String(Math.max(+ls.get(chKey()) || 0, ...CHAT.map(m => m.sv))));
   const n = chUnread();
-  $$(".chn").forEach(el => { el.hidden = !n; el.textContent = n > 99 ? "99+" : n; });
+  $$(".chn:not(.apn)").forEach(el => { el.hidden = !n; el.textContent = n > 99 ? "99+" : n; });
   if(curView !== "chat") return;
   const L = $("#chList"), low = L.scrollHeight - L.scrollTop - L.clientHeight < 80;
   let day = "";
