@@ -85,6 +85,9 @@ label.f i{color:var(--red);font-style:normal}
 .gear{position:relative}.chn{position:absolute;top:-4px;inset-inline-end:-4px;min-width:24px;height:24px;border-radius:12px;background:#c21d12;color:#fff;font:700 14px/24px system-ui;text-align:center;padding:0 6px;font-style:normal}.chn.in{position:static;align-self:center}
 #v-chat:not([hidden]){display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0}
 .chlist{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.aph{margin:0 0 14px;color:var(--mut)}.apc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.aptop{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}.aptop .ph{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-size:32px}
+.apc b{font-size:19px;overflow-wrap:anywhere}.apc p{margin:3px 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}.apc p strong{color:var(--ink);font-size:18px}.apw{color:#c21d12!important;font-weight:700}.apb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.apb .go{grid-column:1/-1;margin:0}.apb .no{color:#c21d12}
+.wtag{display:inline-block;background:#ffe9a8;color:#5c3b00;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-inline-start:6px;vertical-align:middle;white-space:nowrap}
 .chday,.chm{flex:none}.chday{align-self:center;font-size:13px;color:var(--mut);background:var(--soft);border-radius:12px;padding:4px 12px;margin:8px 0 2px}
 .chm{align-self:flex-start;max-width:84%;background:var(--card);border:1px solid var(--line);border-radius:16px;border-end-start-radius:4px;padding:9px 13px;min-height:0;text-align:start;font-weight:400;overflow-wrap:anywhere}
 .chm b{display:block;font-size:14px;color:#7a3e9d;margin-bottom:2px}.chm p{margin:0;font-size:17px;line-height:1.4;white-space:pre-wrap;color:var(--ink)}.chm small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;text-align:end}
@@ -162,9 +165,11 @@ label.f i{color:var(--red);font-style:normal}
 .btn-b{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
 .btn-t{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
 .btns .full{grid-column:1/-1}
-.mrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;width:100%;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
-.mrow b{display:block;font-size:18px}.mrow small{display:block;color:var(--mut);font-size:14px;font-weight:400}
-.mic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
+.mrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;width:100%;min-height:82px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(24,33,15,.06);transition:border-color .12s,transform .12s}
+.mrow:active{transform:scale(.985);border-color:var(--g)}@media(hover:hover){.mrow:hover{border-color:var(--g)}}
+.mrt{display:flex;align-items:center;gap:8px}.mgh{font-size:15px;font-weight:700;color:var(--mut);margin:4px 4px 8px}.mgg{display:grid;gap:10px;margin-bottom:20px}@media(min-width:700px){.mgg{grid-template-columns:1fr 1fr}}
+.mrow b{display:block;font-size:18px;line-height:1.25}.mrow small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+.mic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
 .chev{color:var(--mut)}[dir=rtl] .chev{transform:scaleX(-1)}
 .srow{display:grid;grid-template-columns:minmax(0,1fr) 92px 34px 44px;gap:8px;align-items:center;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
 .srow b{display:block;overflow-wrap:anywhere}.srow small{display:block;color:var(--mut);font-size:13px}
@@ -363,7 +368,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <svg class="logo" width="84" height="74" aria-hidden="true"><use href="#logo"/></svg>
     <div class="brand"><h1>Zitouna<br>Market</h1><em data-t="appSub">Gestion de Stock</em></div>
     <button class="gear chbtn" data-go="chat" data-ta="hChat" aria-label="Messages"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.700h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><i class="chn" hidden></i></button>
-    <button class="gear mo" hidden data-go="menu" data-ta="hMenu" aria-label="Menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
+    <button class="gear mo" hidden data-go="menu" data-ta="hMenu" aria-label="Menu"><i class="chn apn" hidden></i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
     <button class="gear" id="gearBtn" data-go="setup" data-ta="hSet" aria-label="Réglages"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
   </div>
   <div class="status" role="status"><span class="dot" id="dot"></span><span id="status"></span></div>
@@ -382,7 +387,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.14</span>
+    <span>v2.15</span>
   </div>
 </main>
 
@@ -529,11 +534,16 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 <main class="view" id="v-menu" hidden>
   <div class="bar"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hMenu">Menu</h2></div>
   <div class="pad">
+    <h3 class="mgh" data-t="mgStock"></h3><div class="mgg">
+    <button class="mrow" data-go="approve"><span class="mic" style="background:#2e8b2e"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v5M4 7.500l8 4.500 8-4.500M12 3L4 7.500v9l7 4M12 12v4"/><path d="M14 18.500l2.500 2.500 5-5.500"/></svg></span><span><b data-t="hAppr"></b><small data-t="mApprS"></small></span><span class="mrt"><i class="chn in apn" hidden></i><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
     <button class="mrow" data-go="value"><span class="mic" style="background:#2c6b1d"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-7M12 21V9M18 21V4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b data-t="hVal"></b><small data-t="mValS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mrow" data-go="shop"><span class="mic" style="background:#1f6f8b"><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 16h30l-3 26H12z"/><path d="M17 20v-6a7 7 0 0 1 14 0v6"/></svg></span><span><b data-t="mShop"></b><small data-t="mShopS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mrow" data-go="labels"><span class="mic" style="background:#b8451f"><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h38v24H5z"/><path d="M12 20h10M12 28h6M29 20v8M34 20v8M38 20v8" stroke-width="3"/></svg></span><span><b data-t="mLab"></b><small data-t="mLabS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="mrow" data-go="chat"><span class="mic" style="background:#7a3e9d;color:#fff"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.700h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b data-t="hChat"></b><small data-t="mChatS"></small></span><i class="chn in" hidden></i></button>
+    </div>
+    <h3 class="mgh" data-t="mgTeam"></h3><div class="mgg">
+    <button class="mrow" data-go="chat"><span class="mic" style="background:#7a3e9d;color:#fff"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.700h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b data-t="hChat"></b><small data-t="mChatS"></small></span><span class="mrt"><i class="chn in" hidden></i><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
     <button class="mrow" data-go="setup"><span class="mic" style="background:#4b5a3c"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span><span><b data-t="hSet"></b><small data-t="mSetS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
 </main>
 
@@ -541,6 +551,12 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 <main class="view" id="v-labels" hidden></main>
 <main class="view" id="v-labeledit" hidden></main>
 <main class="view" id="v-labelprint" hidden></main>
+
+<!-- Products added by staff, waiting for the owner -->
+<main class="view" id="v-approve" hidden>
+  <div class="bar" style="background:#2e8b2e"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hAppr"></h2></div>
+  <div class="pad"><p class="aph" data-t="apHelp"></p><div id="apList"></div></div>
+</main>
 
 <!-- Messages between the owner and the shop's team -->
 <main class="view" id="v-chat" hidden>
@@ -744,7 +760,7 @@ const worth = (p, n, price) => p.w ? n * (price || 0) / 1000 : n * (price || 0);
 const per = p => p && p.w ? " / " + T("ukg") : "";
 const priceTxt = p => money(p.price) + per(p);
 const lowOf = p => p.w ? 1000 : LOW;   // low stock: 5 pieces or 1 kg, as on the till
-const isLow = p => (p.stock || 0) <= lowOf(p);
+const isLow = p => !p.wait && (p.stock || 0) <= lowOf(p);
 const latin = v => String(v ?? "").trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[,٫]/, ".");
 let wu = ls.get("zs_unit") === "g" ? "g" : "kg";   // unit used for typing weights on this device
 // Reads a quantity box: pieces, or grams whatever unit was typed. NaN when it isn't a number
@@ -1091,7 +1107,7 @@ Object.assign(TX.en, {evVoid: "Sale cancelled +{q} · stock {a} → {b}"});
 Object.assign(TX.fr, {evSale: "Vendu à la caisse −{q} · stock {a} → {b}"});
 Object.assign(TX.ar, {evSale: "بيع في الصندوق −{q} · المخزون {a} ← {b}"});
 Object.assign(TX.en, {evSale: "Sold at the till −{q} · stock {a} → {b}"});
-const EV_IC = {sale: "🛒", void: "↩️", add: "🆕", edit: "✏️", in: "📦", out: "➖", count: "📋", count1: "📋", countClear: "🧹", apply: "✅", import: "📥", delete: "🗑️"};
+const EV_IC = {ok: "👍", sale: "🛒", void: "↩️", add: "🆕", edit: "✏️", in: "📦", out: "➖", count: "📋", count1: "📋", countClear: "🧹", apply: "✅", import: "📥", delete: "🗑️"};
 function evText(e){
   switch(e.type){
     case "add": return T("evAdd", {n: fmtQ(e, e.stock)});
@@ -1100,6 +1116,7 @@ function evText(e){
     case "out": return T("evOut", {q: fmtQ(e, e.qty), a: fmtQ(e, e.from), b: fmtQ(e, e.to)});
     case "sale": return T("evSale", {q: fmtQ(e, e.qty), a: fmtQ(e, e.from), b: fmtQ(e, e.to)});
     case "void": return T("evVoid", {q: fmtQ(e, e.qty), a: fmtQ(e, e.from), b: fmtQ(e, e.to)});
+    case "ok": return T("evOk");
     case "count": return T("evCount", {q: fmtQ(e, e.qty), s: fmtQ(e, e.sys)});
     case "count1": return T("evCount1", {q: e.qty});
     case "countClear": return T("evCountClr");
@@ -1157,7 +1174,7 @@ function applyRole(){
   $("#gearBtn").hidden = isMgr;   // managers find the settings in the menu
   watchReps(); watchDels(); drawChat();
   if(curView === "add") openAddRole();
-  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "menu", "shopnew", "value", "labels", "labeledit"].includes(curView)) go("home");
+  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "menu", "approve", "shopnew", "value", "labels", "labeledit"].includes(curView)) go("home");
   setStatus();
   // A manager's own device doesn't need the PIN screen
   if(isMgr && curView === "lock") show(location.hash.slice(1) || "home");
@@ -1192,7 +1209,7 @@ $("#outBtn").onclick = async () => {
 };
 
 // ---------- Screens ----------
-const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "shop", "shopnew", "shoplist", "value", "setup", "chat", "labels", "labeledit", "labelprint"];
+const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "shop", "shopnew", "shoplist", "value", "setup", "chat", "approve", "labels", "labeledit", "labelprint"];
 let curView = "home", sel = null, editCode = null, newCode = "";
 function go(v){ const h = v === "home" ? "" : v; if(location.hash.slice(1) === h) show(v); else location.hash = h; }
 function show(v){
@@ -1202,7 +1219,7 @@ function show(v){
   if(v === "labels" && !isMgr) v = "labelprint";   // the shop's phones can only print labels
   // Only the owner changes stock
   if(v === "deliveries" && !isMgr) v = "delivery";   // staff only fill in deliveries, the list is for the manager
-  if(["update", "reports", "report", "dreport", "menu", "shopnew", "value", "labels", "labeledit"].includes(v) && !isMgr) v = "home";
+  if(["update", "reports", "report", "dreport", "menu", "approve", "shopnew", "value", "labels", "labeledit"].includes(v) && !isMgr) v = "home";
   if(v === "dreport" && !curDel) v = "deliveries";
   if(v === "shoplist" && !curShop) v = "shop";
   if(v !== "add" && v !== "delivery") backTo = "";
@@ -1269,7 +1286,7 @@ const gapTxt = k => [k.units || !k.grams ? sgn(k.units) || "0" : "", k.grams ? s
 const inFam = (p, f) => !f || catOf(p).id === f;
 const match = (p, q) => !q || [p.code, p.fr, p.ar, p.en].some(x => String(x || "").toLowerCase().includes(q));
 function item(p, right, note){
-  return `<button class="pitem" data-c="${esc(p.code)}">${imgTag(p)}<span><b>${esc(pname(p))}</b><small>${esc(p.code)} · ${esc(priceTxt(p))} · ${esc(catOf(p).ic)}</small>${note ? `<small class="note">📝 ${esc(note)}</small>` : ""}</span>${right}</button>`;
+  return `<button class="pitem" data-c="${esc(p.code)}">${imgTag(p)}<span><b>${esc(pname(p))}${p.wait ? `<span class="wtag">${esc(T("waitTag"))}</span>` : ""}</b><small>${esc(p.code)} · ${esc(priceTxt(p))} · ${esc(catOf(p).ic)}</small>${note ? `<small class="note">📝 ${esc(note)}</small>` : ""}</span>${right}</button>`;
 }
 const stockCell = p => `<span class="st ${isLow(p) ? "low" : ""}">${esc(fmtQ(p, p.stock))}<small>${esc(T("cur"))}</small></span>`;
 let lf = "all", cf = "todo";
@@ -1277,6 +1294,7 @@ function render(){
   if(!user) return;
   const t = totals(), all = list(), k = counts();
   if(curView === "value") drawValue();
+  drawWait();
   if(LB) LB.refresh(curView);
   $("#countSub").textContent = all.length ? T("countSub", {a: k.c.length, b: all.length}) : "";
 
@@ -1584,9 +1602,9 @@ $("#addForm").onsubmit = e => {
   if(!code) return err("errCode");
   if(P[code]) return err("errDup");
   if(!(st >= 0)) return err("errQty");
-  put({code, ...base, ...(aW ? {w: true} : {}), stock: st, counted: null, addedBy: whoName(), addedAt: Date.now()});
+  put({code, ...base, ...(aW ? {w: true} : {}), stock: st, counted: null, addedBy: whoName(), addedAt: Date.now(), ...(isMgr ? {} : {wait: true})});
   logEv(code, "add", {stock: st});
-  toast(T("added"));
+  toast(T(isMgr ? "added" : "addedW"));
   sel = code;
   newCode = "";
   if(backTo === "delivery"){ dWant = code; location.replace("#delivery"); return; }
@@ -2128,6 +2146,36 @@ $("#dBig img").onclick = e => e.target.classList.toggle("zoom");
 // A report is a picture of the count at that moment: later changes to the stock don't alter it.
 const TRI = `<svg class="tri" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 2 31 28H1z" fill="#d32f1f" stroke="#d32f1f" stroke-width="2" stroke-linejoin="round"/><path d="M16 11v8M16 23.5v.3" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>`;
 const TICK = `<svg class="tri" viewBox="0 0 32 30" aria-hidden="true"><circle cx="16" cy="15" r="13" fill="#3f8f2c"/><path d="M10 15.5l4.5 4.5 8-9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// ---------- New products from the staff ----------
+// A product added on the shop account is marked "wait": it can be counted, delivered and corrected at once, but the till does not
+// sell it until the owner approves it here. Products added by the owner, and all older ones, have no such mark.
+Object.assign(TX.fr, {hAppr:"Nouveaux produits à approuver", mApprS:"Ajoutés par l'équipe", apHelp:"La caisse ne les vend pas tant que vous ne les avez pas approuvés.", apNone:"Rien à approuver. ✓", apBy:"Ajouté par {n}, le {t}", apOk:"Approuver", apEdit:"Modifier", apNo:"Refuser", apNoAsk:"Refuser et supprimer {x} ?", apDone:"{x} est approuvé", apGone:"{x} est supprimé", apCost:"Pas de prix d'achat", apZero:"Pas de prix de vente", apPrice:"Prix de vente", waitTag:"À approuver", addedW:"Produit envoyé au responsable pour accord", evOk:"Approuvé par le responsable", mgStock:"Stock", mgTeam:"Équipe et réglages"});
+Object.assign(TX.ar, {hAppr:"منتجات جديدة للموافقة", mApprS:"أضافها الفريق", apHelp:"لا يبيعها الصندوق قبل موافقتك.", apNone:"لا شيء للموافقة. ✓", apBy:"أضافه {n} يوم {t}", apOk:"موافقة", apEdit:"تعديل", apNo:"رفض", apNoAsk:"رفض وحذف {x}؟", apDone:"تمت الموافقة على {x}", apGone:"تم حذف {x}", apCost:"لا يوجد سعر شراء", apZero:"لا يوجد سعر بيع", apPrice:"سعر البيع", waitTag:"في انتظار الموافقة", addedW:"أُرسل المنتج إلى المسؤول للموافقة", evOk:"وافق عليه المسؤول", mgStock:"المخزون", mgTeam:"الفريق والإعدادات"});
+Object.assign(TX.en, {hAppr:"New products to approve", mApprS:"Added by the team", apHelp:"The till does not sell them until you approve them.", apNone:"Nothing to approve. ✓", apBy:"Added by {n}, {t}", apOk:"Approve", apEdit:"Edit", apNo:"Refuse", apNoAsk:"Refuse and delete {x}?", apDone:"{x} is approved", apGone:"{x} is deleted", apCost:"No cost price", apZero:"No selling price", apPrice:"Selling price", waitTag:"To approve", addedW:"Product sent to the manager to approve", evOk:"Approved by the manager", mgStock:"Stock", mgTeam:"Team and settings"});
+function drawWait(){
+  const w = isMgr ? Object.values(P).filter(p => p.wait).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)) : [];
+  $$(".apn").forEach(el => { el.hidden = !w.length; el.textContent = w.length > 99 ? "99+" : w.length; });
+  if(curView !== "approve") return;
+  $("#apList").innerHTML = w.map(p => `<div class="apc" data-c="${esc(p.code)}"><div class="aptop">${safeImg(p.img) ? `<img class="ph" src="${p.img}" alt="">` : `<span class="ph">${esc(p.ic || catOf(p).ic || "📦")}</span>`}<div><b>${esc(p.fr || p.code)}</b>${p.ar ? `<p dir="rtl" style="text-align:start">${esc(p.ar)}</p>` : ""}<p>${esc(p.code)} · ${esc(catName(catOf(p)))}</p>
+    ${p.price > 0 ? `<p>${esc(T("apPrice"))} : <strong>${esc(money(p.price))}${p.w ? " / kg" : ""}</strong></p>` : `<p class="apw">⚠ ${esc(T("apZero"))}</p>`}${p.cost > 0 ? "" : `<p>${esc(T("apCost"))}</p>`}<p>${esc(T("apBy", {n: p.addedBy || "?", t: when(p.addedAt)}))}</p></div></div>
+    <div class="apb"><button type="button" class="go" data-a="ok">✓ ${esc(T("apOk"))}</button><button type="button" data-a="edit">${esc(T("apEdit"))}</button><button type="button" class="no" data-a="no">${esc(T("apNo"))}</button></div></div>`).join("") || `<div class="empty">${esc(T("apNone"))}</div>`;
+}
+$("#apList").onclick = async e => {
+  const b = e.target.closest("[data-a]"), c = b && b.closest("[data-c]").dataset.c, p = c && P[c];
+  if(!p || !isMgr) return;
+  if(b.dataset.a === "edit"){ editCode = c; newCode = ""; go("add"); return; }
+  if(b.dataset.a === "no"){
+    if(!(await ask(T("apNoAsk", {x: pname(p)}))) || !P[c]) return;
+    logEv(c, "delete", {stock: p.stock || 0}); del(c); toast(T("apGone", {x: pname(p)})); return;
+  }
+  if(!(p.price > 0)){ toast(T("apZero")); editCode = c; go("add"); return; }
+  const at = Date.now(), upd = {wait: false, okBy: whoName(), okAt: at, changedAt: at, changedBy: whoName()};
+  P[c] = {...p, ...upd};
+  F.updateDoc(pref(c), upd).catch(fail);
+  logEv(c, "ok", {});
+  toast(T("apDone", {x: pname(p)})); render();
+};
+
 // ---------- Messages between the owner and the team ----------
 // One conversation for everyone, in "chat": added, never changed; only the owner can delete one. Written offline, a message
 // waits on the phone and leaves with the internet. The name is the person who unlocked the shop's phone with their PIN.

@@ -35,7 +35,7 @@ service cloud.firestore {
             && !request.resource.data.keys().hasAny(['lastMove', 'lastCheck']));
       allow update: if isManager()
         || (isStaff() && !request.resource.data.diff(resource.data).affectedKeys()
-            .hasAny(['stock', 'w', 'lastMove', 'lastCheck', 'addedAt', 'addedBy', 'lastSale']))
+            .hasAny(['stock', 'w', 'lastMove', 'lastCheck', 'addedAt', 'addedBy', 'lastSale', 'wait', 'okBy', 'okAt']))
         || (isStaff() && soldAtTill(id));
       allow delete: if isManager();
 
@@ -57,7 +57,7 @@ service cloud.firestore {
           && request.resource.data.server == request.time
           && request.resource.data.at is number
           && request.resource.data.by is string
-          && (isManager() || !(request.resource.data.type in ['in', 'out', 'apply', 'import', 'delete', 'void']))
+          && (isManager() || !(request.resource.data.type in ['in', 'out', 'apply', 'import', 'delete', 'void', 'ok']))
           && (request.resource.data.type != 'sale'
               || (exists(/databases/$(database)/documents/sales/$(request.resource.data.sale))
                   && !exists(/databases/$(database)/documents/voids/$(request.resource.data.sale))));
