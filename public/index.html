@@ -85,6 +85,8 @@ label.f i{color:var(--red);font-style:normal}
 .gear{position:relative}.chn{position:absolute;top:-4px;inset-inline-end:-4px;min-width:24px;height:24px;border-radius:12px;background:#c21d12;color:#fff;font:700 14px/24px system-ui;text-align:center;padding:0 6px;font-style:normal}.chn.in{position:static;align-self:center}
 #v-chat:not([hidden]){display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0}
 .chlist{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.frs{font-weight:700;color:var(--mut);margin:0 0 8px}.frc{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;min-height:56px;cursor:pointer}.frc input{width:26px;height:26px;min-height:0;flex:none;accent-color:#b3261e}.frc span{flex:1;min-width:0}.frc b{display:block;font-size:17px}.frc small{color:var(--mut);font-size:14px}.frc strong{font-size:18px}
+.frw{background:#fff3cd;color:#5c3b00;border-radius:12px;padding:12px 14px;margin:12px 0;line-height:1.45}.frok{background:#e3f4df;color:#17501a;border-radius:12px;padding:14px;font-weight:700;margin:0 0 14px}.frb{width:100%;margin-top:10px;min-height:54px}.frr{background:#b3261e;color:#fff;border:0;font-weight:700}.frr:disabled{opacity:.45}#frIn{font-size:24px;text-align:center;letter-spacing:3px;margin-top:8px}
 .aph{margin:0 0 14px;color:var(--mut)}.apc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.aptop{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}.aptop .ph{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-size:32px}
 .apc b{font-size:19px;overflow-wrap:anywhere}.apc p{margin:3px 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}.apc p strong{color:var(--ink);font-size:18px}.apw{color:#c21d12!important;font-weight:700}.apb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.apb .go{grid-column:1/-1;margin:0}.apb .no{color:#c21d12}
 .wtag{display:inline-block;background:#ffe9a8;color:#5c3b00;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-inline-start:6px;vertical-align:middle;white-space:nowrap}
@@ -387,7 +389,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.15</span>
+    <span>v2.16</span>
   </div>
 </main>
 
@@ -543,6 +545,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <h3 class="mgh" data-t="mgTeam"></h3><div class="mgg">
     <button class="mrow" data-go="chat"><span class="mic" style="background:#7a3e9d;color:#fff"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.700h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b data-t="hChat"></b><small data-t="mChatS"></small></span><span class="mrt"><i class="chn in" hidden></i><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
     <button class="mrow" data-go="setup"><span class="mic" style="background:#4b5a3c"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span><span><b data-t="hSet"></b><small data-t="mSetS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="mrow" id="frRow" data-go="fresh"><span class="mic" style="background:#b3261e"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l-8.500 8.500M9 11l4 4M10.500 9.500l4 4-4 6.500H4l2-6.500z"/><path d="M8 20l1.500-3"/></svg></span><span><b data-t="hFresh"></b><small data-t="mFreshS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 </main>
@@ -556,6 +559,12 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 <main class="view" id="v-approve" hidden>
   <div class="bar" style="background:#2e8b2e"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hAppr"></h2></div>
   <div class="pad"><p class="aph" data-t="apHelp"></p><div id="apList"></div></div>
+</main>
+
+<!-- Fresh start: clears the test data before the shop opens -->
+<main class="view" id="v-fresh" hidden>
+  <div class="bar" style="background:#b3261e"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hFresh"></h2></div>
+  <div class="pad" id="frBody"></div>
 </main>
 
 <!-- Messages between the owner and the shop's team -->
@@ -1016,6 +1025,7 @@ function startData(){
     setStatus();
   }, () => {});
   watchShops(); watchChat();
+  unsubL = F.onSnapshot(F.doc(fs, "settings", "live"), d => { shopLive = d.exists(); $("#frRow").hidden = shopLive; if(shopLive && curView === "fresh") drawFresh(); }, () => {});
   unsubM = F.onSnapshot(F.doc(fs, "settings", "deliveries"), d => { dMust = d.exists() && !!d.data().photo; $("#dMust").checked = dMust; dPhotoText(); }, () => {});
   unsubF = F.onSnapshot(F.doc(fs, "settings", "families"), d => {
     const c = d.exists() ? cleanCats(d.data().list) : null;
@@ -1050,6 +1060,7 @@ function stopData(){
   watchReps(); watchDels(); sent = null; sentMsg(""); dMust = false;
   if(unsubS){ unsubS(); unsubS = null; } SHOPS = []; curShop = null; shopSel = null;
   if(unsubM){ unsubM(); unsubM = null; }
+  if(unsubL){ unsubL(); unsubL = null; }
 }
 // Name saved with each change: the person who unlocked the device, or the manager's own name
 const whoName = () => actor ? actor.name : (isMgr ? (ls.get("zs_who") || (user && user.email ? user.email.split("@")[0] : "")) : "");
@@ -1174,7 +1185,7 @@ function applyRole(){
   $("#gearBtn").hidden = isMgr;   // managers find the settings in the menu
   watchReps(); watchDels(); drawChat();
   if(curView === "add") openAddRole();
-  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "menu", "approve", "shopnew", "value", "labels", "labeledit"].includes(curView)) go("home");
+  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "menu", "approve", "fresh", "shopnew", "value", "labels", "labeledit"].includes(curView)) go("home");
   setStatus();
   // A manager's own device doesn't need the PIN screen
   if(isMgr && curView === "lock") show(location.hash.slice(1) || "home");
@@ -1209,7 +1220,7 @@ $("#outBtn").onclick = async () => {
 };
 
 // ---------- Screens ----------
-const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "shop", "shopnew", "shoplist", "value", "setup", "chat", "approve", "labels", "labeledit", "labelprint"];
+const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "shop", "shopnew", "shoplist", "value", "setup", "chat", "approve", "fresh", "labels", "labeledit", "labelprint"];
 let curView = "home", sel = null, editCode = null, newCode = "";
 function go(v){ const h = v === "home" ? "" : v; if(location.hash.slice(1) === h) show(v); else location.hash = h; }
 function show(v){
@@ -1219,7 +1230,7 @@ function show(v){
   if(v === "labels" && !isMgr) v = "labelprint";   // the shop's phones can only print labels
   // Only the owner changes stock
   if(v === "deliveries" && !isMgr) v = "delivery";   // staff only fill in deliveries, the list is for the manager
-  if(["update", "reports", "report", "dreport", "menu", "approve", "shopnew", "value", "labels", "labeledit"].includes(v) && !isMgr) v = "home";
+  if(["update", "reports", "report", "dreport", "menu", "approve", "fresh", "shopnew", "value", "labels", "labeledit"].includes(v) && !isMgr) v = "home";
   if(v === "dreport" && !curDel) v = "deliveries";
   if(v === "shoplist" && !curShop) v = "shop";
   if(v !== "add" && v !== "delivery") backTo = "";
@@ -1235,6 +1246,7 @@ function show(v){
   if(v === "shopnew") openShopNew();
   if(v.startsWith("label")) openLabels();
   if(v === "scan"){ $("#scanRes").hidden = true; if(fine) $("#v-scan .codeIn").focus(); }
+  if(v === "fresh"){ fr = {step: 1, on: fr.on, D: null, msg: fr.msg}; drawFresh(); fr.msg = ""; }
   if(v === "chat"){ $("#toast").classList.remove("on"); drawChat(true); if(fine) $("#chIn").focus(); }
   if(v === "count" && fine) $("#v-count .codeIn").focus();
   setStatus();
@@ -2146,6 +2158,97 @@ $("#dBig img").onclick = e => e.target.classList.toggle("zoom");
 // A report is a picture of the count at that moment: later changes to the stock don't alter it.
 const TRI = `<svg class="tri" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 2 31 28H1z" fill="#d32f1f" stroke="#d32f1f" stroke-width="2" stroke-linejoin="round"/><path d="M16 11v8M16 23.5v.3" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>`;
 const TICK = `<svg class="tri" viewBox="0 0 32 30" aria-hidden="true"><circle cx="16" cy="15" r="13" fill="#3f8f2c"/><path d="M10 15.5l4.5 4.5 8-9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// ---------- Fresh start ----------
+// Before the shop opens: the owner chooses what to clear, takes a copy, then types a word. "Open the shop" writes settings/live:
+// from then on this page and the Firebase rules refuse any clearing, for ever. Names, PINs, families, deals and settings are never touched.
+// "settings/wipe" tells the tills which of their own lists to empty.
+Object.assign(TX.fr, {hFresh:"Nouveau départ", mFreshS:"Effacer les tests, ouvrir le magasin", frStep:"Étape {n} sur 3", frIntro:"Choisissez ce qu'il faut effacer. L'équipe, les codes, les familles et les promotions restent.", frNext:"Continuer", frNone:"Cochez au moins une ligne.", frLoad:"Lecture des données…", frRev:"Voici ce qui sera effacé :", frCopy:"1. Enregistrer une copie", frCopied:"✓ Copie enregistrée", frCopyH:"Gardez ce fichier : c'est la seule façon de revoir ces données.", frEmpty:"Il n'y a rien à effacer ici.", frWarn:"C'est définitif, sur tous les téléphones et sur la caisse.", frType:"Pour confirmer, tapez le mot {w}", frWord:"EFFACER", frGo:"Effacer pour de bon", frBad:"Ce n'est pas le bon mot.", frRun:"Effacement… {a} sur {b}. Ne fermez pas l'application.", frDone:"C'est propre. {n} éléments effacés.", frStop:"Arrêté en route : {n} effacés. Recommencez pour finir.", frNet:"Il faut internet pour cela.", frRules:"Refusé par Firebase : publiez les nouvelles règles (version 2.16).", frStockN:"Le stock ne change que si vous cochez « Stock à zéro ».",
+  fr_sales:"Ventes de la caisse", fr_customers:"Clients, points et dettes", fr_deliveries:"Livraisons et photos de factures", fr_reports:"Rapports de comptage", fr_shopping:"Listes d'achats", fr_chat:"Messages", fr_history:"Historique des produits", fr_labels:"Étiquettes", fr_stock:"Stock à zéro", fr_products:"Tous les produits", frh_stock:"Les produits restent, leurs quantités passent à 0", frh_products:"Noms, prix, photos : tout sera à refaire",
+  frOpenT:"Tout est prêt ?", frOpenH:"Le jour de l'ouverture, appuyez ici. Plus personne ne pourra effacer, même pas vous.", frOpen:"Ouvrir le magasin", frOpenAsk:"Ouvrir le magasin pour de bon ? Le bouton « Effacer » disparaîtra pour toujours.", frLive:"Le magasin est ouvert. L'effacement est bloqué pour toujours."});
+Object.assign(TX.ar, {hFresh:"بداية جديدة", mFreshS:"مسح التجارب وافتتاح المتجر", frStep:"الخطوة {n} من 3", frIntro:"اختر ما تريد مسحه. يبقى الفريق والرموز والعائلات والعروض.", frNext:"متابعة", frNone:"اختر سطرًا واحدًا على الأقل.", frLoad:"قراءة البيانات…", frRev:"هذا ما سيُمسح:", frCopy:"1. حفظ نسخة", frCopied:"✓ تم حفظ النسخة", frCopyH:"احتفظ بهذا الملف: هو الطريقة الوحيدة لرؤية هذه البيانات من جديد.", frEmpty:"لا يوجد شيء لمسحه هنا.", frWarn:"هذا نهائي، على كل الهواتف وعلى الصندوق.", frType:"للتأكيد، اكتب كلمة {w}", frWord:"مسح", frGo:"مسح نهائي", frBad:"الكلمة غير صحيحة.", frRun:"جارٍ المسح… {a} من {b}. لا تغلق التطبيق.", frDone:"أصبح نظيفًا. مُسح {n} عنصرًا.", frStop:"توقف في الطريق: مُسح {n}. أعد المحاولة للإكمال.", frNet:"يلزم الإنترنت لهذا.", frRules:"رفضها Firebase: انشر القواعد الجديدة (الإصدار 2.16).", frStockN:"لا يتغير المخزون إلا إذا اخترت «المخزون إلى الصفر».",
+  fr_sales:"مبيعات الصندوق", fr_customers:"الزبائن والنقاط والديون", fr_deliveries:"التوريدات وصور الفواتير", fr_reports:"تقارير الجرد", fr_shopping:"قوائم الشراء", fr_chat:"الرسائل", fr_history:"سجل المنتجات", fr_labels:"الملصقات", fr_stock:"المخزون إلى الصفر", fr_products:"كل المنتجات", frh_stock:"تبقى المنتجات وتصبح كمياتها 0", frh_products:"الأسماء والأسعار والصور: يجب إعادتها كلها",
+  frOpenT:"كل شيء جاهز؟", frOpenH:"يوم الافتتاح، اضغط هنا. لن يستطيع أحد المسح بعدها، حتى أنت.", frOpen:"افتتاح المتجر", frOpenAsk:"افتتاح المتجر نهائيًا؟ سيختفي زر المسح إلى الأبد.", frLive:"المتجر مفتوح. المسح موقوف إلى الأبد."});
+Object.assign(TX.en, {hFresh:"Fresh start", mFreshS:"Clear the tests, open the shop", frStep:"Step {n} of 3", frIntro:"Choose what to clear. The team, their codes, the families and the deals stay.", frNext:"Continue", frNone:"Tick at least one line.", frLoad:"Reading the data…", frRev:"This is what will be cleared:", frCopy:"1. Save a copy", frCopied:"✓ Copy saved", frCopyH:"Keep this file: it is the only way to see this data again.", frEmpty:"There is nothing to clear here.", frWarn:"This is final, on every phone and on the till.", frType:"To confirm, type the word {w}", frWord:"DELETE", frGo:"Clear for good", frBad:"That is not the right word.", frRun:"Clearing… {a} of {b}. Don't close the app.", frDone:"All clean. {n} items cleared.", frStop:"Stopped on the way: {n} cleared. Start again to finish.", frNet:"This needs the internet.", frRules:"Refused by Firebase: publish the new rules (version 2.16).", frStockN:"The stock only changes if you tick “Stock to zero”.",
+  fr_sales:"Sales from the till", fr_customers:"Customers, points and debts", fr_deliveries:"Deliveries and invoice photos", fr_reports:"Count reports", fr_shopping:"Shopping lists", fr_chat:"Messages", fr_history:"Product history", fr_labels:"Shelf labels", fr_stock:"Stock to zero", fr_products:"All the products", frh_stock:"The products stay, their quantities become 0", frh_products:"Names, prices, photos: all to do again",
+  frOpenT:"All ready?", frOpenH:"On opening day, tap here. After that nobody can clear anything, not even you.", frOpen:"Open the shop", frOpenAsk:"Open the shop for good? The clearing button will disappear for ever.", frLive:"The shop is open. Clearing is blocked for ever."});
+const FRK = {sales: ["sales", "voids"], customers: ["customers"], deliveries: ["deliveries", "invoices"], reports: ["reports"], shopping: ["shopping"], chat: ["chat"], history: [], labels: ["labels"], stock: [], products: ["products", "costs"]};
+let shopLive = false, unsubL = null, fr = {step: 1, on: {sales: 1, customers: 1, deliveries: 1, reports: 1, shopping: 1, chat: 1, history: 1}, D: null, msg: ""};
+const frCount = (k, D) => k === "stock" ? D.stock.length : k === "history" ? D.history.length : FRK[k].filter(c => c !== "costs" && c !== "invoices" && c !== "voids").reduce((a, c) => a + D[c].length, 0);
+function drawFresh(){
+  const B = $("#frBody");
+  if(shopLive){ B.innerHTML = `<p class="frok">✓ ${esc(T("frLive"))}</p>`; return; }
+  const st = `<p class="frs">${esc(T("frStep", {n: fr.step}))}</p>`, keys = Object.keys(FRK), W = T("frWord");
+  if(fr.step === 1) B.innerHTML = (fr.msg ? `<p class="frok">✓ ${esc(fr.msg)}</p>` : "") + st + `<p class="aph">${esc(T("frIntro"))}</p>` + keys.map(k => `<label class="frc"><input type="checkbox" data-k="${k}"${fr.on[k] ? " checked" : ""}><span><b>${esc(T("fr_" + k))}</b>${k === "stock" || k === "products" ? `<small>${esc(T("frh_" + k))}</small>` : ""}</span></label>`).join("")
+    + `<p class="aph" style="margin-top:12px">${esc(T("frStockN"))}</p><div class="err" id="frErr"></div><button type="button" class="go frb" data-f="next">${esc(T("frNext"))}</button>
+    <h3 class="mgh" style="margin-top:34px">${esc(T("frOpenT"))}</h3><p class="aph">${esc(T("frOpenH"))}</p><button type="button" class="btn-o frb" data-f="open">${esc(T("frOpen"))}</button>`;
+  else if(fr.step === 2){
+    const ks = keys.filter(k => fr.on[k]), n = ks.reduce((a, k) => a + frCount(k, fr.D), 0);
+    B.innerHTML = st + `<p class="aph">${esc(T("frRev"))}</p>` + ks.map(k => `<div class="frc" style="cursor:default"><span><b>${esc(T("fr_" + k))}</b></span><strong>${frCount(k, fr.D)}</strong></div>`).join("")
+      + (n ? `<button type="button" class="btn-o frb" data-f="copy">${esc(T(fr.copied ? "frCopied" : "frCopy"))}</button><p class="aph" style="margin-top:8px">${esc(T("frCopyH"))}</p><button type="button" class="go frb" data-f="word"${fr.copied ? "" : " disabled"}>${esc(T("frNext"))}</button>` : `<p class="frw">${esc(T("frEmpty"))}</p>`);
+  } else B.innerHTML = st + `<p class="frw">⚠ ${esc(T("frWarn"))}</p><label for="frIn">${esc(T("frType", {w: W}))}</label><input id="frIn" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="err" id="frErr"></div><button type="button" class="frb frr" data-f="go">${esc(T("frGo"))}</button>`;
+}
+const frAll = async c => (await (F.getDocsFromServer || F.getDocs)(typeof c === "string" ? F.collection(fs, c) : c)).docs;
+async function frRead(){
+  const D = {stock: [], history: []}, on = k => fr.on[k];
+  for(const k in FRK) if(on(k)) for(const c of FRK[k]) D[c] = await frAll(c);
+  const ps = on("stock") || on("history") || on("products") ? D.products || await frAll("products") : [];
+  if(on("stock") && !on("products")) D.stock = ps.filter(d => d.data().stock || d.data().counted != null);
+  if(on("history") || on("products")) for(let i = 0; i < ps.length; i += 8) (await Promise.all(ps.slice(i, i + 8).map(d => frAll(F.collection(fs, "products", d.id, "history"))))).forEach(l => D.history.push(...l));
+  return D;
+}
+async function frWipe(){
+  const D = fr.D, ops = [], what = Object.keys(FRK).filter(k => fr.on[k]);
+  let done = 0, stop = null;
+  D.history.forEach(d => ops.push(b => b.delete(d.ref)));
+  D.stock.forEach(d => ops.push(b => b.update(d.ref, {stock: 0, counted: null, countNote: "", countBy: "", countAt: 0, changedAt: Date.now(), changedBy: whoName()})));
+  what.forEach(k => FRK[k].forEach(c => D[c].forEach(d => ops.push(b => b.delete(d.ref)))));
+  try {
+    // First the signal, so a till stops sending what it still keeps of these
+    await F.setDoc(F.doc(fs, "settings", "wipe"), {at: Date.now(), what, by: whoName()});
+    for(let i = 0; i < ops.length; i += 10){
+      const b = F.writeBatch(fs), part = ops.slice(i, i + 10); part.forEach(f => f(b)); await b.commit(); done += part.length;
+      $("#frBody").innerHTML = `<p class="frw" role="status">${esc(T("frRun", {a: done, b: ops.length}))}</p>`;
+    }
+  } catch(e) { stop = e; }
+  fr = {step: 1, on: fr.on, D: null, msg: stop ? "" : T("frDone", {n: done})};
+  drawFresh(); fr.msg = "";
+  if(stop) $("#frErr").textContent = stop.code === "permission-denied" ? T("frRules") : T("frStop", {n: done});
+  window.scrollTo(0, 0);
+}
+$("#frBody").addEventListener("change", e => { const k = e.target.dataset.k; if(k) fr.on[k] = e.target.checked ? 1 : 0; });
+$("#frBody").addEventListener("click", async e => {
+  const b = e.target.closest("[data-f]"), a = b && b.dataset.f, bad = m => { $("#frErr").textContent = m; };
+  if(!a || !isMgr || shopLive || fr.busy) return;
+  if(a === "open"){
+    if(!(await ask(T("frOpenAsk")))) return;
+    if(!online) return bad(T("frNet"));
+    F.setDoc(F.doc(fs, "settings", "live"), {at: Date.now(), by: whoName()}).catch(() => { if($("#frErr")) bad(T("frRules")); }); return;
+  }
+  if(a === "next"){
+    if(!Object.values(fr.on).some(Boolean)) return bad(T("frNone"));
+    if(!online || pending) return bad(T("frNet"));
+    fr.busy = true; b.disabled = true; b.textContent = T("frLoad");
+    let D = null, no = null;
+    try { D = await frRead(); } catch(x) { no = x; }
+    fr.busy = false;
+    if(curView !== "fresh") return;
+    if(!D){ drawFresh(); return bad(T(no && no.code === "permission-denied" ? "frRules" : "frNet")); }
+    fr.D = D; fr.step = 2; fr.copied = false; drawFresh(); window.scrollTo(0, 0); return;
+  }
+  if(a === "copy"){
+    const out = {app: "Zitouna", saved: new Date().toISOString()};
+    for(const k in fr.D) if(fr.D[k].length) out[k] = fr.D[k].map(d => ({_path: d.ref.path, ...d.data()}));
+    if(await saveFile("zitouna_avant_nettoyage_" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(out, null, 1))){ fr.copied = true; drawFresh(); }
+    return;
+  }
+  if(a === "word"){ if(fr.copied){ fr.step = 3; drawFresh(); $("#frIn").focus(); } return; }
+  if(a === "go"){
+    if($("#frIn").value.trim().toUpperCase() !== T("frWord")) return bad(T("frBad"));
+    if(!online) return bad(T("frNet"));
+    fr.busy = true; b.disabled = true; await frWipe();
+  }
+});
+
 // ---------- New products from the staff ----------
 // A product added on the shop account is marked "wait": it can be counted, delivered and corrected at once, but the till does not
 // sell it until the owner approves it here. Products added by the owner, and all older ones, have no such mark.
@@ -2358,19 +2461,22 @@ function syncData(){
     stock, counted, notes, details: syncDetails(all)};
 }
 $("#copySync").onclick = () => copy(JSON.stringify(syncData()));
-$("#dlBtn").onclick = async () => {
-  const d = new Date(), stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  const name = "zitouna_stock_" + stamp + ".json";
-  const file = new File([JSON.stringify(syncData(), null, 1)], name, {type: "application/json"});
-  // Phones open the share sheet (WhatsApp, email…); computers download the file
+// Phones open the share sheet (WhatsApp, email, Files…); computers download the file. false = the person closed the sheet
+async function saveFile(name, text){
+  const file = new File([text], name, {type: "application/json"});
   if(navigator.canShare && navigator.canShare({files: [file]})){
-    try { await navigator.share({files: [file], title: name}); return; }
-    catch(e) { if(e && e.name === "AbortError") return; }
+    try { await navigator.share({files: [file], title: name}); return true; }
+    catch(e) { if(e && e.name === "AbortError") return false; }
   }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(file); a.download = name;
   document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  return true;
+}
+$("#dlBtn").onclick = () => {
+  const d = new Date(), stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  return saveFile("zitouna_stock_" + stamp + ".json", JSON.stringify(syncData(), null, 1));
 };
 async function importData(text){
   let d = null;

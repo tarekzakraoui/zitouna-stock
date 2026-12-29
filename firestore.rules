@@ -26,6 +26,11 @@ service cloud.firestore {
       return isManager() || (signedIn() && request.auth.token.email.lower() in staff());
     }
 
+    // Until the owner taps "Open the shop" (settings/live), a manager may clear the test data. Afterwards never again.
+    function testing() {
+      return !exists(/databases/$(database)/documents/settings/live);
+    }
+
     // Products: everyone on the team can see, add and edit them and count them,
     // but only managers (the owner) can change the stock or delete a product.
     match /products/{id} {
@@ -50,7 +55,7 @@ service cloud.firestore {
           && request.resource.data.stock == resource.data.stock - getAfter(entry).data.qty;
       }
 
-      // History of each product: added to, never changed or deleted, not even by managers
+      // History of each product: added to, never changed; deleted only while testing (see testing())
       match /history/{entry} {
         allow read: if isStaff();
         allow create: if isStaff()
@@ -61,7 +66,8 @@ service cloud.firestore {
           && (request.resource.data.type != 'sale'
               || (exists(/databases/$(database)/documents/sales/$(request.resource.data.sale))
                   && !exists(/databases/$(database)/documents/voids/$(request.resource.data.sale))));
-        allow update, delete: if false;
+        allow update: if false;
+        allow delete: if isManager() && testing();
       }
     }
 
@@ -74,7 +80,8 @@ service cloud.firestore {
     // Product families and the delivery photo switch: read by everyone on the team, changed by managers only
     match /settings/{id} {
       allow read: if isStaff();
-      allow write: if isManager();
+      allow create: if isManager();
+      allow update, delete: if isManager() && id != 'live';
     }
 
     // Count reports: staff can send one, only managers can read, mark as seen or delete them
@@ -141,6 +148,7 @@ service cloud.firestore {
       allow get: if isManager() || (isStaff() && (resource == null || resource.data.acct == request.auth.token.email));
       allow list: if isManager();
       allow update: if false;
+      allow delete: if isManager() && testing();
       allow delete: if isManager()
         && get(/databases/$(database)/documents/settings/till).data.list.del == true
         && getAfter(/databases/$(database)/documents/voids/$(id)).data.kind == 'del';
@@ -153,7 +161,7 @@ service cloud.firestore {
         && request.resource.data.id == id
         && request.resource.data.kind in ['void', 'del']
         && request.resource.data.server == request.time;
-      allow delete: if false;
+      allow delete: if isManager() && testing();
     }
 
     // Customers: the shop account can add one (with no debt, points or credit limit) and correct the contact details.
