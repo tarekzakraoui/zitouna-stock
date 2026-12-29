@@ -26,6 +26,18 @@ service cloud.firestore {
       return isManager() || (signedIn() && request.auth.token.email.lower() in staff());
     }
 
+    // A customer who signed up in the app and was accepted: "members" holds the customer number the manager gave them.
+    // Anybody can create an account, so being signed in opens nothing by itself.
+    function memberDoc() {
+      return /databases/$(database)/documents/members/$(request.auth.uid);
+    }
+    function accepted() {
+      return signedIn() && exists(memberDoc()) && get(memberDoc()).data.cid != '';
+    }
+    function myCid() {
+      return get(memberDoc()).data.cid;
+    }
+
     // Until the owner taps "Open the shop" (settings/live), a manager may clear the test data. Afterwards never again.
     function testing() {
       return !exists(/databases/$(database)/documents/settings/live);
@@ -119,8 +131,9 @@ service cloud.firestore {
     // Product families and the delivery photo switch: read by everyone on the team, changed by managers only
     match /settings/{id} {
       allow read: if isStaff();
-      allow create: if isManager() || (isStaff() && id in ['quick', 'families', 'promos', 'shop'] && allowed(id));
-      allow update: if (isManager() && id != 'live') || (isStaff() && id in ['quick', 'families', 'promos', 'shop'] && allowed(id));
+      allow get: if signedIn() && id in ['offers', 'shop'];   // shown in the customer app
+      allow create: if isManager() || (isStaff() && id == 'offers' && allowed('promos')) || (isStaff() && id in ['quick', 'families', 'promos', 'shop'] && allowed(id));
+      allow update: if (isManager() && id != 'live') || (isStaff() && id == 'offers' && allowed('promos')) || (isStaff() && id in ['quick', 'families', 'promos', 'shop'] && allowed(id));
       allow delete: if isManager() && id != 'live';
     }
 
@@ -227,6 +240,25 @@ service cloud.firestore {
     // Credit limits, gift vouchers and deleting: managers only.
     match /customers/{id} {
       allow read: if isStaff();
+      allow get: if accepted() && id == myCid();
+
+      // What this customer bought and paid, as shown in the app: written together with the sale, never changed except to
+      // say that it was cancelled
+      match /ops/{op} {
+        allow read: if isStaff() || (accepted() && id == myCid());
+        allow create: if isStaff()
+          && request.resource.data.id == op
+          && getAfter(/databases/$(database)/documents/sales/$(op)).data.who == id
+          && request.resource.data.total is number
+          && request.resource.data.server == request.time;
+        allow update: if isStaff()
+          && (isManager() || allowed('cancel'))
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['void'])
+          && request.resource.data.void == true
+          && existsAfter(/databases/$(database)/documents/voids/$(op));
+        allow delete: if isManager();
+      }
+
       allow create: if isManager()
         || (isStaff() && request.resource.data.id == id
             && request.resource.data.limit == 0 && request.resource.data.balance == 0
@@ -267,6 +299,52 @@ service cloud.firestore {
           && request.resource.data.gifts.size() == resource.data.gifts.size()
           && (request.resource.data.gifts == resource.data.gifts || 'gift' in getAfter(sale).data);
       }
+    }
+
+    // People who signed up in the customer app. They write their own name and phone; the customer number (cid) is given by managers.
+    match /members/{uid} {
+      allow get: if isManager() || (signedIn() && request.auth.uid == uid);
+      allow list: if isManager();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'phone', 'email', 'ver', 'cid', 'at', 'server'])
+        && request.resource.data.uid == uid
+        && request.resource.data.cid == ''
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.ver == request.auth.token.email_verified
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.at is number
+        && request.resource.data.server == request.time;
+      allow update: if isManager() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ver'])
+        && request.resource.data.ver == request.auth.token.email_verified);
+      allow delete: if isManager();
+    }
+
+    // Messages between customers and the shop. Each customer sees only their own. The till's account never sees those for the manager.
+    function goodMessage() {
+      return request.resource.data.keys().hasOnly(['cid', 'uid', 'name', 'from', 'by', 'text', 'at', 'server'])
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.by is string && request.resource.data.by.size() <= 60
+        && request.resource.data.at is number
+        && request.resource.data.server == request.time;
+    }
+    function fromCustomer() {
+      return accepted() && request.resource.data.from == 'c' && request.resource.data.cid == myCid()
+        && request.resource.data.uid == request.auth.uid && request.resource.data.by == '';
+    }
+    match /cmsgTill/{id} {
+      allow read: if isStaff() || (accepted() && resource.data.cid == myCid());
+      allow create: if goodMessage() && (fromCustomer() || (isStaff() && request.resource.data.from == 's'));
+      allow update: if false;
+      allow delete: if isManager();
+    }
+    match /cmsgMgr/{id} {
+      allow read: if isManager() || (accepted() && resource.data.cid == myCid());
+      allow create: if goodMessage() && (fromCustomer() || (isManager() && request.resource.data.from == 's'));
+      allow update: if false;
+      allow delete: if isManager();
     }
 
     // Messages between the owner and the team: added, never changed. Only a manager can sign as the owner, or delete one.
