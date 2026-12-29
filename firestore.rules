@@ -333,6 +333,25 @@ service cloud.firestore {
       allow delete: if isManager() && (testing() || resource.data.at < request.time.toMillis() - 2592000000);
     }
 
+    // Computers allowed to run the till. The shop account can only ask (ok = false) and say when it was last seen;
+    // saying yes, blocking and removing are for managers.
+    match /devices/{id} {
+      allow get: if isStaff();
+      allow list: if isManager();
+      allow create: if isManager() || (isStaff()
+        && request.resource.data.keys().hasOnly(['id', 'tid', 'name', 'ok', 'no', 'at', 'seen', 'acct'])
+        && request.resource.data.id == id
+        && request.resource.data.ok == false && request.resource.data.no == false
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.tid is string && request.resource.data.tid.size() <= 10
+        && request.resource.data.at is number && request.resource.data.seen is number
+        && request.resource.data.acct == request.auth.token.email);
+      allow update: if isManager() || (isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen'])
+        && request.resource.data.seen is number);
+      allow delete: if isManager();
+    }
+
     // Cost prices: managers only
     match /costs/{id} {
       allow read, write: if isManager();
