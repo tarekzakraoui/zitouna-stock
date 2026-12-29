@@ -31,6 +31,13 @@ service cloud.firestore {
       return !exists(/databases/$(database)/documents/settings/live);
     }
 
+    // Extra things the shop's till may do, only while the owner gives that permission to someone (Till > Staff > Permissions).
+    // settings/allow is written by managers only.
+    function allowed(what) {
+      return exists(/databases/$(database)/documents/settings/allow)
+        && get(/databases/$(database)/documents/settings/allow).data.list.get(what, false) == true;
+    }
+
     // Products: everyone on the team can see, add and edit them and count them,
     // but only managers (the owner) can change the stock or delete a product.
     match /products/{id} {
@@ -41,7 +48,8 @@ service cloud.firestore {
       allow update: if isManager()
         || (isStaff() && !request.resource.data.diff(resource.data).affectedKeys()
             .hasAny(['stock', 'w', 'lastMove', 'lastCheck', 'addedAt', 'addedBy', 'lastSale', 'wait', 'okBy', 'okAt']))
-        || (isStaff() && soldAtTill(id));
+        || (isStaff() && soldAtTill(id))
+        || (isStaff() && allowed('stock') && receivedAtTill(id));
       allow delete: if isManager();
 
       // The till, on the shop account: stock may go down only by the quantity written in a sale entry made at the same moment.
@@ -55,6 +63,17 @@ service cloud.firestore {
           && request.resource.data.stock == resource.data.stock - getAfter(entry).data.qty;
       }
 
+      // A delivery added at the till by someone with the permission: stock may go up only by the quantity written in an entry
+      // made at the same moment, which carries the person's name and stays in the product's history.
+      function receivedAtTill(id) {
+        let entry = /databases/$(database)/documents/products/$(id)/history/$(request.resource.data.lastMove.id);
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'lastMove', 'changedAt', 'changedBy'])
+          && !exists(entry)
+          && getAfter(entry).data.type == 'in'
+          && getAfter(entry).data.qty > 0
+          && request.resource.data.stock == resource.data.stock + getAfter(entry).data.qty;
+      }
+
       // History of each product: added to, never changed; deleted only while testing (see testing())
       match /history/{entry} {
         allow read: if isStaff();
@@ -62,7 +81,9 @@ service cloud.firestore {
           && request.resource.data.server == request.time
           && request.resource.data.at is number
           && request.resource.data.by is string
-          && (isManager() || !(request.resource.data.type in ['in', 'out', 'apply', 'import', 'delete', 'void', 'ok']))
+          && (isManager() || !(request.resource.data.type in ['in', 'out', 'apply', 'import', 'delete', 'void', 'ok'])
+              || (request.resource.data.type == 'in' && allowed('stock')
+                  && getAfter(/databases/$(database)/documents/products/$(id)).data.lastMove.id == entry))
           && (request.resource.data.type != 'sale'
               || (exists(/databases/$(database)/documents/sales/$(request.resource.data.sale))
                   && !exists(/databases/$(database)/documents/voids/$(request.resource.data.sale))));
@@ -80,8 +101,9 @@ service cloud.firestore {
     // Product families and the delivery photo switch: read by everyone on the team, changed by managers only
     match /settings/{id} {
       allow read: if isStaff();
-      allow create: if isManager();
-      allow update, delete: if isManager() && id != 'live';
+      allow create: if isManager() || (isStaff() && id in ['quick', 'families', 'promos'] && allowed(id));
+      allow update: if (isManager() && id != 'live') || (isStaff() && id in ['quick', 'families', 'promos'] && allowed(id));
+      allow delete: if isManager() && id != 'live';
     }
 
     // Count reports: staff can send one, only managers can read, mark as seen or delete them
@@ -208,6 +230,25 @@ service cloud.firestore {
         && request.resource.data.server == request.time;
       allow update: if false;
       allow delete: if isManager();
+    }
+
+    // What staff with permissions did in the till's manager menu: added, never changed. Only managers see the list.
+    // The shop account can only look up an entry it sent itself (to avoid sending it twice).
+    match /activity/{id} {
+      allow create: if isStaff()
+        && request.resource.data.keys().hasOnly(['id', 'at', 'by', 'p', 'n', 'd', 'acct', 'server'])
+        && request.resource.data.id == id
+        && request.resource.data.at is number
+        && request.resource.data.by is string && request.resource.data.by.size() <= 60
+        && request.resource.data.p is string && request.resource.data.p.size() <= 20
+        && request.resource.data.n is string && request.resource.data.n.size() <= 100
+        && request.resource.data.d is string && request.resource.data.d.size() <= 100
+        && request.resource.data.acct == request.auth.token.email
+        && request.resource.data.server == request.time;
+      allow get: if isManager() || (isStaff() && (resource == null || resource.data.acct == request.auth.token.email));
+      allow list: if isManager();
+      allow update: if false;
+      allow delete: if isManager() && testing();
     }
 
     // Cost prices: managers only
