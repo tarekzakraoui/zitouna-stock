@@ -185,6 +185,23 @@ service cloud.firestore {
       }
     }
 
+    // Messages between the owner and the team: added, never changed. Only a manager can sign as the owner, or delete one.
+    match /chat/{id} {
+      allow read: if isStaff();
+      allow create: if isStaff()
+        && request.resource.data.keys().hasOnly(['text', 'by', 'byId', 'acct', 'at', 'server'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+        && request.resource.data.by is string && request.resource.data.by.size() <= 60
+        && request.resource.data.byId is string
+        && (isManager() || request.resource.data.byId != 'owner')
+        && request.resource.data.acct == request.auth.token.email
+        && request.resource.data.at is number
+        && request.resource.data.server == request.time;
+      allow update: if false;
+      allow delete: if isManager();
+    }
+
     // Cost prices: managers only
     match /costs/{id} {
       allow read, write: if isManager();

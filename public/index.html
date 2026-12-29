@@ -82,6 +82,18 @@ label.f i{color:var(--red);font-style:normal}
 .brand em{display:block;font-style:italic;font-weight:700;color:var(--gd);font-size:clamp(18px,4.5vw,24px);margin-top:4px;border-bottom:3px solid var(--g);width:max-content;max-width:100%}
 .login .brand em{margin-inline:auto}
 .gear{width:52px;height:52px;border-radius:50%;padding:0;background:var(--soft);border:0;display:grid;place-items:center;color:var(--gd)}
+.gear{position:relative}.chn{position:absolute;top:-4px;inset-inline-end:-4px;min-width:24px;height:24px;border-radius:12px;background:#c21d12;color:#fff;font:700 14px/24px system-ui;text-align:center;padding:0 6px;font-style:normal}.chn.in{position:static;align-self:center}
+#v-chat:not([hidden]){display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0}
+.chlist{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.chday,.chm{flex:none}.chday{align-self:center;font-size:13px;color:var(--mut);background:var(--soft);border-radius:12px;padding:4px 12px;margin:8px 0 2px}
+.chm{align-self:flex-start;max-width:84%;background:var(--card);border:1px solid var(--line);border-radius:16px;border-end-start-radius:4px;padding:9px 13px;min-height:0;text-align:start;font-weight:400;overflow-wrap:anywhere}
+.chm b{display:block;font-size:14px;color:#7a3e9d;margin-bottom:2px}.chm p{margin:0;font-size:17px;line-height:1.4;white-space:pre-wrap;color:var(--ink)}.chm small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;text-align:end}
+.chm.me{align-self:flex-end;background:light-dark(#e2f2dc,#25401d);border-color:light-dark(#c5e2ba,#365a2b);border-radius:16px;border-end-end-radius:4px}
+.chm .chd{display:none;margin-top:8px;color:#c21d12;border-color:#c21d12;min-height:44px;width:100%}.chm.sel .chd{display:block}
+@media(prefers-color-scheme:dark){.chm b{color:#d3a4ec}}
+.chform{display:flex;gap:10px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.chform textarea{flex:1;resize:none;max-height:140px;min-height:50px;padding:13px 14px;border-radius:16px}.chform button{flex:none;width:52px;height:50px;min-height:50px;padding:0;border:0;border-radius:16px;background:#7a3e9d;display:grid;place-items:center}
+[dir=rtl] .chform button svg{transform:scaleX(-1)}
 .status{margin:0 16px;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--g);flex:none}
 .dot.off{background:#e8862b}.dot.wait{background:#f2b632}
@@ -350,6 +362,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="homehead">
     <svg class="logo" width="84" height="74" aria-hidden="true"><use href="#logo"/></svg>
     <div class="brand"><h1>Zitouna<br>Market</h1><em data-t="appSub">Gestion de Stock</em></div>
+    <button class="gear chbtn" data-go="chat" data-ta="hChat" aria-label="Messages"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.700h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><i class="chn" hidden></i></button>
     <button class="gear mo" hidden data-go="menu" data-ta="hMenu" aria-label="Menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
     <button class="gear" id="gearBtn" data-go="setup" data-ta="hSet" aria-label="Réglages"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
   </div>
@@ -369,7 +382,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.13</span>
+    <span>v2.14</span>
   </div>
 </main>
 
@@ -519,6 +532,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <button class="mrow" data-go="value"><span class="mic" style="background:#2c6b1d"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-7M12 21V9M18 21V4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b data-t="hVal"></b><small data-t="mValS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mrow" data-go="shop"><span class="mic" style="background:#1f6f8b"><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 16h30l-3 26H12z"/><path d="M17 20v-6a7 7 0 0 1 14 0v6"/></svg></span><span><b data-t="mShop"></b><small data-t="mShopS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mrow" data-go="labels"><span class="mic" style="background:#b8451f"><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h38v24H5z"/><path d="M12 20h10M12 28h6M29 20v8M34 20v8M38 20v8" stroke-width="3"/></svg></span><span><b data-t="mLab"></b><small data-t="mLabS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="mrow" data-go="chat"><span class="mic" style="background:#7a3e9d;color:#fff"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.700h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b data-t="hChat"></b><small data-t="mChatS"></small></span><i class="chn in" hidden></i></button>
     <button class="mrow" data-go="setup"><span class="mic" style="background:#4b5a3c"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span><span><b data-t="hSet"></b><small data-t="mSetS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </main>
@@ -527,6 +541,13 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 <main class="view" id="v-labels" hidden></main>
 <main class="view" id="v-labeledit" hidden></main>
 <main class="view" id="v-labelprint" hidden></main>
+
+<!-- Messages between the owner and the shop's team -->
+<main class="view" id="v-chat" hidden>
+  <div class="bar" style="background:#7a3e9d"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hChat">Messages</h2></div>
+  <div class="chlist" id="chList" role="log" aria-live="polite"></div>
+  <form class="chform" id="chForm"><textarea id="chIn" rows="1" maxlength="1000" data-tp="chPh" data-ta="chPh"></textarea><button type="submit" data-ta="chSend" aria-label="Envoyer"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-5 16-3.500-6.500z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></button></form>
+</main>
 
 <main class="view" id="v-shop" hidden>
   <div class="bar" style="background:#1f6f8b"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hShop"></h2></div>
@@ -978,7 +999,7 @@ function startData(){
     renderTeam();
     setStatus();
   }, () => {});
-  watchShops();
+  watchShops(); watchChat();
   unsubM = F.onSnapshot(F.doc(fs, "settings", "deliveries"), d => { dMust = d.exists() && !!d.data().photo; $("#dMust").checked = dMust; dPhotoText(); }, () => {});
   unsubF = F.onSnapshot(F.doc(fs, "settings", "families"), d => {
     const c = d.exists() ? cleanCats(d.data().list) : null;
@@ -1009,6 +1030,7 @@ function stopData(){
   unsubP = unsubC = unsubT = null;
   if(unsubH){ unsubH(); unsubH = null; }
   P = {}; COSTS = {}; LASTS = {}; TEAM = {}; teamLoaded = false; isMgr = false; pending = false;
+  if(unsubCh){ unsubCh(); unsubCh = null; } CHAT = []; chFirst = true;
   watchReps(); watchDels(); sent = null; sentMsg(""); dMust = false;
   if(unsubS){ unsubS(); unsubS = null; } SHOPS = []; curShop = null; shopSel = null;
   if(unsubM){ unsubM(); unsubM = null; }
@@ -1133,7 +1155,7 @@ function applyRole(){
   $("#sendRep").hidden = isMgr;
   $("#labTile").hidden = isMgr;   // managers find the labels in the menu
   $("#gearBtn").hidden = isMgr;   // managers find the settings in the menu
-  watchReps(); watchDels();
+  watchReps(); watchDels(); drawChat();
   if(curView === "add") openAddRole();
   if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "menu", "shopnew", "value", "labels", "labeledit"].includes(curView)) go("home");
   setStatus();
@@ -1170,7 +1192,7 @@ $("#outBtn").onclick = async () => {
 };
 
 // ---------- Screens ----------
-const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "shop", "shopnew", "shoplist", "value", "setup", "labels", "labeledit", "labelprint"];
+const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "shop", "shopnew", "shoplist", "value", "setup", "chat", "labels", "labeledit", "labelprint"];
 let curView = "home", sel = null, editCode = null, newCode = "";
 function go(v){ const h = v === "home" ? "" : v; if(location.hash.slice(1) === h) show(v); else location.hash = h; }
 function show(v){
@@ -1196,6 +1218,7 @@ function show(v){
   if(v === "shopnew") openShopNew();
   if(v.startsWith("label")) openLabels();
   if(v === "scan"){ $("#scanRes").hidden = true; if(fine) $("#v-scan .codeIn").focus(); }
+  if(v === "chat"){ $("#toast").classList.remove("on"); drawChat(true); if(fine) $("#chIn").focus(); }
   if(v === "count" && fine) $("#v-count .codeIn").focus();
   setStatus();
   render();
@@ -2105,6 +2128,64 @@ $("#dBig img").onclick = e => e.target.classList.toggle("zoom");
 // A report is a picture of the count at that moment: later changes to the stock don't alter it.
 const TRI = `<svg class="tri" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 2 31 28H1z" fill="#d32f1f" stroke="#d32f1f" stroke-width="2" stroke-linejoin="round"/><path d="M16 11v8M16 23.5v.3" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>`;
 const TICK = `<svg class="tri" viewBox="0 0 32 30" aria-hidden="true"><circle cx="16" cy="15" r="13" fill="#3f8f2c"/><path d="M10 15.5l4.5 4.5 8-9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// ---------- Messages between the owner and the team ----------
+// One conversation for everyone, in "chat": added, never changed; only the owner can delete one. Written offline, a message
+// waits on the phone and leaves with the internet. The name is the person who unlocked the shop's phone with their PIN.
+Object.assign(TX.fr, {hChat:"Messages", mChatS:"Écrire à l'équipe du magasin", chPh:"Écrire un message…", chSend:"Envoyer", chNone:"Pas encore de message. Tout le monde dans l'équipe voit ce que vous écrivez ici.", chMgr:"Responsable", chDel:"Supprimer ce message", chDelAsk:"Supprimer ce message pour tout le monde ?", chNew:"{n} : {x}", chErr:"Les messages ne sont pas encore activés : publiez les nouvelles règles Firebase (version 2.14).", chErrS:"Les messages ne sont pas encore activés. Prévenez le responsable.", chNo:"Message non envoyé. Il est revenu dans la case.", chToday:"Aujourd'hui", chYest:"Hier"});
+Object.assign(TX.ar, {hChat:"الرسائل", mChatS:"الكتابة إلى فريق المتجر", chPh:"اكتب رسالة…", chSend:"إرسال", chNone:"لا توجد رسائل بعد. كل الفريق يرى ما تكتبه هنا.", chMgr:"المسؤول", chDel:"حذف هذه الرسالة", chDelAsk:"حذف هذه الرسالة لدى الجميع؟", chNew:"{n}: {x}", chErr:"الرسائل غير مفعّلة بعد: انشر قواعد Firebase الجديدة (الإصدار 2.14).", chErrS:"الرسائل غير مفعّلة بعد. أخبر المسؤول.", chNo:"لم تُرسل الرسالة. عادت إلى الخانة.", chToday:"اليوم", chYest:"أمس"});
+Object.assign(TX.en, {hChat:"Messages", mChatS:"Write to the shop's team", chPh:"Write a message…", chSend:"Send", chNone:"No messages yet. Everyone on the team sees what you write here.", chMgr:"Manager", chDel:"Delete this message", chDelAsk:"Delete this message for everyone?", chNew:"{n}: {x}", chErr:"Messages are not switched on yet: publish the new Firebase rules (version 2.14).", chErrS:"Messages are not switched on yet. Tell the manager.", chNo:"Message not sent. It is back in the box.", chToday:"Today", chYest:"Yesterday"});
+let CHAT = [], unsubCh = null, chBad = false, chFirst = true, chSel = "";
+const chMe = () => isMgr ? "owner" : actor ? actor.id : "";
+const chKey = () => "zs_chat_" + (user ? user.uid : "") + "_" + chMe();
+const chMine = m => m.byId === chMe();
+const chUnread = () => { const t = +ls.get(chKey()) || 0; return chMe() ? CHAT.filter(m => !chMine(m) && m.sv > t).length : 0; };
+function watchChat(){
+  chBad = false; chFirst = true;
+  unsubCh = F.onSnapshot(F.query(F.collection(fs, "chat"), F.orderBy("at", "desc"), F.limit(150)), {includeMetadataChanges: true}, snap => {
+    const had = new Set(CHAT.map(m => m.id));
+    CHAT = snap.docs.map(d => { const v = d.data({serverTimestamps: "estimate"}); return {...v, id: d.id, sv: v.server && v.server.toMillis ? v.server.toMillis() || v.at : v.at, pend: d.metadata.hasPendingWrites}; }).sort((a, b) => a.at - b.at);
+    const fresh = CHAT.filter(m => !had.has(m.id) && !chMine(m));
+    if(!chFirst && fresh.length && curView !== "chat" && curView !== "lock" && curView !== "login"){ const m = fresh[fresh.length - 1]; toast("💬 " + T("chNew", {n: m.by, x: m.text.slice(0, 60)})); }
+    chFirst = false;
+    drawChat(fresh.length > 0);
+  }, () => { CHAT = []; chBad = true; drawChat(); });
+}
+function chDay(ms){
+  const d = new Date(ms), n = new Date(), y = new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1);
+  return d.toDateString() === n.toDateString() ? T("chToday") : d.toDateString() === y.toDateString() ? T("chYest") : d.toLocaleDateString(loc(), {weekday: "long", day: "numeric", month: "long"});
+}
+function drawChat(down){
+  if(curView === "chat" && user && CHAT.length && document.visibilityState !== "hidden") ls.set(chKey(), String(Math.max(+ls.get(chKey()) || 0, ...CHAT.map(m => m.sv))));
+  const n = chUnread();
+  $$(".chn").forEach(el => { el.hidden = !n; el.textContent = n > 99 ? "99+" : n; });
+  if(curView !== "chat") return;
+  const L = $("#chList"), low = L.scrollHeight - L.scrollTop - L.clientHeight < 80;
+  let day = "";
+  $("#chForm").hidden = chBad;
+  L.innerHTML = chBad ? `<div class="empty">${esc(T(isMgr ? "chErr" : "chErrS"))}</div>` : CHAT.map(m => {
+    const d = chDay(m.at), h = d !== day ? `<div class="chday">${esc(d)}</div>` : ""; day = d;
+    return `${h}<div class="chm${chMine(m) ? " me" : ""}${m.id === chSel ? " sel" : ""}" data-m="${esc(m.id)}">${chMine(m) ? "" : `<b>${esc(m.by)}${m.byId === "owner" ? " · " + esc(T("chMgr")) : ""}</b>`}<p dir="auto">${esc(m.text)}</p><small>${m.pend ? "⏳ " : ""}${esc(new Date(m.at).toLocaleTimeString(loc(), {hour: "2-digit", minute: "2-digit"}))}</small>${isMgr ? `<button type="button" class="chd" data-del>${esc(T("chDel"))}</button>` : ""}</div>`;
+  }).join("") || `<div class="empty">${esc(T("chNone"))}</div>`;
+  if(down || low) L.scrollTop = L.scrollHeight;
+}
+const chGrow = () => { const i = $("#chIn"); i.style.height = "auto"; i.style.height = Math.min(140, i.scrollHeight + 2) + "px"; };
+$("#chIn").oninput = chGrow;
+$("#chIn").onkeydown = e => { if(e.key === "Enter" && !e.shiftKey && fine && !e.isComposing){ e.preventDefault(); $("#chForm").requestSubmit(); } };
+$("#chForm").onsubmit = e => {
+  e.preventDefault();
+  const i = $("#chIn"), text = i.value.trim().slice(0, 1000);
+  if(!text || !user || !chMe()) return;
+  i.value = ""; chGrow(); i.focus();
+  F.setDoc(F.doc(F.collection(fs, "chat")), {text, by: whoName() || "?", byId: chMe(), acct: user.email || "", at: Date.now(), server: F.serverTimestamp()})
+    .catch(() => { if(!i.value) i.value = text; chGrow(); toast(T("chNo")); });
+  drawChat(true);
+};
+$("#chList").onclick = async e => {
+  const b = e.target.closest("[data-m]"); if(!b || !isMgr) return;
+  if(!e.target.closest("[data-del]")){ chSel = chSel === b.dataset.m ? "" : b.dataset.m; drawChat(); return; }
+  if(await ask(T("chDelAsk"))) F.deleteDoc(F.doc(fs, "chat", b.dataset.m)).catch(fail);
+};
+document.addEventListener("visibilitychange", () => { if(user) drawChat(); });
 let REPS = [], unsubR = null, repsBad = false, curRep = null, sent = null;
 function snapReport(){
   const all = list();
