@@ -35,8 +35,20 @@ service cloud.firestore {
             && !request.resource.data.keys().hasAny(['lastMove', 'lastCheck']));
       allow update: if isManager()
         || (isStaff() && !request.resource.data.diff(resource.data).affectedKeys()
-            .hasAny(['stock', 'w', 'lastMove', 'lastCheck', 'addedAt', 'addedBy']));
+            .hasAny(['stock', 'w', 'lastMove', 'lastCheck', 'addedAt', 'addedBy', 'lastSale']))
+        || (isStaff() && soldAtTill(id));
       allow delete: if isManager();
+
+      // The till, on the shop account: stock may go down only by the quantity written in a sale entry made at the same moment.
+      // The entry stays in the product's history for ever, so the same sale can't be taken off twice.
+      function soldAtTill(id) {
+        let entry = /databases/$(database)/documents/products/$(id)/history/$(request.resource.data.lastSale);
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'lastSale'])
+          && !exists(entry)
+          && getAfter(entry).data.type == 'sale'
+          && getAfter(entry).data.qty > 0
+          && request.resource.data.stock == resource.data.stock - getAfter(entry).data.qty;
+      }
 
       // History of each product: added to, never changed or deleted, not even by managers
       match /history/{entry} {
@@ -45,7 +57,9 @@ service cloud.firestore {
           && request.resource.data.server == request.time
           && request.resource.data.at is number
           && request.resource.data.by is string
-          && (isManager() || !(request.resource.data.type in ['in', 'out', 'apply', 'import', 'delete']));
+          && (isManager() || !(request.resource.data.type in ['in', 'out', 'apply', 'import', 'delete']))
+          && (request.resource.data.type != 'sale'
+              || exists(/databases/$(database)/documents/sales/$(request.resource.data.sale)));
         allow update, delete: if false;
       }
     }
@@ -110,6 +124,50 @@ service cloud.firestore {
     match /labels/{id} {
       allow read: if isStaff();
       allow write: if isManager();
+    }
+
+    // Sales sent by the till: added once, never changed or deleted, not even by managers.
+    // Only managers can see the list. The shop account can only look up a sale it sent itself (to avoid sending it twice).
+    match /sales/{id} {
+      allow create: if isStaff()
+        && request.resource.data.id == id
+        && request.resource.data.server == request.time
+        && request.resource.data.acct == request.auth.token.email
+        && request.resource.data.at is number
+        && request.resource.data.total is number
+        && request.resource.data.items is list;
+      allow get: if isManager() || (isStaff() && (resource == null || resource.data.acct == request.auth.token.email));
+      allow list: if isManager();
+      allow update, delete: if false;
+    }
+
+    // Customers: the shop account can add one (with no debt, points or credit limit) and correct the contact details.
+    // What a customer owes and their points change only together with a new sale that says by how much.
+    // Credit limits, gift vouchers and deleting: managers only.
+    match /customers/{id} {
+      allow read: if isStaff();
+      allow create: if isManager()
+        || (isStaff() && request.resource.data.id == id
+            && request.resource.data.limit == 0 && request.resource.data.balance == 0
+            && request.resource.data.ptsM == 0 && request.resource.data.ptsWait == 0
+            && request.resource.data.gifts.size() == 0);
+      allow update: if isManager()
+        || (isStaff() && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['name', 'phone', 'email', 'card', 'changedAt', 'changedBy']))
+        || (isStaff() && movedBySale(id));
+      allow delete: if isManager();
+
+      function movedBySale(id) {
+        let sale = /databases/$(database)/documents/sales/$(request.resource.data.lastSale);
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance', 'ptsM', 'ptsWait', 'gifts', 'lastSale'])
+          && !exists(sale)
+          && getAfter(sale).data.who == id
+          && request.resource.data.balance == resource.data.balance + getAfter(sale).data.dBal
+          && request.resource.data.ptsM == resource.data.ptsM + getAfter(sale).data.dPts
+          && request.resource.data.ptsWait == resource.data.ptsWait + getAfter(sale).data.dWait
+          && request.resource.data.gifts.size() == resource.data.gifts.size()
+          && (request.resource.data.gifts == resource.data.gifts || 'gift' in getAfter(sale).data);
+      }
     }
 
     // Cost prices: managers only
