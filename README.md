@@ -152,6 +152,10 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.20
+
+- The PIN screen has two buttons, "Manager" (sign-in page) and "Deputy" (own PIN). A deputy has the same access as other staff for now.
+
 ## What's new in v2.19
 
 - The PIN screen ("Who are you?") shows which account is signed in and has a "Sign in as manager" button: it signs the shop account out and opens the sign-in page.
