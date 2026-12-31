@@ -1,5 +1,5 @@
 // Zitouna Stock – shelf labels.
-// Loaded only when the page is opened. It reads the products and never writes to them:
+// Loaded only when the page is opened. It never changes a product (it can add one, after asking):
 // the only thing it saves is the "labels" collection (one document per label).
 // Every label is drawn from one list of shapes measured in millimetres (see layout),
 // so what is on the screen and what will be printed are the same.
@@ -65,6 +65,10 @@ Object.assign(TX.ar, {tlT: "في الصندوق", tlOff: "هذا العرض غي
 Object.assign(TX.en, {tlT: "At the till", tlOff: "This deal is not applied at the till.", tlOn: "✓ On at the till: {x}", tlWait: "Planned at the till: {x}", tlOver: "Finished at the till: {x}", tlDiff: "⚠ The till has a different deal: {x}", tlGo: "Apply at the till", tlUp: "Update the till", tlStop: "Stop at the till", tlFrom: "From (optional)", tlTo: "To (optional)",
   tlAsk: "Apply at the till?\n{n}: {x}{d}", tlAskS: "Stop this deal at the till?\n{n}: {x}", tlDone: "Deal sent to the till", tlStopped: "Deal stopped at the till", tlNeed: "First choose a product at the top of the page (\"Fill from a product\").", tlCust: "A deal in your own words can't be sent to the till. Choose another type of deal.", tlLow: "The deal must be cheaper than the product's price at the till: {x}.", tlAppr: "This product is still waiting for your approval.", tlKg: "At the till this deal only works with products sold by the piece.", tlNet: "Not sent. Check the internet and try again.", tlNo: "Firebase refused. Sign in as manager.", tlDate: "The end date is before the start date.", tlOld: "The normal price written here ({a}) is not the product's ({b}). The till uses the product's.", tlDel: "This deal is still on at the till. Stop it too?", tlMix: "Products the customer can mix", tlMixA: "Add a product…", tlNote: "The till gets the deal as soon as it is connected to Firebase.",
   dl_to: "from {a} to {b}", dl_f: "from {a}", dl_t: "until {b}", chgU: "The product is now sold {u}.", uK: "by the kilo", uP: "by the piece"});
+
+Object.assign(TX.fr, {code: "Numéro ou code-barres", codePh: "Vide : l'application en choisit un", lkAdd: "Ce produit n'est pas encore dans l'application. L'ajouter ?\n{n}\nPrix : {p} DT{k}\nNuméro : {c}", lkMis: "Cette étiquette est liée à {n}, numéro {a}, mais vous avez écrit {b}.\nRemettre le numéro du produit ({a}) ?", lkNo: "Pas encore lié à un produit.", lkGo: "Lier", lkDone: "Lié à {n}", lkNew: "Produit ajouté et lié : {n}", lkWait: "Produit ajouté. Le gérant doit l'approuver.", lkPrice: "Écrivez d'abord le nom et le prix normal.", perK: " / kg"});
+Object.assign(TX.ar, {code: "الرقم أو الباركود", codePh: "فارغ: يختار التطبيق رقمًا", lkAdd: "هذا المنتج غير موجود في التطبيق بعد. هل تضيفه؟\n{n}\nالسعر: {p} د.ت{k}\nالرقم: {c}", lkMis: "هذا الملصق مرتبط بـ {n} رقم {a}، لكنك كتبت {b}.\nهل ترجع رقم المنتج ({a})؟", lkNo: "غير مرتبط بمنتج بعد.", lkGo: "ربط", lkDone: "مرتبط بـ {n}", lkNew: "أُضيف المنتج ورُبط: {n}", lkWait: "أُضيف المنتج. يجب أن يوافق عليه المدير.", lkPrice: "اكتب أولاً الاسم والسعر العادي.", perK: " / كغ"});
+Object.assign(TX.en, {code: "Number or barcode", codePh: "Empty: the app chooses one", lkAdd: "This product isn't in the app yet. Add it?\n{n}\nPrice: {p} DT{k}\nNumber: {c}", lkMis: "This label is linked to {n}, number {a}, but you typed {b}.\nPut the product's number ({a}) back?", lkNo: "Not linked to a product yet.", lkGo: "Link", lkDone: "Linked to {n}", lkNew: "Product added and linked: {n}", lkWait: "Product added. The manager has to approve it.", lkPrice: "First write the name and the normal price.", perK: " / kg"});
 
 // ---------- What a label is ----------
 export const STYLES = {
@@ -706,12 +710,13 @@ export function init(app){
     const rows = all.filter(([, L]) => !s || [L.fr, L.ar, L.code].some(x => x.toLowerCase().includes(s))).sort((a, b) => b[1].at - a[1].at);
     if(!rows.length){ box.innerHTML = `<p class="lbempty">${esc(t(!got ? "load" : all.length ? "emptyQ" : "empty"))}</p>`; return; }
     // Nothing is rebuilt when nothing changed (this runs each time any product is saved)
-    const now = JSON.stringify([rows, rows.map(([, L]) => change(L)), fontOk, !!J, app.lang(), rows.map(([, L]) => kindOf(L) && mine(L))]);
+    const now = JSON.stringify([rows, rows.map(([, L]) => change(L)), fontOk, !!J, app.lang(), rows.map(([, L]) => [kindOf(L) && mine(L), loose(L)])]);
     if(now === drawn && box.firstElementChild) return;
     drawn = now;
     box.innerHTML = rows.map(([i, L]) => { const c = change(L), tl = kindOf(L) ? mine(L) : null, st = stateOf(tl);
       return `<article class="lbcard" data-i="${esc(i)}"><button class="lbprev${isBig(L) && L.mmW < L.mmH * 1.2 ? " lbbig" : ""}" data-a="edit" aria-label="${esc(t("edit") + " " + lname(L))}"><canvas width="1" height="1" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></button>
         ${c ? `<div class="lbnote ${c.gone ? "" : "bad"}"><span>${c.gone ? "" : "⚠ "}${esc(c.gone ? t("gone") : told(c))}</span>${c.gone ? "" : `<button data-a="upd">${esc(t("upd"))}</button>`}</div>` : ""}
+        ${loose(L) && !(L.pcode && !L.code) && !(c && c.gone) ? `<div class="lbnote"><span>${esc(t("lkNo"))}</span><button data-a="link">${esc(t("lkGo"))}</button></div>` : ""}
         ${st ? `<div class="lbnote"><span>${esc(t(st, {x: said(tl)}))}</span><button data-a="tstop">${esc(t("tlStop"))}</button></div>` : ""}
         <div class="lbacts"><button data-a="edit">${esc(t("edit"))}</button><button data-a="dup">${esc(t("dup"))}</button><button data-a="del" class="warn">${esc(t("del"))}</button></div></article>`; }).join("");
     watch(box);
@@ -719,6 +724,12 @@ export function init(app){
   }
   async function act(a, i){
     const L = LAB[i]; if(!L) return;
+    if(a === "link"){
+      const n = {...L}; delete n.at;
+      if(!(normal(L) > 0) && !app.P()[L.code]){ app.toast(t("lkPrice")); return; }
+      if(await linkUp(n)) write(i, n).catch(refused);
+      return;
+    }
     if(a === "tstop"){ const w = mine(L); if(w && await app.ask(t("tlAskS", {n: w.name, x: dealSign(w)}))) stopTill(L); return; }
     if(a === "del"){
       if(!(await app.ask(t("delQ", {x: lname(L)})))) return;
@@ -803,7 +814,7 @@ export function init(app){
         ${D.w ? "" : `<label class="f" for="lb_q">${esc(t("qty"))}</label><div class="lb2"><input id="lb_q" inputmode="decimal" autocomplete="off"><select id="lb_qu" aria-label="${esc(t("qty"))}"><option value="">${esc(t("none"))}</option>${Object.keys(UNITS).map(x => `<option ${x === D.qu ? "selected" : ""}>${x}</option>`).join("")}</select></div>`}
         ${D.style === "promo" ? "" : `<div class="lb2"><div>${inp("tagF", 'autocomplete="off" dir="ltr"')}</div><div>${inp("tagA", 'autocomplete="off" dir="rtl"')}</div></div>`}
         ${big ? lookBox() + photoBox() + headBox() : D.style === "promo" ? headBox() : ""}
-        ${D.poster ? "" : inp("code", 'autocomplete="off" dir="ltr"')}
+        ${D.poster ? "" : inp("code", `autocomplete="off" dir="ltr" maxlength="40" placeholder="${esc(t("codePh"))}"`)}
         <details${openD.c ? " open" : ""} id="lbDc"><summary>${esc(t("colors"))}</summary>${themes}<div class="lbcols">${color("band", "cBand")}${color("bg", "cBg")}${color("pc", "cPrice")}${big ? color("sc", "cShape") : ""}</div><button type="button" class="link" id="lbReset">${esc(t("reset"))}</button></details>
         <details${openD.s ? " open" : ""} id="lbDs" ${D.poster ? "hidden" : ""}><summary>${esc(t("size"))}</summary>
           <select id="lbSize" aria-label="${esc(t("size"))}">${SIZES.map((s, i) => `<option value="${i}" ${i === std ? "selected" : ""}>${s[0]} × ${s[1]} mm</option>`).join("")}<option value="card" ${D.card ? "selected" : ""}>${esc(t("cardS"))}</option><option value="-1" ${std === -1 ? "selected" : ""}>${esc(t("custom"))}</option></select>
@@ -925,10 +936,33 @@ export function init(app){
       ${r.n > 1 ? `<p>${esc(t("pfTot", {t: dt(r.pay), n: r.n + (L.w ? " kg" : ""), c: dt(r.cost), x: sg(r.keep)}))}</p>` : ""}
       ${r.keep < 0 ? `<p class="warn">⚠ ${esc(t("pfLoss", {x: two(r.keep)}))}</p>` : r.keep === 0 ? `<p class="warn">⚠ ${esc(t("pfZero"))}</p>` : r.times > 1.05 ? `<p>${esc(t("pfMore", {k: r.times.toFixed(1).replace(".", ",")}))}</p>` : ""}</div>`;
   }
-  function save(){
+  // One product, one number: on the label, in the stock and at the till. A label finds its product by the number, or offers to add it.
+  // It never changes a product: not its number, not its price. Without a number, the lowest free one is taken (1, 2, 3…), as the till does.
+  const normal = L => kindOf(L) ? L.old : L.price;
+  const loose = L => !L.poster && app.loaded() && !(L.pcode && app.P()[L.pcode] && (!L.code || L.code === L.pcode));
+  async function linkUp(L){
+    if(!loose(L)) return true;
+    const P = app.P(), was = L.pcode && P[L.pcode];
+    if(was && await app.ask(t("lkMis", {n: app.pname(was), a: L.pcode, b: L.code}))){ L.code = L.pcode; return true; }
+    const tie = p => { L.code = L.pcode = String(p.code); L.base = normal(L) || p.price || 0; };
+    if(L.code && P[L.code]){ tie(P[L.code]); app.toast(t("lkDone", {n: app.pname(P[L.code])})); return true; }
+    const name = L.fr.trim() || L.ar.trim(), price = normal(L);
+    L.pcode = ""; L.base = 0;
+    if(!name || !(price > 0)) return false;
+    let c = L.code; if(!c){ let n = 1; const taken = new Set(Object.values(LAB).map(x => x.code)); while(P[n] || taken.has(String(n))) n++; c = String(n); }
+    if(!(await app.ask(t("lkAdd", {n: name, p: dt(price), k: L.w ? t("perK") : "", c})))) return false;
+    if(!app.P()[c]) app.addProduct({code: c, fr: name, ar: L.ar.trim(), price, w: L.w});
+    L.code = c; tie(app.P()[c]); app.toast(t(app.isMgr() ? "lkNew" : "lkWait", {n: name})); return true;
+  }
+  let saving = false;
+  async function save(){
+    if(saving) return;
     const e = check(D); err(e);
     if(e){ if(e.startsWith("eSize")){ $("#lbDs").open = true; } return; }
     const L = clean(D); for(const k of ["fr", "ar", "tagF", "tagA", "code", "hF", "hA", "mF", "mA", "shop"]) L[k] = L[k].trim();
+    const mine0 = D; saving = true;
+    try { await linkUp(L); } finally { saving = false; }
+    if(D !== mine0) return;   // the page was left while the question was open
     const isNew = !id, i = id || F.doc(col()).id, keep = D, was = !isNew && LAB[i] || {pn: 0, pv: ""};
     if(L.pv && !PICS.has(L.pv) && isNew){ L.pv = ""; L.pn = 0; }
     if(!L.pv && was.pn) dropPic(i, was);
@@ -936,7 +970,8 @@ export function init(app){
     if(L.pv && L.pv !== was.pv) writePic(i, L).catch(x => { if(x && x.code === "permission-denied"){ F.setDoc(F.doc(fs, "labels", i), {pv: "", pn: 0}, {merge: true}).catch(() => {}); app.toast(t("phRules")); } });
     // If Firebase refuses, the label comes back as unsaved instead of being lost
     write(i, L, isNew).catch(x => { if(refused(x) && !D){ D = keep; id = isNew ? null : i; orig = ""; if(view === "labels") drawList(); } });
-    D = null; id = null; app.toast(t("saved")); app.go("labels");
+    const tied = L.pcode && L.pcode !== D.pcode;
+    D = null; id = null; if(!tied) app.toast(t("saved")); app.go("labels");
   }
 
   // ---------- Printing (managers and the shop's phones) ----------

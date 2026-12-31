@@ -152,6 +152,11 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.28
+
+- One product, one number: saving a label or card links it to the product with that number, or offers to add the product (stock 0). With no number, the lowest free one is taken (1, 2, 3...), as the till does for products without a barcode. A label never changes a product.
+- Labels made earlier show "Not linked to a product yet" with a button to link them.
+
 ## What's new in v2.27
 
 - A home button at the top of every page.

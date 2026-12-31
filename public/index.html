@@ -401,7 +401,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.27</span>
+    <span>v2.28</span>
   </div>
 </main>
 
@@ -1867,13 +1867,13 @@ function drawValue(){
 $("#valBody").onclick = e => { const r = e.target.closest("[data-c]"); if(r){ editCode = r.dataset.c; go("add"); const d = $("#aCost").closest("details"); if(d) d.open = true; } };
 
 // ---------- Shelf labels (managers make them, the shop's phones print them) ----------
-// Kept in labels.js and loaded only when opened. It reads the products, and only ever writes to the "labels" collection.
+// Kept in labels.js and loaded only when opened. It writes to the "labels" collection; a product is only ever added, after a question (addProduct).
 let LB = null, lbLoad = null;
 function openLabels(){
   if(LB){ LB.show(curView); return; }
   if(!lbLoad){
     const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "labels.css"; document.head.appendChild(css);
-    lbLoad = import("./labels.js").then(m => m.init({F, fs, P: () => P, list, loaded: () => loaded, pname, who: whoName, lang: () => lang, isMgr: () => isMgr, canLab: () => can("lab"), latin, toM, esc, ask, toast, go, loadJB, homeB: () => HOME_B.replace("Accueil", T("homeB"))}));
+    lbLoad = import("./labels.js").then(m => m.init({F, fs, P: () => P, list, loaded: () => loaded, pname, who: whoName, lang: () => lang, isMgr: () => isMgr, canLab: () => can("lab"), latin, toM, esc, ask, toast, go, loadJB, addProduct: x => { put({code: x.code, fr: x.fr, ar: x.ar, en: "", cat: "other", price: x.price, img: "", ...(x.w ? {w: true} : {}), stock: 0, counted: null, addedBy: whoName(), addedAt: Date.now(), ...(isMgr ? {} : {wait: true})}); logEv(x.code, "add", {stock: 0}); }, homeB: () => HOME_B.replace("Accueil", T("homeB"))}));
   }
   lbLoad.then(l => { LB = l; if(curView.startsWith("label")) LB.show(curView); }, () => { lbLoad = null; toast(T("loadErr")); });
 }
