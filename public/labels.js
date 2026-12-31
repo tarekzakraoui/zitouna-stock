@@ -37,6 +37,10 @@ en: {deal: "Type of deal", d_price: "Lower price", d_pct: "% off", d_nfor: "Seve
   eName: "Write a name.", ePrice: "Check the price.", eOld: "The old price must be higher than the promo price.", eSize: "Width: 60 to 190 mm. Height: 26 to 120 mm.", eQty: "Check the contents.", wBar: "The barcode is too wide for this label. Make the label bigger or hide the barcode.", wName: "The name is too long for this label.", wDeal: "The deal text is too long for this label.", real: "Real size: {a} × {b} mm", preview: "Label preview"}
 };
 
+Object.assign(TX.fr, {addC: "+ Nouvelle carte promo (demi-A4)", newC: "Nouvelle carte promo", editC: "Modifier la carte", cardS: "Carte demi-A4 (148 × 210 mm)", cardH: "Deux cartes par feuille A4 : une seule coupe au milieu."});
+Object.assign(TX.ar, {addC: "+ بطاقة عرض جديدة (نصف A4)", newC: "بطاقة عرض جديدة", editC: "تعديل البطاقة", cardS: "بطاقة نصف A4 (148 × 210 مم)", cardH: "بطاقتان في كل ورقة A4: قصّة واحدة في الوسط."});
+Object.assign(TX.en, {addC: "+ New promo card (half A4)", newC: "New promo card", editC: "Edit the card", cardS: "Half-A4 card (148 × 210 mm)", cardH: "Two cards per A4 sheet: a single cut down the middle."});
+
 // ---------- What a label is ----------
 export const STYLES = {
   simple: {band: "#ffffff", bg: "#ffffff", pc: "#111111"},
@@ -45,10 +49,19 @@ export const STYLES = {
   new: {band: "#e8862b", bg: "#ffffff", pc: "#111111"}
 };
 const SIZES = [[80, 39], [60, 39]];
+// A card is half an A4 sheet, for a stand or a pallet: the deal in the coloured half, the product's name in the other
+const CARD = {w: 148.5, h: 210, m: 8};
+const CARDS = {
+  simple: {band: "#2c6b1d", bg: "#ffffff", pc: "#ffffff"},
+  promo: {band: "#c21d12", bg: "#ffffff", pc: "#ffffff"},
+  weight: {band: "#2c6b1d", bg: "#ffffff", pc: "#ffffff"},
+  new: {band: "#e8862b", bg: "#ffffff", pc: "#111111"}
+};
+const colsOf = L => (L.card ? CARDS : STYLES)[L.style];
 const UNITS = {g: ["g", "غ", 1000, "kg"], kg: ["kg", "كغ", 1, "kg"], ml: ["ml", "مل", 1000, "L"], L: ["L", "ل", 1, "L"]};
 const HEX = /^#[0-9a-f]{6}$/i;
 export const blank = () => ({fr: "", ar: "", q: 0, qu: "", price: 0, w: false, old: 0, tagF: "", tagA: "", code: "", style: "simple", ...STYLES.simple,
-  mmW: 80, mmH: 39, bar: true, unit: true, left: false, pcode: "", base: 0,
+  mmW: 80, mmH: 39, bar: true, unit: true, left: false, card: false, pcode: "", base: 0,
   deal: "price", dn: 2, dm: 1, dp: 20, dF: "", dA: ""});
 // Anything read from the database is put back into a known shape
 function clean(v){
@@ -57,8 +70,9 @@ function clean(v){
   if(!STYLES[o.style]) o.style = "simple";
   if(!DEALS.includes(o.deal)) o.deal = "price";
   o.dn = Math.min(20, Math.max(1, Math.round(o.dn))); o.dm = Math.min(20, Math.max(1, Math.round(o.dm))); o.dp = Math.min(100, Math.max(0, Math.round(o.dp)));
-  for(const k of ["band", "bg", "pc"]) if(!HEX.test(o[k])) o[k] = STYLES[o.style][k];
+  for(const k of ["band", "bg", "pc"]) if(!HEX.test(o[k])) o[k] = colsOf(o)[k];
   if(!UNITS[o.qu]){ o.qu = ""; o.q = 0; }
+  if(o.card){ o.mmW = CARD.w; o.mmH = CARD.h; return o; }
   o.mmW = Math.min(190, Math.max(60, o.mmW)); o.mmH = Math.min(120, Math.max(26, o.mmH));
   return o;
 }
@@ -110,7 +124,92 @@ function tw(s, size, wt){
   return mctx.measureText(s).width * size / 100;
 }
 const inkOn = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2] > .3 ? "#111111" : "#ffffff"; };
+// The words of a label's deal, the same on a small label and on a card
+function words4(L){
+  const kind = kindOf(L), kg = L.w ? " kg" : "", [din, mil] = dt(L.price).split(",");
+  const head = kind === "nfor" ? [L.dn + kg + " pour", L.dn + (L.w ? " كغ" : "") + " بـ"] : kind === "custom" ? [L.dF.trim(), L.dA.trim()] : ["", ""];
+  const big = kind === "xfory" ? {a: L.dn + "+" + L.dm, b: ["gratuit", .27, false], c: ["مجانًا", .3, true]}
+    : kind === "second" ? {a: "−" + L.dp + "%", b: ["sur le " + L.dn + "e", .25, false], c: ["على الـ" + L.dn, .28, true]}
+    : {a: din, b: ["," + mil, .435, false], c: ["DT", .25, false]};
+  const tags = kind ? [kind === "pct" ? "−" + L.dp + " %" : "Promo", (["price", "pct"].includes(kind) || kind === "custom" && L.old > L.price) ? dt(L.old) : "", ["price", "pct"].includes(kind) ? "تخفيض" : "عرض"] : [L.tagF, "", L.tagA], hasT = L.style === "promo" || !!(L.tagF || L.tagA);
+  return {head, big, tags, hasT};
+}
+// The half-A4 card. Everything stays 8 mm from the edges, because printers can't print right up to them
+function layoutCard(L, enc){
+  const W = CARD.w, H = CARD.h, m = CARD.m, ops = [], warn = [], pw = W - 2 * m, mid = 114, cx = W / 2, room = pw - 14;
+  const rect = (x, y, w, h, c) => ops.push({t: "r", x, y, w, h, c});
+  const text = (s, x, y, size, wt, c, al = "left", rtl = false) => ops.push({t: "t", s, x, y, size, wt, c, al, rtl});
+  const fit = (s, size, wt, w) => Math.min(size, size * w / (tw(s, size, wt) || 1));
+  const ink = inkOn(L.bg), bink = inkOn(L.band), kind = kindOf(L), kg = L.w ? " kg" : "", {head, big, tags, hasT} = words4(L);
+  rect(0, 0, W, H, "#ffffff");
+  rect(m, m, pw, mid - m, L.band);
+  if(L.bg.toLowerCase() !== "#ffffff") rect(m, mid, pw, H - m - mid, L.bg);
+  if(L.band.toLowerCase() === L.bg.toLowerCase()) rect(m, mid - .4, pw, .8, ink);
+
+  // Coloured half: tag, deal, price, small lines
+  let top = m + 6; const xl = m + 7, xr = W - m - 7;
+  const tF = kind && kind !== "pct" ? "PROMO" : tags[0], tA = tags[2];
+  if(hasT && (tF || tA)){
+    const w = (tF ? tw(tF, 13, 800) : 0) + (tA ? tw(tA, 13, 800) : 0) + (tF && tA ? 6 : 0), ts = Math.min(13, 13 * room / w);
+    if(tF) text(tF, xl, top + ts * .74, ts, 800, bink);
+    if(tA) text(tA, xr, top + ts * .74, ts, 800, bink, "right", true);
+    top += 14;
+  }
+  const sub = [], qty = UNITS[L.qu] && L.q > 0 && !L.w;
+  if(["nfor", "xfory", "second"].includes(kind)) sub.push("1" + kg + " = " + dt(L.old) + " DT" + (kind === "nfor" ? "" : "     " + taken(L) + " = " + dt(L.price) + " DT"));
+  if(L.w && !["nfor", "xfory", "second"].includes(kind)) sub.push(L.unit ? "le kg     100 g = " + dt(Math.round(L.price / 10)) + " DT" : "le kg");
+  const heads = head.filter(Boolean), hl = heads.length === 2 && tw(head[0], 10, 800) + tw(head[1], 10, 800) + 8 > room ? 2 : heads.length ? 1 : 0;
+  const hs = !hl ? 0 : hl === 2 ? Math.min(...heads.map(x => fit(x, 15, 800, room))) : Math.min(15, 15 * room / (heads.reduce((a, x) => a + tw(x, 15, 800), 0) + (heads.length - 1) * 8));
+  if(hl && hs < 7) warn.push("wDeal");
+  const words = kind === "xfory" || kind === "second", off = words ? .07 : 0;
+  const priceW = s => tw(big.a, s, 800) + s * .035 + Math.max(s * off + tw(big.b[0], s * big.b[1], 800), s * .07 + tw(big.c[0], s * big.c[1], 800));
+  const area = mid - 6 - top, hh = hl ? hs * (hl === 2 ? 1.9 : .8) + 10 : 0, sh = sub.length ? 7 + 5 : 0;
+  const ps = Math.min(100 * room / priceW(100), (area - hh - sh) / .7, 96), cap = ps * .7;
+  let y = top + (area - hh - cap - sh) / 2, hh2 = hh;
+  if(hl){
+    y += 3; hh2 -= 3;
+    const w = heads.reduce((a, x) => a + tw(x, hs, 800), 0) + (heads.length - 1) * 8; let x = cx - w / 2;
+    if(hl === 2){ text(head[0], cx, y + hs * .74, hs, 800, L.pc, "center"); text(head[1], cx, y + hs * 1.8, hs, 800, L.pc, "center", true); }
+    else { if(head[0]){ text(head[0], x, y + hs * .74, hs, 800, L.pc); x += tw(head[0], hs, 800) + 8; } if(head[1]) text(head[1], x + tw(head[1], hs, 800), y + hs * .74, hs, 800, L.pc, "right", true); }
+    y += hh2;
+  }
+  const x0 = cx - priceW(ps) / 2, mx = x0 + tw(big.a, ps, 800) + ps * .035;
+  const side = ([w, k, rtl], x, yy) => text(w, rtl ? x + tw(w, ps * k, 800) : x, yy, ps * k, 800, L.pc, rtl ? "right" : "left", rtl);
+  text(big.a, x0, y + cap, ps, 800, L.pc);
+  side(big.b, mx + ps * off, y + ps * big.b[1] * .7); side(big.c, mx + ps * .07, y + cap);
+  if(sub.length){ const z = fit(sub[0], 7, 700, room); text(sub[0], cx, y + cap + 7 + z * .74, z, 700, bink, "center"); }
+
+  // White half: names, contents, old price, barcode
+  const mods = L.bar && enc ? enc.bits.length + enc.l + enc.r : 0, was = tags[1], foot = mods || was ? H - m - 32 : H - m - 6;
+  // A long name goes on two lines, cut where the lines are the most even
+  const lines = (s, size, wt) => {
+    if(!s || tw(s, size, wt) <= room) return s ? [s] : [];
+    const w = s.split(/\s+/); let best = [s], bw = tw(s, size, wt);
+    for(let i = 1; i < w.length; i++){ const a = [w.slice(0, i).join(" "), w.slice(i).join(" ")], x = Math.max(...a.map(v => tw(v, size, wt))); if(x < bw){ bw = x; best = a; } }
+    return best;
+  };
+  const NM = [[L.fr, 19, false], [L.ar, 19, true]].flatMap(([s, z, rtl]) => { const l = lines(s, z, 800), k = Math.min(z, ...l.map(v => fit(v, z, 800, room))); if(l.length && k < 6) warn.push("wName"); return l.map(v => ({s: v, z: k, rtl})); });
+  if(qty) NM.push({s: num(L.q) + " " + UNITS[L.qu][0] + (L.unit && L.price && !words && kind !== "nfor" ? "  ·  " + dt(Math.round(L.price * UNITS[L.qu][2] / L.q)) + " DT / " + UNITS[L.qu][3] : ""), z: 8, rtl: false, wt: 500});
+  const nh = () => NM.reduce((a, n) => a + n.z * 1.2, 0), space = foot - mid - 6;
+  if(nh() > space){ const k = space / nh(); NM.forEach(n => { n.z *= k; }); }
+  let ny = mid + 3 + (foot - mid - 3 - nh()) / 2;
+  NM.forEach(n => { n.z = fit(n.s, n.z, n.wt || 800, room); text(n.s, cx, ny + n.z * .92, n.z, n.wt || 800, ink, "center", n.rtl); ny += n.z * 1.2; });
+  if(was){
+    const l = mods ? xl : cx, z = mods ? 13 : 15, s = was + " DT", w = tw(s, z, 700), x = mods ? xl : cx - w / 2;
+    text("Au lieu de", l, foot + 8, 6, 500, ink, mods ? "left" : "center");
+    text(s, x, foot + 22, z, 700, ink); rect(x - 1, foot + 22 - z * .38, w + 2, .9, L.band === L.bg ? ink : L.band);
+  }
+  if(mods){
+    const mod = Math.max(.264, Math.min(.5, (was ? 58 : 90) / mods)), w = mods * mod, x = was ? xr - w : cx - w / 2, by = foot + 1, b = enc.bits, code = String(L.code).trim();
+    if(mod * mods > (was ? 66 : room)) warn.push("wBar");
+    if(L.bg.toLowerCase() !== "#ffffff") rect(x, by, w, 29, "#ffffff");
+    let i = 0; while(i < b.length){ if(b[i] === "1"){ let j = i; while(b[j] === "1") j++; rect(x + (enc.l + i) * mod, by + 1, (j - i) * mod, 20, "#000000"); i = j; } else i++; }
+    const dg = Math.min(5, 5 * enc.bits.length * mod / tw(code, 5, 500)); text(code, x + w / 2, by + 22 + dg * .74, dg, 500, "#111111", "center");
+  }
+  return {W, H, ops, card: true, warn: [...new Set(warn)]};
+}
 export function layout(L, enc){
+  if(L.card) return layoutCard(L, enc);
   const W = L.mmW, H = L.mmH, ops = [], warn = [];
   const rect = (x, y, w, h, c) => ops.push({t: "r", x, y, w, h, c});
   const text = (s, x, y, size, wt, c, al = "left", rtl = false) => ops.push({t: "t", s, x, y, size, wt, c, al, rtl});
@@ -138,15 +237,11 @@ export function layout(L, enc){
 
   // The deal: a line above the price ("2 pour"), or big words in place of the price ("2+1 gratuit")
   const kind = kindOf(L), hs = (wide ? 4 : 3.3) * u, kg = L.w ? " kg" : "";
-  const head = kind === "nfor" ? [L.dn + kg + " pour", L.dn + (L.w ? " كغ" : "") + " بـ"] : kind === "custom" ? [L.dF.trim(), L.dA.trim()] : ["", ""];
+  const {head, big, tags, hasT} = words4(L);
   let hk = 1;
   // On small labels a deal in your own words takes two lines
   const two = !wide && kind === "custom" && !!head[0] && !!head[1];
   const headW = () => { const a = head.map(x => x ? tw(x, hs * hk, 800) : 0); return two ? Math.max(...a) : a[0] + a[1] + (a[0] && a[1] ? 2 * u : 0); };
-  const [din, mil] = dt(L.price).split(",");
-  const big = kind === "xfory" ? {a: L.dn + "+" + L.dm, b: ["gratuit", .27, false], c: ["مجانًا", .3, true]}
-    : kind === "second" ? {a: "−" + L.dp + "%", b: ["sur le " + L.dn + "e", .25, false], c: ["على الـ" + L.dn, .28, true]}
-    : {a: din, b: ["," + mil, .435, false], c: ["DT", .25, false]};
 
   // Small lines under the price
   const sub = [], sz = (wide ? 2.9 : 2.5) * u;
@@ -160,7 +255,6 @@ export function layout(L, enc){
   const lineW = l => l.reduce((a, [s, w]) => a + tw(s, sz, w), 0), subW = Math.max(0, ...sub.map(lineW));
 
   // Right side: tag and barcode. Bars are never thinner than a scanner can read (0.264 mm)
-  const tags = kind ? [kind === "pct" ? "−" + L.dp + " %" : "Promo", (["price", "pct"].includes(kind) || kind === "custom" && L.old > L.price) ? dt(L.old) : "", ["price", "pct"].includes(kind) ? "تخفيض" : "عرض"] : [L.tagF, "", L.tagA], hasT = L.style === "promo" || !!(L.tagF || L.tagA);
   const mods = L.bar && enc ? enc.bits.length + enc.l + enc.r : 0;
   let ts = (wide ? 3.5 : 2.9) * u * (mods ? 1 : 1.35);
   const chip = L.style === "promo", pad = chip ? 1.4 * u : 0, gap = 1.6 * u;
@@ -238,6 +332,12 @@ function drawOps(c, ops, s, ox = 0, oy = 0){
 // Labels are placed in rows of the same height, the biggest first, so every row is cut with one straight line.
 const A4 = {w: 210, h: 297, x: 10, y: 14, uw: 190, uh: 246, rule: 266};
 export function arrange(items){   // items: [{lay, key}], one entry per printed label
+  const cards = items.filter(i => i.lay.card), small = arrangeSmall(items.filter(i => !i.lay.card));
+  // Cards: two side by side on a sheet turned sideways, cut once down the middle
+  for(let i = 0; i < cards.length; i += 2) small.push({w: A4.h, h: A4.w, card: true, n: small.length + 1, x0: 0, marks: [], cuts: [[CARD.w, 0, CARD.w, CARD.h]], cells: cards.slice(i, i + 2).map((c, j) => ({...c, x: j * CARD.w, y: 0}))});
+  return small;
+}
+function arrangeSmall(items){
   const by = [...items].sort((a, b) => b.lay.H - a.lay.H || b.lay.W - a.lay.W || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
   const rows = [];
   by.forEach(it => {
@@ -271,13 +371,14 @@ export function arrange(items){   // items: [{lay, key}], one entry per printed 
 }
 // The line to check with a ruler, and the note under it
 function footer(pg, total, txt, rtl){
+  if(pg.card) return [];   // no room for it, and the size of a card doesn't have to be exact
   const x = A4.x + 5, y = A4.rule, k = "#000000", o = [{t: "r", x, y: y + 1.85, w: 50, h: .3, c: k}, {t: "r", x, y, w: .3, h: 4, c: k}, {t: "r", x: x + 49.7, y, w: .3, h: 4, c: k}];
   o.push({t: "t", s: txt.rule, x: rtl ? A4.w - x : x, y: y + 9, size: 3.2, wt: 700, c: k, al: rtl ? "right" : "left", rtl});
   o.push({t: "t", s: txt.page(pg.n, total), x: rtl ? A4.w - x : x, y: y + 14, size: 3, wt: 500, c: k, al: rtl ? "right" : "left", rtl});
   return o;
 }
 export function paintSheet(cv, pg, total, txt, rtl, s){
-  cv.width = A4.w * s; cv.height = A4.h * s;
+  cv.width = (pg.w || A4.w) * s; cv.height = (pg.h || A4.h) * s;
   const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height);
   pg.cells.forEach(l => drawOps(c, l.lay.ops, s, l.x, l.y));
   const lines = (a, col, dash, w) => { c.strokeStyle = col; c.lineWidth = w * s; c.setLineDash(dash.map(d => d * s)); c.beginPath(); a.forEach(([a, b, d, e]) => { c.moveTo(a * s, b * s); c.lineTo(d * s, e * s); }); c.stroke(); };
@@ -305,16 +406,17 @@ export async function makePdf(pages, txt, rtl){
     for(const o of ops){
       if(o.t === "r"){ out += `${rgb(o.c)} rg ${f(o.x * MM)} ${f((H - o.y - o.h) * MM)} ${f(o.w * MM)} ${f(o.h * MM)} re f\n`; continue; }
       if(!o.s.trim()) continue;
-      setText(c, o, DOTS);
+      const DT = o.size > 20 ? DOTS / 2 : DOTS;   // very big letters need fewer dots to look sharp
+      setText(c, o, DT);
       const m = c.measureText(o.s), l = Math.ceil(m.actualBoundingBoxLeft) + 3, a = Math.ceil(m.actualBoundingBoxAscent) + 3;
       const w = l + Math.ceil(m.actualBoundingBoxRight) + 3, h = a + Math.ceil(m.actualBoundingBoxDescent) + 3;
       if(!(w > 6 && h > 6)) continue;
-      cv.width = w; cv.height = h; setText(c, o, DOTS); c.fillStyle = "#000"; c.fillText(o.s, l, a);
+      cv.width = w; cv.height = h; setText(c, o, DT); c.fillStyle = "#000"; c.fillText(o.s, l, a);
       const px = c.getImageData(0, 0, w, h).data, row = (w + 7) >> 3, bits = new Uint8Array(row * h);
       for(let y = 0; y < h; y++) for(let x = 0; x < w; x++) if(px[(y * w + x) * 4 + 3] > 127) bits[y * row + (x >> 3)] |= 128 >> (x & 7);
       const id = await stream(`/Type /XObject /Subtype /Image /ImageMask true /Decode [1 0] /Width ${w} /Height ${h} /BitsPerComponent 1`, bits);
       res.push(id);
-      out += `q ${rgb(o.c)} rg ${f(w / DOTS * MM)} 0 0 ${f(h / DOTS * MM)} ${f((o.x - l / DOTS) * MM)} ${f((H - o.y - (h - a) / DOTS) * MM)} cm /X${id} Do Q\n`;
+      out += `q ${rgb(o.c)} rg ${f(w / DT * MM)} 0 0 ${f(h / DT * MM)} ${f((o.x - l / DT) * MM)} ${f((H - o.y - (h - a) / DT) * MM)} cm /X${id} Do Q\n`;
     }
     return out;
   }
@@ -322,18 +424,18 @@ export async function makePdf(pages, txt, rtl){
   add(""); add("");   // 1: catalogue, 2: page list, written at the end
   const forms = new Map(), kids = [];
   for(const pg of pages){
-    const res = []; let out = "";
+    const res = [], pH = pg.h || A4.h, pW = pg.w || A4.w; let out = "";
     for(const l of pg.cells){
       // The same label printed several times is stored once
       if(!forms.has(l.key)){ const r = [], d = await draw(l.lay.ops, l.lay.H, r); forms.set(l.key, await stream(`/Type /XObject /Subtype /Form /BBox [0 0 ${f(l.lay.W * MM)} ${f(l.lay.H * MM)}] ${xo(r)}`, enc.encode(d))); }
       const id = forms.get(l.key); res.push(id);
-      out += `q 1 0 0 1 ${f(l.x * MM)} ${f((A4.h - l.y - l.lay.H) * MM)} cm /X${id} Do Q\n`;
+      out += `q 1 0 0 1 ${f(l.x * MM)} ${f((pH - l.y - l.lay.H) * MM)} cm /X${id} Do Q\n`;
     }
-    const lines = a => a.map(([x1, y1, x2, y2]) => `${f(x1 * MM)} ${f((A4.h - y1) * MM)} m ${f(x2 * MM)} ${f((A4.h - y2) * MM)} l`).join(" ") + " S\n";
-    out += `0.54 G ${f(.12 * MM)} w [${f(MM)} ${f(MM)}] 0 d ` + lines(pg.cuts) + `0 G ${f(.2 * MM)} w [] 0 d ` + lines(pg.marks);
-    out += await draw(footer(pg, pages.length, txt, rtl), A4.h, res);
+    const lines = a => a.map(([x1, y1, x2, y2]) => `${f(x1 * MM)} ${f((pH - y1) * MM)} m ${f(x2 * MM)} ${f((pH - y2) * MM)} l`).join(" ") + " S\n";
+    out += `0.54 G ${f(.12 * MM)} w [${f(MM)} ${f(MM)}] 0 d ` + lines(pg.cuts) + `0 G ${f(.2 * MM)} w [] 0 d ` + (pg.marks.length ? lines(pg.marks) : "");
+    out += await draw(footer(pg, pages.length, txt, rtl), pH, res);
     const body = await stream("", enc.encode(out));
-    kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(A4.w * MM)} ${f(A4.h * MM)}] ${xo(res)} /Contents ${body} 0 R >>`));
+    kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(pW * MM)} ${f(pH * MM)}] ${xo(res)} /Contents ${body} 0 R >>`));
   }
   objs[0].dict = "<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None >> >>";
   objs[1].dict = `<< /Type /Pages /Count ${kids.length} /Kids [${kids.map(k => k + " 0 R").join(" ")}] >>`;
@@ -405,18 +507,19 @@ export function init(app){
   const bar = title => `<div class="bar"><button class="back" aria-label="${esc(t("back"))}"><svg width="28" height="28"><use href="#backI"/></svg></button><h2>${esc(title)}</h2></div>`;
 
   function openList(){
-    elL.innerHTML = bar(t("title")) + `<div class="pad"><button class="go" id="lbNew">${esc(t("add"))}</button><button class="lbprint" id="lbPrint">🖨️ ${esc(t("pr"))}</button><div id="lbDraft"></div>
+    elL.innerHTML = bar(t("title")) + `<div class="pad"><button class="go" id="lbNew">${esc(t("add"))}</button><button class="lbprint" id="lbNewC">${esc(t("addC"))}</button><button class="lbprint" id="lbPrint">🖨️ ${esc(t("pr"))}</button><div id="lbDraft"></div>
       <input id="lbQ" class="lbq" type="search" placeholder="${esc(t("search"))}" aria-label="${esc(t("search"))}" value="${esc(q)}"><div id="lbList" class="lblist"></div></div>`;
     elL.querySelector(".back").onclick = () => app.go(app.isMgr() ? "menu" : "home");
     $("#lbPrint").onclick = () => app.go("labelprint");
     $("#lbNew").onclick = async () => { if(await canDrop()) edit(null, blank()); };
+    $("#lbNewC").onclick = async () => { if(await canDrop()) edit(null, {...blank(), style: "promo", card: true, mmW: CARD.w, mmH: CARD.h, ...CARDS.promo}); };
     $("#lbQ").oninput = e => { q = e.target.value; drawList(); };
     drawList();
   }
   const canDrop = async () => !dirty() || await app.ask(t("leave"));
   function drawList(){
     const box = $("#lbList"); if(!box) return;
-    $("#lbNew").disabled = denied; $("#lbPrint").hidden = denied || !Object.keys(LAB).length;
+    $("#lbNew").disabled = $("#lbNewC").disabled = denied; $("#lbPrint").hidden = denied || !Object.keys(LAB).length;
     $("#lbDraft").innerHTML = dirty() ? `<div class="lbnote"><span>${esc(t("unsaved"))}: <b>${esc(lname(D) || "…")}</b></span><button id="lbGo">${esc(t("go"))}</button></div>` : "";
     if(dirty()) $("#lbGo").onclick = () => app.go("labeledit");
     if(denied){ box.innerHTML = `<p class="lbnote bad">${esc(t("noRules"))}</p>`; return; }
@@ -429,7 +532,7 @@ export function init(app){
     if(now === drawn && box.firstElementChild) return;
     drawn = now;
     box.innerHTML = rows.map(([i, L]) => { const c = change(L);
-      return `<article class="lbcard" data-i="${esc(i)}"><button class="lbprev" data-a="edit" aria-label="${esc(t("edit") + " " + lname(L))}"><canvas width="1" height="1" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></button>
+      return `<article class="lbcard" data-i="${esc(i)}"><button class="lbprev${L.card ? " lbbig" : ""}" data-a="edit" aria-label="${esc(t("edit") + " " + lname(L))}"><canvas width="1" height="1" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></button>
         ${c ? `<div class="lbnote ${c.gone ? "" : "bad"}"><span>${c.gone ? "" : "⚠ "}${esc(c.gone ? t("gone") : t("chg", {a: dt(c.a), b: dt(c.b)}))}</span>${c.gone ? "" : `<button data-a="upd">${esc(t("upd"))}</button>`}</div>` : ""}
         <div class="lbacts"><button data-a="edit">${esc(t("edit"))}</button><button data-a="dup">${esc(t("dup"))}</button><button data-a="del" class="warn">${esc(t("del"))}</button></div></article>`; }).join("");
     watch(box);
@@ -470,7 +573,7 @@ export function init(app){
     if(k === "price" && !(L.old > L.price)) return "eOld";
     if(k === "nfor" && !(L.price < L.old * L.dn)) return "eCheaper";
     if(!(L.q >= 0)) return "eQty";
-    if(!(L.mmW >= 60 && L.mmW <= 190 && L.mmH >= 26 && L.mmH <= 120)) return "eSize";
+    if(!L.card && !(L.mmW >= 60 && L.mmW <= 190 && L.mmH >= 26 && L.mmH <= 120)) return "eSize";
     return "";
   }
   const err = k => { $("#lbErr").textContent = k ? t(k) : ""; };
@@ -490,8 +593,8 @@ export function init(app){
         <div class="lb2 lbdeal">${f.map(a => box(...a)).join("")}</div><div id="lbProfit"></div><p class="lbtill">${esc(t("till"))}</p>`;
     };
     const color = (k, l) => `<label class="lbcol"><input type="color" id="lb_${k}" value="${D[k]}"><span>${esc(t(l))}</span></label>`;
-    const std = SIZES.findIndex(s => s[0] === D.mmW && s[1] === D.mmH);
-    elE.innerHTML = bar(t(id ? "editT" : "newT")) + `
+    const std = D.card ? -2 : SIZES.findIndex(s => s[0] === D.mmW && s[1] === D.mmH);
+    elE.innerHTML = bar(t(D.card ? (id ? "editC" : "newC") : id ? "editT" : "newT")) + `
       <div class="lbstage"><canvas id="lbCv" role="img"></canvas><small id="lbReal"></small><p id="lbWarn" class="warn" role="status"></p></div>
       <form class="pad" id="lbForm">
         <label class="f" for="lbImp" style="margin-top:0">${esc(t("imp"))}</label><input id="lbImp" type="search" autocomplete="off" placeholder="${esc(t("impPh"))}"><div id="lbHits"></div><div id="lbLink"></div>
@@ -504,9 +607,9 @@ export function init(app){
         ${inp("code", 'autocomplete="off" dir="ltr"')}
         <details${openD.c ? " open" : ""} id="lbDc"><summary>${esc(t("colors"))}</summary><div class="lbcols">${color("band", "cBand")}${color("bg", "cBg")}${color("pc", "cPrice")}</div><button type="button" class="link" id="lbReset">${esc(t("reset"))}</button></details>
         <details${openD.s ? " open" : ""} id="lbDs"><summary>${esc(t("size"))}</summary>
-          <select id="lbSize" aria-label="${esc(t("size"))}">${SIZES.map((s, i) => `<option value="${i}" ${i === std ? "selected" : ""}>${s[0]} × ${s[1]} mm</option>`).join("")}<option value="-1" ${std < 0 ? "selected" : ""}>${esc(t("custom"))}</option></select>
-          <div class="lb2" id="lbCus" ${std < 0 ? "" : "hidden"}><div><label class="f" for="lb_mmW">${esc(t("wmm"))}</label><input id="lb_mmW" inputmode="decimal"></div><div><label class="f" for="lb_mmH">${esc(t("hmm"))}</label><input id="lb_mmH" inputmode="decimal"></div></div>
-          ${chk("bar", "sBar")}${chk("unit", "sUnit")}${chk("left", "left")}</details>
+          <select id="lbSize" aria-label="${esc(t("size"))}">${SIZES.map((s, i) => `<option value="${i}" ${i === std ? "selected" : ""}>${s[0]} × ${s[1]} mm</option>`).join("")}<option value="card" ${D.card ? "selected" : ""}>${esc(t("cardS"))}</option><option value="-1" ${std === -1 ? "selected" : ""}>${esc(t("custom"))}</option></select>
+          <div class="lb2" id="lbCus" ${std === -1 ? "" : "hidden"}><div><label class="f" for="lb_mmW">${esc(t("wmm"))}</label><input id="lb_mmW" inputmode="decimal"></div><div><label class="f" for="lb_mmH">${esc(t("hmm"))}</label><input id="lb_mmH" inputmode="decimal"></div></div>
+          ${D.card ? `<p class="lbhelp">${esc(t("cardH"))}</p>` : ""}${chk("bar", "sBar")}${chk("unit", "sUnit")}${D.card ? "" : chk("left", "left")}</details>
         <div class="err" id="lbErr" role="alert"></div>
         <button class="go" type="submit">${esc(t("save"))}</button>
         ${id ? `<div class="lbacts" style="margin-top:12px"><button type="button" id="lbDup">${esc(t("dup"))}</button><button type="button" id="lbDel" class="warn">${esc(t("del"))}</button></div>` : ""}
@@ -518,7 +621,7 @@ export function init(app){
       e.value = V[k];
       e.oninput = () => { const v = e.value; D[k] = k === "price" || k === "old" ? Math.max(0, toM(app.latin(v)) || 0) : ["q", "mmW", "mmH", "dn", "dm", "dp"].includes(k) ? n(v) : v; derive(D); err(""); preview(); };
     }
-    for(const k of ["w", "bar", "unit", "left"]) $("#lb_" + k).onchange = e => { D[k] = e.target.checked; if(k === "w"){ fixW(D); derive(D); redraw(); } else preview(); };
+    for(const k of ["w", "bar", "unit", "left"]) if($("#lb_" + k)) $("#lb_" + k).onchange = e => { D[k] = e.target.checked; if(k === "w"){ fixW(D); derive(D); redraw(); } else preview(); };
     for(const k of ["band", "bg", "pc"]) $("#lb_" + k).oninput = e => { D[k] = e.target.value; preview(); };
     if($("#lb_qu")) $("#lb_qu").onchange = e => { D.qu = e.target.value; preview(); };
     if($("#lbDeal")) $("#lbDeal").onchange = e => {
@@ -532,9 +635,12 @@ export function init(app){
       derive(D); redraw(); $("#lbDeal").focus();
     };
     elE.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { setStyle(b.dataset.s); redraw(); });
-    $("#lbReset").onclick = () => { Object.assign(D, STYLES[D.style]); redraw(); };
+    $("#lbReset").onclick = () => { Object.assign(D, colsOf(D)); redraw(); };
     $("#lbDc").ontoggle = e => { openD.c = e.target.open; }; $("#lbDs").ontoggle = e => { openD.s = e.target.open; };
-    $("#lbSize").onchange = e => { const s = SIZES[e.target.value]; $("#lbCus").hidden = !!s; if(s){ [D.mmW, D.mmH] = s; $("#lb_mmW").value = s[0]; $("#lb_mmH").value = s[1]; } preview(); };
+    $("#lbSize").onchange = e => {
+      const c = e.target.value === "card";
+      if(c !== D.card){ D.card = c; [D.mmW, D.mmH] = c ? [CARD.w, CARD.h] : SIZES[e.target.value] || SIZES[0]; Object.assign(D, colsOf(D)); openD.s = true; redraw(); return; }
+      const s = SIZES[e.target.value]; $("#lbCus").hidden = !!s; if(s){ [D.mmW, D.mmH] = s; $("#lb_mmW").value = s[0]; $("#lb_mmH").value = s[1]; } preview(); };
     $("#lbImp").oninput = e => hits(e.target.value);
     $("#lbImp").onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); const v = e.target.value.trim(), p = app.P()[v] || found(v)[0]; if(p) take(p); } };
     elE.querySelector(".back").onclick = async () => { if(await canDrop()){ D = null; id = null; app.go("labels"); } };
@@ -545,7 +651,7 @@ export function init(app){
   const openD = {c: false, s: false};
   function redraw(){ const y = window.scrollY; openEdit(); window.scrollTo(0, y); }
   function setStyle(s){
-    const old = D.style; D.style = s; Object.assign(D, STYLES[s]);
+    const old = D.style; D.style = s; Object.assign(D, colsOf(D));
     // The product's own price becomes the crossed-out price of a promotion, and comes back when leaving it
     if(s === "promo" && old !== "promo" && !D.old) D.old = D.price;
     if(old === "promo" && s !== "promo"){ if(D.old) D.price = D.old; D.old = 0; }
@@ -578,7 +684,7 @@ export function init(app){
     const cv = $("#lbCv"); if(!cv || fontOk === null) return;
     showProfit();
     const L = clean(D), l = lay(L);
-    paint(cv, l, Math.max(8, 700 / l.W));
+    paint(cv, l, l.card ? 5 : Math.max(8, 700 / l.W));
     cv.setAttribute("aria-label", t("preview") + ": " + [L.fr, L.ar, dt(L.price) + " DT"].filter(Boolean).join(", "));
     $("#lbReal").textContent = t("real", {a: num(L.mmW), b: num(L.mmH)});
     $("#lbWarn").textContent = [...l.warn, ...(fontOk ? [] : ["noFont"])].map(k => t(k)).join(" ");
@@ -635,7 +741,7 @@ export function init(app){
     if(now === drawn && box.firstElementChild) return;
     drawn = now;
     box.innerHTML = rows.length ? rows.map(([i, L]) => { const c = change(L);
-      return `<article class="lbcard" data-i="${esc(i)}"><div class="lbprev"><canvas width="1" height="1" role="img" aria-label="${esc(lname(L))}" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></div>
+      return `<article class="lbcard" data-i="${esc(i)}"><div class="lbprev${L.card ? " lbbig" : ""}"><canvas width="1" height="1" role="img" aria-label="${esc(lname(L))}" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></div>
         ${c && !c.gone ? `<p class="lbnote bad">⚠ ${esc(app.isMgr() ? t("chg", {a: dt(c.a), b: dt(c.b)}) : t("chgS", {b: dt(c.b)}))}</p>` : ""}
         <div class="lpq"><button data-d="-1" aria-label="${esc(t("less") + " " + lname(L))}">−</button><output>${SEL[i] || 0}</output><button data-d="1" aria-label="${esc(t("more") + " " + lname(L))}">+</button></div></article>`; }).join("") : `<p class="lbempty">${esc(t("emptyQ"))}</p>`;
     watch(box);
@@ -676,7 +782,7 @@ export function init(app){
   function watch(box){
     if(eye) eye.disconnect();
     if(fontOk === null) return;
-    eye = new IntersectionObserver(es => es.forEach(e => { const L = LAB[e.target.closest(".lbcard").dataset.i]; if(e.isIntersecting && L) paint(e.target, lay(L), 8); else e.target.width = e.target.height = 1; }), {rootMargin: "500px"});
+    eye = new IntersectionObserver(es => es.forEach(e => { const L = LAB[e.target.closest(".lbcard").dataset.i]; if(e.isIntersecting && L) paint(e.target, lay(L), L.card ? 5 : 8); else e.target.width = e.target.height = 1; }), {rootMargin: "500px"});
     box.querySelectorAll("canvas").forEach(cv => eye.observe(cv));
   }
   const open = v => { drawn = ""; if(v === "labels") openList(); else if(v === "labelprint") openPrint(); else openEdit(); };

@@ -152,6 +152,10 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.23
+
+- Promo cards: half an A4 sheet, on the shelf labels page. The deal in a big coloured half, the product's name in the other. Two cards per sheet, one cut down the middle. Every kind of deal works, and a saved label can be turned into a card (Size and layout).
+
 ## What's new in v2.22
 
 - A sound for new messages while the app is open (Settings > This device): five tones or none, chosen on each device. Android phones also vibrate.

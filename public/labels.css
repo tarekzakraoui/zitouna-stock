@@ -5,6 +5,7 @@
 .lbempty{color:var(--mut);text-align:center;margin:18px 0}
 .lbcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px}
 .lbprev{padding:0;border:1px solid #cfd4c6;border-radius:4px;overflow:hidden;background:#fff;display:block;min-height:0}
+.lbbig{width:min(100%,220px);align-self:center}
 .lbprev canvas,.lbstage canvas{display:block;width:100%;height:auto}
 .lbacts{display:flex;gap:8px}
 .lbacts button{flex:1;padding:0 8px;min-height:44px;font-size:15px}
