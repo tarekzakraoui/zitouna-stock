@@ -1,4 +1,5 @@
 // Zitouna Stock – shelf labels.
+// Copyright © 2026 Tarek Zakraoui. All rights reserved.
 // Loaded only when the page is opened. It never changes a product (it can add one, after asking):
 // the only thing it saves is the "labels" collection (one document per label).
 // Every label is drawn from one list of shapes measured in millimetres (see layout),
@@ -692,7 +693,7 @@ export function init(app){
     elL.querySelector(".back").onclick = () => app.go(app.isMgr() ? "menu" : "home");
     $("#lbPrint").onclick = () => app.go("labelprint");
     $("#lbNew").onclick = async () => { if(await canDrop()) edit(null, blank()); };
-    $("#lbNewP").onclick = async () => { if(await canDrop()) edit(null, {...blank(), style: "promo", poster: true, mmW: 297, mmH: 420, bar: false, shop: "Zitouna Market", shape: "burst", ...CARDS.promo, pc: "#c21d12"}); };
+    $("#lbNewP").onclick = async () => { if(await canDrop()) edit(null, {...blank(), style: "promo", poster: true, mmW: 297, mmH: 420, bar: false, shop: app.shopName(), shape: "burst", ...CARDS.promo, pc: "#c21d12"}); };
     $("#lbNewC").onclick = async () => { if(await canDrop()) edit(null, {...blank(), style: "promo", card: true, mmW: CARD.w, mmH: CARD.h, ...CARDS.promo}); };
     $("#lbQ").oninput = e => { q = e.target.value; drawList(); };
     drawList();
@@ -1037,7 +1038,7 @@ export function init(app){
     try {
       await ready; await Promise.all(Object.keys(SEL).map(i => LAB[i] && needPic(i, LAB[i])));
       const pages = sheets(), blob = await makePdf(pages, txt(), app.lang() === "ar"), d = new Date(), z = n => String(n).padStart(2, "0");
-      const file = new File([blob], `Zitouna_${pages.every(p => p.poster) ? "affiches" : "etiquettes"}_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.pdf`, {type: "application/pdf"});
+      const file = new File([blob], `${app.shopName().normalize("NFD").replace(/[^A-Za-z0-9]+/g, " ").trim().replace(/ /g, "_") || "Magasin"}_${pages.every(p => p.poster) ? "affiches" : "etiquettes"}_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.pdf`, {type: "application/pdf"});
       // If the choice changed while it was being made, that PDF is thrown away
       if(was === JSON.stringify([SEL, drawn, app.lang()])) pdf = {file, url: URL.createObjectURL(file)};
     } catch(e) { app.toast(t("pdfErr")); }

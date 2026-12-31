@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Copyright © 2026 Tarek Zakraoui. All rights reserved. -->
+<meta name="author" content="Tarek Zakraoui">
 <title>Zitouna Stock</title>
 <meta name="theme-color" content="#3f8f2c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -147,6 +149,9 @@ label.f i{color:var(--red);font-style:normal}
 /* bars + scan */
 .bar{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:6px;padding:8px 8px;min-height:60px}
 .bar h2{flex:1;text-align:center;font-size:21px;font-weight:700;padding-inline-end:48px}
+.shopl{max-width:170px;max-height:84px;object-fit:contain}.login .shopl,.badge .shopl{display:block;margin:0 auto 8px}.shopl[hidden]{display:none!important}#v-home .shopl{max-width:clamp(52px,20vw,110px);max-height:clamp(44px,8.8vh,74px)}@media(prefers-color-scheme:dark){.shopl,.shnew{background:#fff;border-radius:10px;padding:5px}}
+.copyr{text-align:center;color:var(--mut);font-size:14px;margin:18px 0 6px}
+.shopn{overflow-wrap:anywhere}#v-home .shopn.long{font-size:clamp(16px,4.6vw,24px)}.login .shopn.long{font-size:clamp(24px,6.5vw,34px)}.shprev{min-height:76px;display:grid;place-items:center;background:var(--soft);border-radius:12px;padding:10px;margin-bottom:10px;color:var(--mut);text-align:center}.shnew{max-width:100%;max-height:110px}
 .bar:has(.homeb) h2{padding-inline-end:0}
 .back{background:none;border:0;color:#fff;width:48px;padding:0;display:grid;place-items:center}
 [dir=rtl] .back svg{transform:scaleX(-1)}
@@ -344,7 +349,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 </defs></svg>
 
 <main class="view login" id="v-login">
-  <div class="brand"><svg width="96" height="84"><use href="#logo"/></svg><h1>Zitouna<br>Market</h1><em data-t="appSub">Gestion de Stock</em></div>
+  <div class="brand"><img class="shopl" alt="" hidden><svg class="shopd" width="96" height="84"><use href="#logo"/></svg><h1 class="shopn">Zitouna<br>Market</h1><em data-t="appSub">Gestion de Stock</em></div>
   <form id="lgForm">
     <label class="f" for="lgEmail" style="margin-top:0" data-t="email">Email</label><input id="lgEmail" type="email" autocomplete="username" inputmode="email">
     <label class="f" for="lgPass" data-t="password">Mot de passe</label><input id="lgPass" type="password" autocomplete="current-password">
@@ -353,10 +358,11 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   </form>
   <p class="msg" id="lgMsg"></p>
   <div class="langs" style="margin-top:14px"><button data-l="fr">Français</button><button data-l="ar">العربية</button><button data-l="en">English</button></div>
+  <p class="copyr"><span>© 2026 Tarek Zakraoui</span> · <span data-t="rights">Tous droits réservés</span></p>
 </main>
 
 <main class="view lock" id="v-lock" hidden>
-  <svg width="84" height="74" aria-hidden="true"><use href="#logo"/></svg>
+  <img class="shopl" alt="" hidden><svg class="shopd" width="84" height="74" aria-hidden="true"><use href="#logo"/></svg>
   <h2 data-t="whoAreYou">Qui êtes-vous ?</h2>
   <p id="lockHelp" data-t="lockHelp">Tapez votre code PIN ou scannez votre badge</p>
   <div class="dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -378,8 +384,8 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 
 <main class="view" id="v-home" hidden>
   <div class="homehead">
-    <svg class="logo" width="84" height="74" aria-hidden="true"><use href="#logo"/></svg>
-    <div class="brand"><h1>Zitouna<br>Market</h1><em data-t="appSub">Gestion de Stock</em></div>
+    <img class="shopl" alt="" hidden><svg class="logo shopd" width="84" height="74" aria-hidden="true"><use href="#logo"/></svg>
+    <div class="brand"><h1 class="shopn">Zitouna<br>Market</h1><em data-t="appSub">Gestion de Stock</em></div>
     <button class="gear chbtn" data-go="chat" data-ta="hChat" aria-label="Messages"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.700h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><i class="chn" hidden></i></button>
     <button class="gear mo" hidden data-go="menu" data-ta="hMenu" aria-label="Menu"><i class="chn apn" hidden></i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
     <button class="gear" id="gearBtn" data-go="setup" data-ta="hSet" aria-label="Réglages"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
@@ -400,8 +406,8 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   </div>
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
-    <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.28</span>
+    <span><b class="shop1">Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
+    <span>v2.29</span>
   </div>
 </main>
 
@@ -631,6 +637,17 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="bar" style="background:#4b5a3c"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hSet">Réglages</h2></div>
   <div class="pad">
     <div class="card"><h3 data-t="lang">Langue</h3><div class="langs"><button data-l="fr">Français</button><button data-l="ar">العربية</button><button data-l="en">English</button></div></div>
+    <div class="card mo" hidden><h3 data-t="shT">Le magasin</h3><p data-t="shH"></p>
+      <form id="shForm">
+        <div class="shprev"><img class="shnew" alt="" hidden><span id="shNoL" data-t="shNoL"></span></div>
+        <div class="btns"><label class="btn"><span data-t="shPick">Choisir un logo</span><input type="file" id="shFile" accept="image/*" hidden></label><button type="button" id="shX" data-t="shDel">Enlever le logo</button></div>
+        <label class="f" for="shName" data-t="shN">Nom</label><input id="shName" maxlength="40" autocomplete="off">
+        <label class="f" for="shNameAr" data-t="shNa">Nom en arabe</label><input id="shNameAr" maxlength="40" dir="rtl" autocomplete="off">
+        <label class="f" for="shAddr" data-t="shA">Adresse</label><input id="shAddr" maxlength="90" autocomplete="off">
+        <label class="f" for="shTel" data-t="shP">Téléphone</label><input id="shTel" maxlength="30" inputmode="tel" autocomplete="off">
+        <div class="err" id="shErr" role="alert"></div>
+        <button class="go" type="submit" id="shSave" data-t="save">Enregistrer</button>
+      </form></div>
     <div class="card mo" hidden><h3 data-t="who">Votre nom</h3><input id="who" data-tp="whoPh" placeholder="Personne qui compte"></div>
     <div class="card mo" hidden>
       <h3 data-t="team">Équipe</h3>
@@ -665,6 +682,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
       </div>
     </div>
     <div class="card"><h3 data-t="account">Compte</h3><p id="acctTxt"></p><button id="outBtn" data-t="logout">Se déconnecter</button></div>
+    <p class="copyr"><span>© 2026 Tarek Zakraoui</span> · <span data-t="rights">Tous droits réservés</span></p>
   </div>
 </main>
 
@@ -722,8 +740,8 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 <div class="sheet" id="badgeSheet" hidden>
   <div class="panel">
     <div class="badge">
-      <svg width="84" height="74" viewBox="0 0 84 74" aria-hidden="true"><path d="M4 10h12l9 36h40l9-26H22" fill="none" stroke="#2c6b1d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 28h44M31 37h37M40 22v24M52 22v24M63 22v24" stroke="#3f8f2c" stroke-width="3"/><circle cx="31" cy="60" r="6" fill="#2c6b1d"/><circle cx="62" cy="60" r="6" fill="#2c6b1d"/><path d="M52 18C52 6 62 2 74 2c0 12-8 17-22 16z" fill="#5cb83a"/></svg>
-      <div style="font-weight:800;color:#2c6b1d">Zitouna Market</div>
+      <img class="shopl" alt="" hidden><svg class="shopd" width="84" height="74" viewBox="0 0 84 74" aria-hidden="true"><path d="M4 10h12l9 36h40l9-26H22" fill="none" stroke="#2c6b1d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 28h44M31 37h37M40 22v24M52 22v24M63 22v24" stroke="#3f8f2c" stroke-width="3"/><circle cx="31" cy="60" r="6" fill="#2c6b1d"/><circle cx="62" cy="60" r="6" fill="#2c6b1d"/><path d="M52 18C52 6 62 2 74 2c0 12-8 17-22 16z" fill="#5cb83a"/></svg>
+      <div class="shop1" style="font-weight:800;color:#2c6b1d">Zitouna Market</div>
       <h3 id="badgeName"></h3>
       <svg id="badgeBar" class="bc" hidden aria-hidden="true"></svg>
       <small data-t="badgeNote">Badge personnel – ne pas prêter</small>
@@ -1044,6 +1062,7 @@ function startData(){
   }, () => {});
   watchShops(); watchChat();
   unsubL = F.onSnapshot(F.doc(fs, "settings", "live"), d => { shopLive = d.exists(); $("#frRow").hidden = shopLive; if(shopLive && curView === "fresh") drawFresh(); }, () => {});
+  unsubSh = F.onSnapshot(F.doc(fs, "settings", "shop"), d => { if(d.exists() && d.data().list && d.data().list.name) setShop(d.data().list); }, () => {});
   unsubDp = F.onSnapshot(F.doc(fs, "settings", "deputies"), d => {
     if(d.exists() || !d.metadata.fromCache) depOk = true;
     const l = d.exists() ? d.data().list : null;
@@ -1084,9 +1103,60 @@ function stopData(){
   watchReps(); watchDels(); sent = null; sentMsg(""); dMust = false;
   if(unsubS){ unsubS(); unsubS = null; } SHOPS = []; curShop = null; shopSel = null;
   if(unsubM){ unsubM(); unsubM = null; }
+  if(unsubSh){ unsubSh(); unsubSh = null; }
   if(unsubDp){ unsubDp(); unsubDp = null; } DEP = {}; depOk = false;
   if(unsubL){ unsubL(); unsubL = null; }
 }
+// ---------- The shop's name and logo ----------
+// One place for every app: settings/shop, the same details as "My shop" in the till. The last ones received are kept on the device,
+// so the sign-in page has them too. Before that, the name comes from config.js (each shop's own copy of the app).
+Object.assign(TX.fr, {rights: "Tous droits réservés"}); Object.assign(TX.ar, {rights: "جميع الحقوق محفوظة"}); Object.assign(TX.en, {rights: "All rights reserved"});
+Object.assign(TX.fr, {shT: "Le magasin", shH: "Le nom et le logo s'affichent dans la caisse, cette application et celle des clients.", shPick: "Choisir un logo", shDel: "Enlever le logo", shNoL: "Pas de logo : le chariot vert est affiché.", shN: "Nom du magasin", shNa: "Nom en arabe (facultatif)", shA: "Adresse (sur les tickets)", shP: "Téléphone (sur les tickets)", shBad: "Cette image n'a pas pu s'ouvrir.", shNet: "Pas enregistré. Vérifiez Internet et réessayez."});
+Object.assign(TX.ar, {shT: "المتجر", shH: "يظهر الاسم والشعار في الصندوق وفي هذا التطبيق وفي تطبيق الزبائن.", shPick: "اختيار شعار", shDel: "إزالة الشعار", shNoL: "بدون شعار: تظهر العربة الخضراء.", shN: "اسم المتجر", shNa: "الاسم بالعربية (اختياري)", shA: "العنوان (على التذاكر)", shP: "الهاتف (على التذاكر)", shBad: "تعذر فتح هذه الصورة.", shNet: "لم يُحفظ. تحقق من الإنترنت وأعد المحاولة."});
+Object.assign(TX.en, {shT: "The shop", shH: "The name and logo show in the till, this app and the customers' app.", shPick: "Choose a logo", shDel: "Remove the logo", shNoL: "No logo: the green trolley is shown.", shN: "Shop name", shNa: "Name in Arabic (optional)", shA: "Address (on receipts)", shP: "Phone (on receipts)", shBad: "This picture couldn't be opened.", shNet: "Not saved. Check the internet and try again."});
+const SHOP0 = {name: "Zitouna Market", nameAr: "سوق الزيتونة", ...(window.ZITOUNA_SHOP || {})};
+const cleanShop = o => { const t = (k, n) => String(o && o[k] || "").trim().slice(0, n); return {name: t("name", 40) || SHOP0.name, nameAr: o && o.name ? t("nameAr", 40) : SHOP0.nameAr, logo: safeImg(o && o.logo) || "", address: t("address", 90), phone: t("phone", 30)}; };
+let SHOP = cleanShop(null), unsubSh = null, shLogo = "", shBusy = false;
+try { SHOP = cleanShop(JSON.parse(ls.get("zs_shop") || "null")); } catch(e) {}
+const shopName = () => lang === "ar" && SHOP.nameAr || SHOP.name;
+function drawBrand(){
+  const n = shopName(), i = n.indexOf(" "), long = n.length > 16;
+  $$(".shopn").forEach(e => { e.innerHTML = i < 0 ? esc(n) : esc(n.slice(0, i)) + "<br>" + esc(n.slice(i + 1)); e.classList.toggle("long", long); });
+  $$(".shop1").forEach(e => { e.textContent = n; });
+  $$(".shopl").forEach(e => { e.hidden = !SHOP.logo; if(SHOP.logo) e.src = SHOP.logo; else e.removeAttribute("src"); });
+  $$(".shopd").forEach(e => { e.style.display = SHOP.logo ? "none" : ""; });
+  document.title = n;
+}
+function setShop(o){
+  SHOP = cleanShop(o); ls.set("zs_shop", JSON.stringify(SHOP)); drawBrand();
+  if(!$("#shForm").contains(document.activeElement)) fillShop();   // what is being typed is left alone
+}
+function shPrev(){ const im = $(".shnew"); im.hidden = !shLogo; if(shLogo) im.src = shLogo; $("#shNoL").hidden = !!shLogo; $("#shX").disabled = !shLogo; }
+function fillShop(){ $("#shName").value = SHOP.name; $("#shNameAr").value = SHOP.nameAr; $("#shAddr").value = SHOP.address; $("#shTel").value = SHOP.phone; shLogo = SHOP.logo; $("#shErr").textContent = ""; shPrev(); }
+$("#shX").onclick = () => { shLogo = ""; shPrev(); };
+// Empty edges are trimmed so the logo shows as large as possible; PNG keeps it see-through
+$("#shFile").onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if(!f) return;
+  let L; try { L = await loadImg(f); } catch(x) { $("#shErr").textContent = T("shBad"); return; }
+  const w0 = L.img.naturalWidth || 300, h0 = L.img.naturalHeight || 300, k = Math.min(1, 1000 / Math.max(w0, h0)), c = document.createElement("canvas"), g = c.getContext("2d", {willReadFrequently: true});
+  c.width = Math.max(1, Math.round(w0 * k)); c.height = Math.max(1, Math.round(h0 * k)); g.drawImage(L.img, 0, 0, c.width, c.height); URL.revokeObjectURL(L.url);
+  const d = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for(let y = 0; y < c.height; y++) for(let x = 0; x < c.width; x++){ const i = (y * c.width + x) * 4; if(d[i + 3] > 12 && !(d[i] > 244 && d[i + 1] > 244 && d[i + 2] > 244)){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; } }
+  if(x1 < 0){ $("#shErr").textContent = T("shBad"); return; }
+  const w = x1 - x0 + 1, h = y1 - y0 + 1; let out = "", s = Math.min(1, 420 / w, 200 / h);
+  do { const o = document.createElement("canvas"); o.width = Math.max(1, Math.round(w * s)); o.height = Math.max(1, Math.round(h * s)); const q = o.getContext("2d"); q.imageSmoothingQuality = "high"; q.drawImage(c, x0, y0, w, h, 0, 0, o.width, o.height); out = o.toDataURL("image/png"); s *= .8; } while(out.length > 250000 && s > .05);
+  $("#shErr").textContent = ""; shLogo = out; shPrev();
+};
+$("#shForm").onsubmit = async e => {
+  e.preventDefault(); if(!isMgr || shBusy) return;
+  const v = {name: $("#shName").value.trim(), nameAr: $("#shNameAr").value.trim(), logo: shLogo, address: $("#shAddr").value.trim(), phone: $("#shTel").value.trim()};
+  if(!v.name){ $("#shErr").textContent = T("errName"); return; }
+  const ref = F.doc(fs, "settings", "shop"); shBusy = true; $("#shSave").disabled = true; $("#shErr").textContent = "";
+  // The details only the till knows (tax number, meal vouchers...) are kept
+  try { await F.runTransaction(fs, async x => { const d = await x.get(ref), was = d.exists() && d.data().list || {}; x.set(ref, {list: {showName: true, ...was, ...v}, at: Date.now()}, {merge: true}); }); document.activeElement.blur(); setShop(v); toast(T("saved")); }
+  catch(x) { $("#shErr").textContent = T("shNet"); }
+  shBusy = false; $("#shSave").disabled = false;
+};
 // Name saved with each change: the person who unlocked the device, or the manager's own name
 // Deputies: people of the team to whom the owner opened some of the manager's buttons (Settings > Team). They use their own PIN.
 // settings/deputies = {list: {person: {on, stock, appr, lab}}, any: {what: true when at least one person has it}}.
@@ -1334,7 +1404,7 @@ function applyText(){
   fillCats();
   ["aStock", "uQty", "cQty", "dQty"].forEach(id => unitBox(id, !document.querySelector(`.ug[data-for="${id}"]`).hidden));
   formUnit();
-  fillLockMin(); fillTone();
+  fillLockMin(); fillTone(); drawBrand();
   renderTeam();
   if(curView === "lock") lockMsgUpdate();
   setStatus();
@@ -1873,7 +1943,7 @@ function openLabels(){
   if(LB){ LB.show(curView); return; }
   if(!lbLoad){
     const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "labels.css"; document.head.appendChild(css);
-    lbLoad = import("./labels.js").then(m => m.init({F, fs, P: () => P, list, loaded: () => loaded, pname, who: whoName, lang: () => lang, isMgr: () => isMgr, canLab: () => can("lab"), latin, toM, esc, ask, toast, go, loadJB, addProduct: x => { put({code: x.code, fr: x.fr, ar: x.ar, en: "", cat: "other", price: x.price, img: "", ...(x.w ? {w: true} : {}), stock: 0, counted: null, addedBy: whoName(), addedAt: Date.now(), ...(isMgr ? {} : {wait: true})}); logEv(x.code, "add", {stock: 0}); }, homeB: () => HOME_B.replace("Accueil", T("homeB"))}));
+    lbLoad = import("./labels.js").then(m => m.init({F, fs, P: () => P, list, loaded: () => loaded, pname, who: whoName, lang: () => lang, isMgr: () => isMgr, canLab: () => can("lab"), latin, toM, esc, ask, toast, go, loadJB, addProduct: x => { put({code: x.code, fr: x.fr, ar: x.ar, en: "", cat: "other", price: x.price, img: "", ...(x.w ? {w: true} : {}), stock: 0, counted: null, addedBy: whoName(), addedAt: Date.now(), ...(isMgr ? {} : {wait: true})}); logEv(x.code, "add", {stock: 0}); }, shopName: () => SHOP.name, homeB: () => HOME_B.replace("Accueil", T("homeB"))}));
   }
   lbLoad.then(l => { LB = l; if(curView.startsWith("label")) LB.show(curView); }, () => { lbLoad = null; toast(T("loadErr")); });
 }
@@ -1947,7 +2017,7 @@ $("#sSend").onclick = async () => {
   sBusy = false;
 };
 function shopText(items, note, max = Infinity){
-  const L = ["🛒 " + T("hShop") + " – Zitouna Market", ""];
+  const L = ["🛒 " + T("hShop") + " – " + shopName(), ""];
   items.slice(0, max).forEach(x => L.push("• " + sName(x) + " : " + (x.w ? fmtG(x.qty) : x.qty)));
   if(items.length > max) L.push("…");
   if(note) L.push("", "📝 " + note);
@@ -2916,7 +2986,7 @@ function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on
 document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!$("#ask").hidden) finish(false); else if(!$("#cSheet").hidden) closeCount(); else if(!$("#dBig").hidden) $("#dBig").hidden = true; else if(!$("#dSheet").hidden) closeLine(); else if(!$("#hSheet").hidden) closeHist(); } });
 
 // ---------- Start ----------
-applyText();
+applyText(); fillShop();
 showLogin();
 loginMsg(T("loading"));
 // Updates by itself: looks for a new version when opened, when it comes back on screen and every half hour,

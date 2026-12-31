@@ -1,4 +1,5 @@
 // Zitouna Stock – posters, banners and the richer promo cards.
+// Copyright © 2026 Tarek Zakraoui. All rights reserved.
 // Used by labels.js. Everything is worked out in millimetres from the size chosen, so one design fits A4 to A0 and any banner.
 
 export const EDGE = 3;   // colours go 3 mm past the edge, for the print shop's knife

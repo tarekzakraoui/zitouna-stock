@@ -152,6 +152,12 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.29
+
+- Copyright line on the sign-in page and at the bottom of the settings.
+- The shop's name and logo are a setting (Settings > The shop, owner only) shared with the till and the customers' app through `settings/shop`. They show on the sign-in, PIN and main pages, the badges, the shopping lists and new posters.
+- For another shop's copy: change `public/config.js` (Firebase project, name) and `public/manifest.webmanifest` and `public/icons` (name and icon on the phone).
+
 ## What's new in v2.28
 
 - One product, one number: saving a label or card links it to the product with that number, or offers to add the product (stock 0). With no number, the lowest free one is taken (1, 2, 3...), as the till does for products without a barcode. A label never changes a product.
@@ -321,3 +327,7 @@ The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 wr
 - The stock check report shows who counted each difference and when, and the stock file now includes these details.
 
 **Update the Firebase rules (needed for v2.2):** in the Firebase console, open Firestore Database › Rules. Replace only the `match /products/{id} { ... }` block with the one from `firestore.rules` in this folder, keep your own emails, and click **Publish**. Until you do, the app works but history isn't saved, and the server doesn't block staff from changing stock.
+
+## Copyright
+
+Copyright © 2026 Tarek Zakraoui. All rights reserved. No copying, use or resale without his written permission. The Rubik font has its own licence (`public/fonts/OFL.txt`).
