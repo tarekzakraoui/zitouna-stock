@@ -56,6 +56,16 @@ Object.assign(TX.en, {addP: "+ New poster or banner", newP: "New poster", editP:
   photo: "Photo", phAdd: "Choose a photo", phChg: "Change the photo", phDel: "Remove the photo", phMove: "Move the photo with your finger on the preview.", phZoom: "Photo size", cut: "Remove the plain background", cutT: "Cut-out strength", phBad: "This photo couldn't be opened.", phRules: "Saved without the photo: publish the new Firebase rules first.", phWait: "Loading the photo…",
   wPic: "The photo is too small for this size and will look blurry. Use a bigger photo or make it smaller.", turn: "Landscape", wcm: "Width (cm)", hcm: "Height (cm)", eSizeP: "Size: 10 to 500 cm.", realP: "Real size: {a} × {b} cm", eNameP: "Write a name, a headline or a message.", sumP: "Designs: {n} · Pages: {p}", howP: "The PDF is already at real size. Send it to the print shop, for example by email or WhatsApp (as a document). A4 pages print at home at \"100%\"."});
 
+Object.assign(TX.fr, {tlT: "À la caisse", tlOff: "Cette offre n'est pas appliquée à la caisse.", tlOn: "✓ Active à la caisse : {x}", tlWait: "Prévue à la caisse : {x}", tlOver: "Terminée à la caisse : {x}", tlDiff: "⚠ La caisse a une autre offre : {x}", tlGo: "Appliquer à la caisse", tlUp: "Mettre la caisse à jour", tlStop: "Arrêter à la caisse", tlFrom: "Du (facultatif)", tlTo: "Au (facultatif)",
+  tlAsk: "Appliquer à la caisse ?\n{n} : {x}{d}", tlAskS: "Arrêter cette offre à la caisse ?\n{n} : {x}", tlDone: "Offre envoyée à la caisse", tlStopped: "Offre arrêtée à la caisse", tlNeed: "Choisissez d'abord un produit en haut de la page (« Remplir depuis un produit »).", tlCust: "Une offre écrite à la main ne peut pas être envoyée à la caisse. Choisissez un autre type d'offre.", tlLow: "Le prix de l'offre doit être plus bas que le prix du produit en caisse : {x}.", tlAppr: "Ce produit attend encore votre approbation.", tlKg: "Cette offre ne marche à la caisse qu'avec des produits à la pièce.", tlNet: "Pas envoyé. Vérifiez Internet et réessayez.", tlNo: "Firebase a refusé. Connectez-vous comme gérant.", tlDate: "La date de fin est avant la date de début.", tlOld: "Le prix normal écrit ici ({a}) n'est pas celui du produit ({b}). La caisse utilise celui du produit.", tlDel: "Cette offre est encore active à la caisse. L'arrêter aussi ?", tlMix: "Produits que le client peut mélanger", tlMixA: "Ajouter un produit…", tlNote: "La caisse reçoit l'offre dès qu'elle est connectée à Firebase.",
+  dl_to: "du {a} au {b}", dl_f: "à partir du {a}", dl_t: "jusqu'au {b}", chgU: "Le produit est maintenant vendu {u}.", uK: "au kilo", uP: "à la pièce"});
+Object.assign(TX.ar, {tlT: "في الصندوق", tlOff: "هذا العرض غير مطبق في الصندوق.", tlOn: "✓ مفعّل في الصندوق: {x}", tlWait: "مبرمج في الصندوق: {x}", tlOver: "انتهى في الصندوق: {x}", tlDiff: "⚠ في الصندوق عرض آخر: {x}", tlGo: "تطبيق في الصندوق", tlUp: "تحديث الصندوق", tlStop: "إيقاف في الصندوق", tlFrom: "من (اختياري)", tlTo: "إلى (اختياري)",
+  tlAsk: "تطبيق في الصندوق؟\n{n}: {x}{d}", tlAskS: "إيقاف هذا العرض في الصندوق؟\n{n}: {x}", tlDone: "أُرسل العرض إلى الصندوق", tlStopped: "أوقف العرض في الصندوق", tlNeed: "اختر منتجًا أولاً في أعلى الصفحة.", tlCust: "لا يمكن إرسال عرض مكتوب يدويًا إلى الصندوق. اختر نوعًا آخر.", tlLow: "يجب أن يكون سعر العرض أقل من سعر المنتج في الصندوق: {x}.", tlAppr: "هذا المنتج ينتظر موافقتك.", tlKg: "هذا العرض للمنتجات المباعة بالقطعة فقط.", tlNet: "لم يُرسل. تحقق من الإنترنت وأعد المحاولة.", tlNo: "رفض Firebase. سجّل الدخول كمدير.", tlDate: "تاريخ النهاية قبل تاريخ البداية.", tlOld: "السعر العادي هنا ({a}) يختلف عن سعر المنتج ({b}). الصندوق يستعمل سعر المنتج.", tlDel: "هذا العرض ما زال مفعّلًا في الصندوق. هل توقفه أيضًا؟", tlMix: "المنتجات التي يمكن خلطها", tlMixA: "إضافة منتج…", tlNote: "يصل العرض إلى الصندوق عند اتصاله بـ Firebase.",
+  dl_to: "من {a} إلى {b}", dl_f: "ابتداءً من {a}", dl_t: "حتى {b}", chgU: "المنتج يُباع الآن {u}.", uK: "بالكيلو", uP: "بالقطعة"});
+Object.assign(TX.en, {tlT: "At the till", tlOff: "This deal is not applied at the till.", tlOn: "✓ On at the till: {x}", tlWait: "Planned at the till: {x}", tlOver: "Finished at the till: {x}", tlDiff: "⚠ The till has a different deal: {x}", tlGo: "Apply at the till", tlUp: "Update the till", tlStop: "Stop at the till", tlFrom: "From (optional)", tlTo: "To (optional)",
+  tlAsk: "Apply at the till?\n{n}: {x}{d}", tlAskS: "Stop this deal at the till?\n{n}: {x}", tlDone: "Deal sent to the till", tlStopped: "Deal stopped at the till", tlNeed: "First choose a product at the top of the page (\"Fill from a product\").", tlCust: "A deal in your own words can't be sent to the till. Choose another type of deal.", tlLow: "The deal must be cheaper than the product's price at the till: {x}.", tlAppr: "This product is still waiting for your approval.", tlKg: "At the till this deal only works with products sold by the piece.", tlNet: "Not sent. Check the internet and try again.", tlNo: "Firebase refused. Sign in as manager.", tlDate: "The end date is before the start date.", tlOld: "The normal price written here ({a}) is not the product's ({b}). The till uses the product's.", tlDel: "This deal is still on at the till. Stop it too?", tlMix: "Products the customer can mix", tlMixA: "Add a product…", tlNote: "The till gets the deal as soon as it is connected to Firebase.",
+  dl_to: "from {a} to {b}", dl_f: "from {a}", dl_t: "until {b}", chgU: "The product is now sold {u}.", uK: "by the kilo", uP: "by the piece"});
+
 // ---------- What a label is ----------
 export const STYLES = {
   simple: {band: "#ffffff", bg: "#ffffff", pc: "#111111"},
@@ -79,7 +89,7 @@ const isRich = L => L.poster || L.card && !!(L.hF || L.hA || L.mF || L.mA || L.s
 const UNITS = {g: ["g", "غ", 1000, "kg"], kg: ["kg", "كغ", 1, "kg"], ml: ["ml", "مل", 1000, "L"], L: ["L", "ل", 1, "L"]};
 const HEX = /^#[0-9a-f]{6}$/i;
 export const blank = () => ({fr: "", ar: "", q: 0, qu: "", price: 0, w: false, old: 0, tagF: "", tagA: "", code: "", style: "simple", ...STYLES.simple,
-  mmW: 80, mmH: 39, bar: true, unit: true, left: false, card: false, poster: false, mix: false, hF: "", hA: "", mF: "", mA: "", shop: "", tpl: "half", shape: "none", sc: "#ffd91a", pn: 0, pv: "", cut: false, ct: 24, pz: 1, px: 0, py: 0, pcode: "", base: 0,
+  mmW: 80, mmH: 39, bar: true, unit: true, left: false, card: false, poster: false, mix: false, mixc: "", tf: "", tt: "", hF: "", hA: "", mF: "", mA: "", shop: "", tpl: "half", shape: "none", sc: "#ffd91a", pn: 0, pv: "", cut: false, ct: 24, pz: 1, px: 0, py: 0, pcode: "", base: 0,
   deal: "price", dn: 2, dm: 1, dp: 20, dF: "", dA: ""});
 // Anything read from the database is put back into a known shape
 function clean(v){
@@ -111,12 +121,37 @@ const kindOf = L => L.style === "promo" ? L.deal : "";
 // Prices worked out from the deal (rounded to 10 millimes); typed ones are left alone
 export function derive(L){
   const k = kindOf(L), ten = x => Math.round(x / 10) * 10;
-  if(k === "pct") L.price = ten(L.old * (1 - L.dp / 100));
+  if(k === "pct") L.price = L.old - ten(L.old * L.dp / 100);   // the till rounds the discount, so the label does too
   if(k === "xfory") L.price = L.old * L.dn;
   if(k === "forpay") L.price = L.old * L.dm;
-  if(k === "second") L.price = L.old * (L.dn - 1) + ten(L.old * (1 - L.dp / 100));
+  if(k === "second") L.price = L.old * L.dn - ten(L.old * L.dp / 100);
   return L;
 }
+// The same deal in the till's own words (settings/promos), or why it can't be done there. There is one per product, whatever the
+// number of labels, cards and posters made for it. The till works out the discount from the product's own price.
+export const dealId = code => "lab-" + code;
+export function tillDeal(L, P, was){
+  const k = kindOf(L), p = P[L.pcode];
+  if(!k) return {no: ""};
+  if(!p) return {no: "tlNeed"};
+  if(k === "custom") return {no: "tlCust"};
+  if(p.wait) return {no: "tlAppr"};
+  const mix = L.mix && SEVERAL.includes(k), codes = [...new Set([String(L.pcode), ...(mix ? L.mixc.split("\n") : [])])].filter(c => P[c] && !P[c].wait), all = codes.map(c => P[c]), low = Math.min(...all.map(x => x.price || 0));
+  if((WORDS.includes(k) || mix) && all.some(x => x.w)) return {no: "tlKg"};
+  const type = {price: "low", forpay: "xfory"}[k] || k, d = {id: dealId(L.pcode), type, name: L.fr.trim() || L.ar.trim() || p.fr, ar: L.ar.trim(), pct: ["pct", "second"].includes(type) ? L.dp : 0, price: ["low", "nfor"].includes(type) ? L.price : 0, scope: "list", codes};
+  if(k === "xfory"){ d.n = L.dn; d.m = L.dm; } else if(k === "forpay"){ d.n = L.dm; d.m = L.dn - L.dm; } else if(SEVERAL.includes(k)) d.n = L.dn;
+  if(mix && codes.length > 1) d.mix = true;
+  if(type === "low" && !(L.price > 0 && L.price < low)) return {no: "tlLow", x: low};
+  if(type === "nfor" && !(L.price > 0 && L.price < low * L.dn)) return {no: "tlLow", x: low * L.dn};
+  if(type === "pct" && !(L.dp >= 1 && L.dp <= 90)) return {no: "eDeal"};
+  if(type === "second" && !(L.dp >= 1 && L.dp <= 100 && L.dn >= 2)) return {no: "eDeal"};
+  if(L.tf && L.tt && L.tt < L.tf) return {no: "tlDate"};
+  // Limits and hours chosen on the till are kept
+  for(const x of ["maxS", "maxD"]) if(was && was[x]) d[x] = was[x];
+  return {deal: {...d, from: L.tf, to: L.tt, h1: was && was.h1 || "", h2: was && was.h2 || "", on: true}, low: p.price || 0};
+}
+const sameDeal = (a, b) => ["type", "pct", "price", "n", "m", "mix", "from", "to"].every(k => (a[k] || 0) === (b[k] || 0)) && a.codes.join() === b.codes.join();
+export const dealSign = p => p.type === "pct" ? "−" + p.pct + " %" : p.type === "nfor" ? p.n + " = " + dt(p.price) + " DT" : p.type === "xfory" ? p.n + " + " + p.m + " 🎁" : p.type === "second" ? "−" + p.pct + " % / " + p.n : dt(p.price) + " DT";
 // How many items (or kilos) the customer takes home with one deal
 export const taken = L => ({nfor: L.dn, xfory: L.dn + L.dm, forpay: L.dn, second: L.dn})[kindOf(L)] || 1;
 // What is earned, in millimes. cost: what one item (or one kilo) costs the shop. Never saved in the label, since the shop's phones read it
@@ -545,7 +580,56 @@ export function init(app){
   const dirty = () => !!D && JSON.stringify(D) !== orig;
   const lname = L => (app.lang() === "ar" ? L.ar || L.fr : L.fr || L.ar);
 
+  // ---------- The deals of the till (settings/promos), for the manager ----------
+  let TP = null, unsubT = null;
+  const mine = L => TP && L.pcode ? TP.find(p => p && p.id === dealId(L.pcode)) : null;
+  const today = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+  const day = v => v.split("-").reverse().join("/");
+  const dates = p => p.from && p.to ? t("dl_to", {a: day(p.from), b: day(p.to)}) : p.from ? t("dl_f", {a: day(p.from)}) : p.to ? t("dl_t", {b: day(p.to)}) : "";
+  const said = p => dealSign(p) + (dates(p) ? " (" + dates(p) + ")" : "");
+  const stateOf = p => !p || !p.on ? "" : p.to && today() > p.to ? "tlOver" : p.from && today() < p.from ? "tlWait" : "tlOn";
+  function watchTill(){
+    if(unsubT || !app.isMgr()) return;
+    unsubT = F.onSnapshot(F.doc(fs, "settings", "promos"), d => { const v = d.exists() ? d.data().list : []; TP = Array.isArray(v) ? v : []; if(view === "labels") drawList(); else if(view === "labeledit" && D) drawTill(); }, () => { unsubT = null; });
+  }
+  // Read, change and write in one go, so a deal made on the till at the same moment is never lost
+  async function toTill(change, done){
+    const ref = F.doc(fs, "settings", "promos");
+    try {
+      await F.runTransaction(fs, async x => { const d = await x.get(ref), v = d.exists() && Array.isArray(d.data().list) ? d.data().list : []; x.set(ref, {list: change(v), at: Date.now()}, {merge: true}); });
+      app.toast(t(done)); return true;
+    } catch(e) { app.toast(t(e && e.code === "permission-denied" ? "tlNo" : "tlNet")); return false; }
+  }
+  const stopTill = L => toTill(v => v.map(p => p && p.id === dealId(L.pcode) ? {...p, on: false} : p), "tlStopped");
+  function drawTill(){
+    const box = $("#lbTill"); if(!box) return;
+    if(!app.isMgr() || !kindOf(D)){ box.innerHTML = `<p class="lbtill">${esc(t("till"))}</p>`; return; }
+    const L = clean(D), was = mine(L), st = stateOf(was), r = tillDeal(L, app.P(), was), same = r.deal && st && sameDeal(r.deal, was), P = app.P();
+    const line = st ? t(same || !r.deal ? st : "tlDiff", {x: said(was)}) : t("tlOff");
+    const extra = L.mix && SEVERAL.includes(kindOf(L)) && L.pcode ? `<label class="f" for="lbMixQ">${esc(t("tlMix"))}</label><div class="lbmix"><span>${esc(P[L.pcode] ? app.pname(P[L.pcode]) : L.pcode)}</span>${L.mixc.split("\n").filter(c => P[c]).map(c => `<button type="button" data-mx="${esc(c)}">${esc(app.pname(P[c]))} ✕</button>`).join("")}</div><input id="lbMixQ" type="search" autocomplete="off" placeholder="${esc(t("tlMixA"))}"><div id="lbMixR"></div>` : "";
+    box.innerHTML = `<div class="lbtl ${same && st === "tlOn" ? "on" : ""}"><b>${esc(t("tlT"))}</b><p>${esc(line)}</p>
+      ${kindOf(L) === "custom" ? "" : `<div class="lb2"><div><label class="f" for="lb_tf">${esc(t("tlFrom"))}</label><input type="date" id="lb_tf" value="${esc(L.tf)}"></div><div><label class="f" for="lb_tt">${esc(t("tlTo"))}</label><input type="date" id="lb_tt" value="${esc(L.tt)}"></div></div>${extra}`}
+      ${r.no ? `<p class="lbtn">${esc(t(r.no, {x: dt(r.x) + " DT"}))}</p>` : r.deal && L.old && L.old !== r.low && !L.mix ? `<p class="lbtn">${esc(t("tlOld", {a: dt(L.old), b: dt(r.low)}))}</p>` : ""}
+      <div class="lbacts">${same ? "" : `<button type="button" id="lbTgo" class="pri" ${r.deal && TP ? "" : "disabled"}>${esc(t(st ? "tlUp" : "tlGo"))}</button>`}${st ? `<button type="button" id="lbTst" class="warn">${esc(t("tlStop"))}</button>` : ""}</div><small>${esc(t("tlNote"))}</small></div>`;
+    for(const k of ["tf", "tt"]) if($("#lb_" + k)) $("#lb_" + k).onchange = e => { D[k] = e.target.value; drawTill(); };
+    box.querySelectorAll("[data-mx]").forEach(b => b.onclick = () => { D.mixc = D.mixc.split("\n").filter(c => c && c !== b.dataset.mx).join("\n"); drawTill(); });
+    if($("#lbMixQ")){
+      const q = $("#lbMixQ"), add = p => { if(p && !p.w && String(p.code) !== D.pcode) D.mixc = [...new Set([...D.mixc.split("\n").filter(Boolean), String(p.code)])].slice(0, 40).join("\n"); drawTill(); $("#lbMixQ").focus(); };
+      q.oninput = () => { const f = found(q.value).filter(p => !p.w && String(p.code) !== D.pcode && !D.mixc.split("\n").includes(String(p.code))); $("#lbMixR").innerHTML = f.map((p, i) => `<button type="button" class="lbhit" data-n="${i}"><b>${esc(app.pname(p))}</b><small>${esc(p.code)} · ${dt(p.price)} DT</small></button>`).join(""); $("#lbMixR").querySelectorAll("[data-n]").forEach(b => b.onclick = () => add(f[b.dataset.n])); };
+      q.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); add(app.P()[q.value.trim()] || found(q.value)[0]); } };
+    }
+    if($("#lbTgo")) $("#lbTgo").onclick = async e => {
+      const c = check(clean(D)); if(c){ err(c); app.toast(t(c)); return; }
+      const b = e.currentTarget, x = tillDeal(clean(D), app.P(), mine(D)); if(!x.deal) return;
+      if(!(await app.ask(t("tlAsk", {n: x.deal.name, x: dealSign(x.deal), d: dates(x.deal) ? ", " + dates(x.deal) : ""})))) return;
+      b.disabled = true;
+      if(!(await toTill(v => v.some(p => p && p.id === x.deal.id) ? v.map(p => p && p.id === x.deal.id ? x.deal : p) : [...v, x.deal], "tlDone")) && D) drawTill();
+    };
+    if($("#lbTst")) $("#lbTst").onclick = async () => { const w = mine(D); if(w && await app.ask(t("tlAskS", {n: w.name, x: dealSign(w)}))) stopTill(D); };
+  }
+
   function start(){
+    watchTill();
     if(unsub) return;
     denied = false;
     unsub = F.onSnapshot(col(), s => {
@@ -579,6 +663,7 @@ export function init(app){
     if(!p) return app.loaded() ? {gone: true} : null;
     return (p.price || 0) !== L.base || !!p.w !== L.w ? {a: L.base, b: p.price || 0, w: !!p.w} : null;
   }
+  const told = c => c.a === c.b ? t("chgU", {u: t(c.w ? "uK" : "uP")}) : t("chg", {a: dt(c.a), b: dt(c.b)});
   // On a promotion the product's price is the crossed-out one, so the promo price is left alone
   // Free items and "% off the 2nd" make no sense by the kilo
   function fixW(L){ if(L.w && WORDS.includes(L.deal)){ L.deal = "price"; if(L.style === "promo") L.price = 0; } return L; }
@@ -621,20 +706,24 @@ export function init(app){
     const rows = all.filter(([, L]) => !s || [L.fr, L.ar, L.code].some(x => x.toLowerCase().includes(s))).sort((a, b) => b[1].at - a[1].at);
     if(!rows.length){ box.innerHTML = `<p class="lbempty">${esc(t(!got ? "load" : all.length ? "emptyQ" : "empty"))}</p>`; return; }
     // Nothing is rebuilt when nothing changed (this runs each time any product is saved)
-    const now = JSON.stringify([rows, rows.map(([, L]) => change(L)), fontOk, !!J, app.lang()]);
+    const now = JSON.stringify([rows, rows.map(([, L]) => change(L)), fontOk, !!J, app.lang(), rows.map(([, L]) => kindOf(L) && mine(L))]);
     if(now === drawn && box.firstElementChild) return;
     drawn = now;
-    box.innerHTML = rows.map(([i, L]) => { const c = change(L);
+    box.innerHTML = rows.map(([i, L]) => { const c = change(L), tl = kindOf(L) ? mine(L) : null, st = stateOf(tl);
       return `<article class="lbcard" data-i="${esc(i)}"><button class="lbprev${isBig(L) && L.mmW < L.mmH * 1.2 ? " lbbig" : ""}" data-a="edit" aria-label="${esc(t("edit") + " " + lname(L))}"><canvas width="1" height="1" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></button>
-        ${c ? `<div class="lbnote ${c.gone ? "" : "bad"}"><span>${c.gone ? "" : "⚠ "}${esc(c.gone ? t("gone") : t("chg", {a: dt(c.a), b: dt(c.b)}))}</span>${c.gone ? "" : `<button data-a="upd">${esc(t("upd"))}</button>`}</div>` : ""}
+        ${c ? `<div class="lbnote ${c.gone ? "" : "bad"}"><span>${c.gone ? "" : "⚠ "}${esc(c.gone ? t("gone") : told(c))}</span>${c.gone ? "" : `<button data-a="upd">${esc(t("upd"))}</button>`}</div>` : ""}
+        ${st ? `<div class="lbnote"><span>${esc(t(st, {x: said(tl)}))}</span><button data-a="tstop">${esc(t("tlStop"))}</button></div>` : ""}
         <div class="lbacts"><button data-a="edit">${esc(t("edit"))}</button><button data-a="dup">${esc(t("dup"))}</button><button data-a="del" class="warn">${esc(t("del"))}</button></div></article>`; }).join("");
     watch(box);
     box.querySelectorAll("[data-a]").forEach(b => b.onclick = () => act(b.dataset.a, b.closest(".lbcard").dataset.i));
   }
   async function act(a, i){
     const L = LAB[i]; if(!L) return;
+    if(a === "tstop"){ const w = mine(L); if(w && await app.ask(t("tlAskS", {n: w.name, x: dealSign(w)}))) stopTill(L); return; }
     if(a === "del"){
       if(!(await app.ask(t("delQ", {x: lname(L)})))) return;
+      const w = kindOf(L) ? mine(L) : null, last = !Object.entries(LAB).some(([j, x]) => j !== i && x.pcode === L.pcode && kindOf(x));
+      if(w && last && ["tlOn", "tlWait"].includes(stateOf(w)) && await app.ask(t("tlDel"))) stopTill(L);
       if(id === i){ D = null; id = null; }
       dropPic(i, L); F.deleteDoc(F.doc(fs, "labels", i)).catch(refused); app.toast(t("deleted")); return;
     }
@@ -686,7 +775,7 @@ export function init(app){
         forpay: [["dn", "nGet"], ["dm", "nPaid"], ["old", "normal", 1]], xfory: [["dn", "nPay"], ["dm", "nFree"], ["old", "normal", 1]], second: [["dn", "nth"], ["dp", "dpct"], ["old", "normal", 1]], custom: [["price", D.w ? "priceK" : "price", 1], ["old", "normal", 1]]}[k];
       return `<label class="f" for="lbDeal">${esc(t("deal"))}</label><select id="lbDeal">${opts.map(o => `<option value="${o}" ${o === now ? "selected" : ""}>${esc(t("d_" + o))}</option>`).join("")}</select>
         ${k === "custom" ? `<div class="lb2"><div>${inp("dF", 'autocomplete="off" dir="ltr" maxlength="40"')}</div><div>${inp("dA", 'autocomplete="off" dir="rtl" maxlength="40"')}</div></div>` : ""}
-        <div class="lb2 lbdeal">${f.map(a => box(...a)).join("")}</div>${SEVERAL.includes(k) ? chk("mix", "mix") : ""}<div id="lbProfit"></div><p class="lbtill">${esc(t("till"))}</p>`;
+        <div class="lb2 lbdeal">${f.map(a => box(...a)).join("")}</div>${SEVERAL.includes(k) ? chk("mix", "mix") : ""}<div id="lbProfit"></div><div id="lbTill"></div>`;
     };
     const color = (k, l) => `<label class="lbcol"><input type="color" id="lb_${k}" value="${D[k]}"><span>${esc(t(l))}</span></label>`;
     const seg = (k, vals) => `<div class="lbseg" style="grid-template-columns:repeat(${vals.length},minmax(0,1fr))">${vals.map(([v, l]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${D[k] === v}" class="${D[k] === v ? "on" : ""}">${esc(t(l))}</button>`).join("")}</div>`;
@@ -777,9 +866,11 @@ export function init(app){
     elE.querySelector(".back").onclick = async () => { if(await canDrop()){ D = null; id = null; app.go("labels"); } };
     if(id){ const i = id; $("#lbDup").onclick = () => { const c = {...D}; edit(null, c); orig = ""; openEdit(); window.scrollTo(0, 0); app.toast(t("copyMsg")); }; $("#lbDel").onclick = async () => { await act("del", i); if(!D) app.go("labels"); }; }
     $("#lbForm").onsubmit = e => { e.preventDefault(); save(); };
-    link(); preview();
+    link(); preview(); drawTill();
   }
   const openD = {c: false, s: false, photo: false, heads: false};
+  // Typing a price updates the till's box a moment later; what is being typed inside the box itself is left alone
+  let tTimer = 0; const tillSoon = () => { clearTimeout(tTimer); tTimer = setTimeout(() => { const b = $("#lbTill"); if(D && b && !b.contains(document.activeElement)) drawTill(); }, 250); };
   let frame = null, raf = 0;   // frame: where the photo is on the poster, in mm
   const soon = () => { if(!raf) raf = requestAnimationFrame(() => { raf = 0; if(D) preview(); }); };
   function redraw(){ const y = window.scrollY; openEdit(); window.scrollTo(0, y); }
@@ -800,7 +891,7 @@ export function init(app){
     box.querySelectorAll("[data-n]").forEach(b => b.onclick = () => take(r[b.dataset.n]));
   }
   function take(p){
-    Object.assign(D, {fr: p.fr || "", ar: p.ar || "", code: String(p.code), pcode: String(p.code), price: p.price || 0, base: p.price || 0, w: !!p.w, old: 0, q: 0, qu: ""});
+    Object.assign(D, {mixc: "", fr: p.fr || "", ar: p.ar || "", code: String(p.code), pcode: String(p.code), price: p.price || 0, base: p.price || 0, w: !!p.w, old: 0, q: 0, qu: ""});
     if(p.w && D.style === "simple") setStyle("weight"); else if(!p.w && D.style === "weight") setStyle("simple");
     D.w = !!p.w;
     if(D.style === "promo"){ D.old = p.price || 0; D.price = 0; fixW(D); derive(D); }
@@ -809,13 +900,13 @@ export function init(app){
   function link(){
     const box = $("#lbLink"); if(!box) return;
     const c = change(D), p = D.pcode && app.P()[D.pcode];
-    box.innerHTML = !D.pcode ? "" : `<div class="lbnote ${c && !c.gone ? "bad" : ""}"><span>${esc(c ? (c.gone ? t("gone") : "⚠ " + t("chg", {a: dt(c.a), b: dt(c.b)})) : t("linked", {x: p ? app.pname(p) : D.pcode}))}</span>${c && !c.gone ? `<button type="button" id="lbUpd">${esc(t("upd"))}</button>` : `<button type="button" id="lbUn">${esc(t("unlink"))}</button>`}</div>`;
+    box.innerHTML = !D.pcode ? "" : `<div class="lbnote ${c && !c.gone ? "bad" : ""}"><span>${esc(c ? (c.gone ? t("gone") : "⚠ " + told(c)) : t("linked", {x: p ? app.pname(p) : D.pcode}))}</span>${c && !c.gone ? `<button type="button" id="lbUpd">${esc(t("upd"))}</button>` : `<button type="button" id="lbUn">${esc(t("unlink"))}</button>`}</div>`;
     if($("#lbUpd")) $("#lbUpd").onclick = () => { D = applied(D, c); redraw(); };
     if($("#lbUn")) $("#lbUn").onclick = () => { D.pcode = ""; D.base = 0; link(); };
   }
   function preview(){
     const cv = $("#lbCv"); if(!cv || fontOk === null) return;
-    showProfit();
+    showProfit(); tillSoon();
     const L = clean(D), l = lay(L); frame = l.pic || null;
     paint(cv, l, isBig(L) ? 900 / Math.max(l.W, l.H) : Math.max(8, 700 / l.W));
     cv.setAttribute("aria-label", t("preview") + ": " + [L.fr, L.ar, dt(L.price) + " DT"].filter(Boolean).join(", "));
@@ -879,7 +970,7 @@ export function init(app){
     drawn = now;
     box.innerHTML = rows.length ? rows.map(([i, L]) => { const c = change(L);
       return `<article class="lbcard" data-i="${esc(i)}"><div class="lbprev${isBig(L) && L.mmW < L.mmH * 1.2 ? " lbbig" : ""}"><canvas width="1" height="1" role="img" aria-label="${esc(lname(L))}" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></div>
-        ${c && !c.gone ? `<p class="lbnote bad">⚠ ${esc(app.isMgr() ? t("chg", {a: dt(c.a), b: dt(c.b)}) : t("chgS", {b: dt(c.b)}))}</p>` : ""}
+        ${c && !c.gone ? `<p class="lbnote bad">⚠ ${esc(app.isMgr() ? told(c) : t("chgS", {b: dt(c.b)}))}</p>` : ""}
         <div class="lpq"><button data-d="-1" aria-label="${esc(t("less") + " " + lname(L))}">−</button><output>${SEL[i] || 0}</output><button data-d="1" aria-label="${esc(t("more") + " " + lname(L))}">+</button></div></article>`; }).join("") : `<p class="lbempty">${esc(t("emptyQ"))}</p>`;
     watch(box);
     box.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const i = b.closest(".lbcard").dataset.i, n = Math.min(99, Math.max(0, (SEL[i] || 0) + +b.dataset.d)); if(n) SEL[i] = n; else delete SEL[i]; picked(true); });
@@ -939,7 +1030,7 @@ export function init(app){
       else if(v === "labels") drawList(); else if(v === "labelprint") drawPick(); else if(D) link();
     },
     busy: dirty,
-    stop(){ if(unsub) unsub(); unsub = null; LAB = {}; got = false; D = null; id = null; SEL = {}; dropPdf(); elL.innerHTML = elE.innerHTML = elP.innerHTML = ""; },
+    stop(){ if(unsub) unsub(); unsub = null; if(unsubT) unsubT(); unsubT = null; TP = null; clearTimeout(tTimer); LAB = {}; got = false; D = null; id = null; SEL = {}; dropPdf(); elL.innerHTML = elE.innerHTML = elP.innerHTML = ""; },
     ready
   };
 }
