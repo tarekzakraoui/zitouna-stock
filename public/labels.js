@@ -680,7 +680,7 @@ export function init(app){
   }
   const refused = e => { if(e && e.code === "permission-denied"){ denied = true; app.toast(t("noRules")); return true; } return false; };
 
-  const bar = title => `<div class="bar"><button class="back" aria-label="${esc(t("back"))}"><svg width="28" height="28"><use href="#backI"/></svg></button><h2>${esc(title)}</h2></div>`;
+  const bar = title => `<div class="bar"><button class="back" aria-label="${esc(t("back"))}"><svg width="28" height="28"><use href="#backI"/></svg></button><h2>${esc(title)}</h2>${app.homeB()}</div>`;
 
   function openList(){
     elL.innerHTML = bar(t("title")) + `<div class="pad"><button class="go" id="lbNew">${esc(t("add"))}</button><button class="lbprint" id="lbNewC">${esc(t("addC"))}</button><button class="lbprint" id="lbNewP">${esc(t("addP"))}</button><button class="lbprint" id="lbPrint">🖨️ ${esc(t("pr"))}</button><div id="lbDraft"></div>

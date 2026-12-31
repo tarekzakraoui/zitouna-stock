@@ -147,6 +147,7 @@ label.f i{color:var(--red);font-style:normal}
 /* bars + scan */
 .bar{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:6px;padding:8px 8px;min-height:60px}
 .bar h2{flex:1;text-align:center;font-size:21px;font-weight:700;padding-inline-end:48px}
+.bar:has(.homeb) h2{padding-inline-end:0}
 .back{background:none;border:0;color:#fff;width:48px;padding:0;display:grid;place-items:center}
 [dir=rtl] .back svg{transform:scaleX(-1)}
 .finder{position:relative;background:#1b2216;border-radius:0 0 18px 18px;padding:26px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -400,7 +401,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.26</span>
+    <span>v2.27</span>
   </div>
 </main>
 
@@ -1314,7 +1315,13 @@ $$("[data-go]").forEach(b => b.onclick = () => {
   if(b.dataset.go === "update") sel = null;
   go(b.dataset.go);
 });
-$$("[data-back]").forEach(b => b.onclick = () => { if(history.length > 1 && location.hash) history.back(); else go("home"); });
+// The menu always goes back to the main page: the pages opened from it come back to it, and "back" would only return to them
+$$("[data-back]").forEach(b => b.onclick = () => { if(curView === "menu") go("home"); else if(history.length > 1 && location.hash) history.back(); else go("home"); });
+// A house at the top of every page
+Object.assign(TX.fr, {homeB: "Accueil"}); Object.assign(TX.ar, {homeB: "الصفحة الرئيسية"}); Object.assign(TX.en, {homeB: "Home"});
+const HOME_B = '<button type="button" class="back homeb" data-home aria-label="Accueil"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 10v9.500h4.500V14h3v5.500H18V10"/></svg></button>';
+$$(".bar").forEach(b => { if(!b.querySelector("[data-home]")) b.insertAdjacentHTML("beforeend", HOME_B); });
+document.addEventListener("click", e => { if(e.target.closest("[data-home]")) go("home"); });
 
 // ---------- Rendering ----------
 function applyText(){
@@ -1866,7 +1873,7 @@ function openLabels(){
   if(LB){ LB.show(curView); return; }
   if(!lbLoad){
     const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "labels.css"; document.head.appendChild(css);
-    lbLoad = import("./labels.js").then(m => m.init({F, fs, P: () => P, list, loaded: () => loaded, pname, who: whoName, lang: () => lang, isMgr: () => isMgr, canLab: () => can("lab"), latin, toM, esc, ask, toast, go, loadJB}));
+    lbLoad = import("./labels.js").then(m => m.init({F, fs, P: () => P, list, loaded: () => loaded, pname, who: whoName, lang: () => lang, isMgr: () => isMgr, canLab: () => can("lab"), latin, toM, esc, ask, toast, go, loadJB, homeB: () => HOME_B.replace("Accueil", T("homeB"))}));
   }
   lbLoad.then(l => { LB = l; if(curView.startsWith("label")) LB.show(curView); }, () => { lbLoad = null; toast(T("loadErr")); });
 }

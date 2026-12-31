@@ -152,6 +152,11 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.27
+
+- A home button at the top of every page.
+- Fix: "back" went round in circles between the menu and the shelf labels page.
+
 ## What's new in v2.26
 
 - A deal can be switched on, changed and stopped at the till from its label, card or poster (owner only), with optional dates. It is written to `settings/promos`, the list the till already reads (till 6.0 and later), one deal per product (`lab-<barcode>`). Mix & match takes several products.
