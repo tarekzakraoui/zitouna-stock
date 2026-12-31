@@ -152,6 +152,10 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.25
+
+- The settings gear is on the owner's home screen too, in the top corner (it also stays in the menu).
+
 ## What's new in v2.24
 
 - Posters and banners on the shelf labels page: A4 to A0, banners from 1 × 0.5 m to 2 × 1 m, or any size up to 5 m. The PDF is at real size, the letters are outlines (sharp at any size) and the big sizes have 3 mm of bleed for the print shop.
