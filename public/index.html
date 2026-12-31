@@ -364,6 +364,8 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   </div>
   <form class="rowc" id="badgeForm"><input id="badgeIn" autocomplete="off" enterkeyhint="go" data-tp="badgePh" placeholder="Badge"><button type="submit" data-t="go">OK</button></form>
   <p id="lockMsg" style="margin-top:10px"></p>
+  <p id="lockAcct" style="margin-top:10px;font-size:14px;overflow-wrap:anywhere"></p>
+  <button type="button" id="lockOut" data-t="lockMgr">Se connecter comme gérant</button>
 </main>
 
 <main class="view" id="v-home" hidden>
@@ -390,7 +392,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.18</span>
+    <span>v2.19</span>
   </div>
 </main>
 
@@ -891,6 +893,9 @@ Object.assign(TX.fr, {"hShop": "Liste de courses", "hShopN": "Nouvelle liste", "
 Object.assign(TX.ar, {"hShop": "قائمة المشتريات", "hShopN": "قائمة جديدة", "mShop": "المخزون المنخفض والمشتريات", "mShopS": "ما ينقص، لإرساله إلى المشتري", "sNew": "+ قائمة جديدة من المخزون المنخفض", "sHelp": "المنتجات المنخفضة مضافة مسبقًا. غيّر الكميات، احذف أو أضف منتجات.", "sAdd": "إضافة منتج آخر", "sNote": "ملاحظة للمشتري (اختياري)", "sSend": "إرسال إلى هواتف المتجر", "sPriv": "يرى المشتري المنتجات والكميات المطلوبة فقط، دون المخزون أو القيم أو الأسعار السابقة.", "sLeft": "في المخزون: {q}", "sNoneLow": "لا يوجد منتج منخفض. يمكنك إضافة منتجات أدناه.", "sNeed": "أضف منتجًا واحدًا على الأقل.", "sNeedQ": "تحقق من كمية: {x}", "sSending": "جارٍ إرسال القائمة…", "sOk": "تم إرسال القائمة ({t})", "sOff": "لا يوجد إنترنت: ستُرسل القائمة تلقائيًا عند عودة الاتصال.", "sBad": "لم تُرسل القائمة. انشر قواعد Firebase الجديدة (الإصدار 2.9).", "sNone": "لا توجد قوائم بعد.", "sRules": "القوائم غير متاحة. يجب تحديث قواعد Firebase (الإصدار 2.9).", "sGot": "تم شراء {a} / {b}", "sAll": "تم شراء كل شيء", "sFrom": "أرسلها {n}", "sTap": "اضغط على المنتج عند شرائه.", "sBy": "اشتراه {n}", "sDel": "إنشاء توريد بالمنتجات المشتراة", "sIn": "أُضيف إلى توريد", "sClose": "إنهاء هذه القائمة", "sCloseAsk": "إنهاء هذه القائمة؟ ستختفي من هواتف المتجر.", "sOpen": "إعادة فتح القائمة", "sClosed": "منتهية", "sErase": "حذف هذه القائمة", "sEraseAsk": "حذف هذه القائمة؟", "sLong": "القائمة طويلة على واتساب: تم نسخها كاملة، الصقها.", "dNeedPrice": "ينقص سعر الشراء: {x}", "dNoP": "أدخل السعر", "kgU": "كغ", "pcU": "قطعة"});
 Object.assign(TX.en, {"hShop": "Shopping list", "hShopN": "New list", "mShop": "Low stock and shopping", "mShopS": "What's running out, to send to the buyer", "sNew": "+ New list from low stock", "sHelp": "Products low in stock are already added. Change the quantities, remove or add products.", "sAdd": "Add another product", "sNote": "Note for the buyer (optional)", "sSend": "Send to the shop's phones", "sPriv": "The buyer only sees the products and how much to buy. Not the stock, the values or earlier prices.", "sLeft": "in stock: {q}", "sNoneLow": "Nothing is low in stock. You can add products below.", "sNeed": "Add at least one product.", "sNeedQ": "Check the quantity of: {x}", "sSending": "Sending the list…", "sOk": "List sent ({t})", "sOff": "Offline: the list will go by itself when the internet is back.", "sBad": "The list was not sent. Publish the new Firebase rules (version 2.9).", "sNone": "No lists yet.", "sRules": "Lists not available. The Firebase rules need updating (version 2.9).", "sGot": "{a} / {b} bought", "sAll": "Everything is bought", "sFrom": "Sent by {n}", "sTap": "Tap a product once it's bought.", "sBy": "Bought by {n}", "sDel": "Create the delivery from what was bought", "sIn": "Already put in a delivery", "sClose": "Finish this list", "sCloseAsk": "Finish this list? It disappears from the shop's phones.", "sOpen": "Reopen this list", "sClosed": "Finished", "sErase": "Delete this list", "sEraseAsk": "Delete this list?", "sLong": "List too long for WhatsApp: the full list is copied, paste it.", "dNeedPrice": "The price paid is missing for: {x}", "dNoP": "Price to enter", "kgU": "kg", "pcU": "pcs"});
 
+Object.assign(TX.fr, {lockMgr: "Se connecter comme gérant"});
+Object.assign(TX.ar, {lockMgr: "الدخول كمدير"});
+Object.assign(TX.en, {lockMgr: "Sign in as manager"});
 Object.assign(TX.fr, {tLab: "Imprimer les étiquettes", mLab: "Étiquettes de rayon", mLabS: "Créer et imprimer les étiquettes de prix"});
 Object.assign(TX.ar, {mLab: "ملصقات الرفوف", mLabS: "إنشاء ملصقات الأسعار وطباعتها", tLab: "طباعة الملصقات"});
 Object.assign(TX.en, {mLab: "Shelf labels", mLabS: "Create and print price labels", tLab: "Print shelf labels"});
@@ -1216,7 +1221,7 @@ $("#lgForm").onsubmit = async e => {
   catch(err) { $("#lgErr").textContent = T(err && err.code === "auth/network-request-failed" ? "needNet" : "loginErr"); }
   $("#lgBtn").disabled = false;
 };
-$("#outBtn").onclick = async () => {
+$("#outBtn").onclick = $("#lockOut").onclick = async () => {
   if(!(await ask(T(pending ? "logoutAsk" : "logoutAskOk")))) return;
   try { await F.signOut(auth); } catch(e) {}
 };
@@ -2630,6 +2635,7 @@ function showLock(){
   pinBuf = ""; drawDots();
   $("#lockErr").textContent = ""; $("#badgeIn").value = "";
   lockMsgUpdate();
+  $("#lockAcct").textContent = (user && user.email) || "";
   if(fine) setTimeout(() => $("#badgeIn").focus(), 50);
 }
 function lockMsgUpdate(){ $("#lockMsg").textContent = teamLoaded && !Object.keys(TEAM).length ? T("noTeam") : ""; }
