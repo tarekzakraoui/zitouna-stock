@@ -218,6 +218,11 @@ service cloud.firestore {
     match /labels/{id} {
       allow read: if isStaff();
       allow write: if isManager() || (isStaff() && deputy('lab'));
+      // The photo of a poster or card, in pieces
+      match /pics/{n} {
+        allow read: if isStaff();
+        allow write: if isManager() || (isStaff() && deputy('lab'));
+      }
     }
 
     // Sales sent by the till: added once and never changed. A manager can delete one only while the switch for it is on in the

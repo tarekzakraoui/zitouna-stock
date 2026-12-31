@@ -1,10 +1,10 @@
 // Keeps the app on the device so it opens with no internet.
 // Change VERSION whenever you publish a new version of the app.
-const VERSION = "zitouna-stock-v2.23";
+const VERSION = "zitouna-stock-v2.24";
 const SHELL = [
   "./", "./index.html", "./config.js", "./manifest.webmanifest",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/icon-maskable-512.png",
-  "./labels.js", "./labels.css",
+  "./labels.js", "./poster.js", "./labels.css",
   ...["latin", "arabic"].flatMap(s => [500, 700, 800].map(w => `./fonts/rubik-${s}-${w}-normal.woff2`)),
   "/__/firebase/init.json"
 ];

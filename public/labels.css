@@ -51,3 +51,8 @@ p.lbnote{padding:12px}
 .lbpf.bad{background:light-dark(#fdeee7,#3a1f16)}
 .lbpf dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}.lbpf dt{color:var(--mut)}.lbpf dd{margin:0;font-weight:700;text-align:end}
 .lbpf p{margin:8px 0 0}.lbtill{color:var(--mut);font-size:14px;margin:10px 0 0}
+
+.lbth{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:12px}.lbth button{min-height:44px;padding:0;border:1px solid var(--line);border-radius:10px}
+.lbcols{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}
+.lbfile{display:grid;place-items:center;min-height:50px;width:100%;margin-top:6px;font-weight:700}
+#lbForm input[type=range]{width:100%;padding:0;min-height:44px;accent-color:var(--g)}

@@ -4,6 +4,8 @@
 // Every label is drawn from one list of shapes measured in millimetres (see layout),
 // so what is on the screen and what will be printed are the same.
 
+import {POSTERS, THEMES, HEADS, EDGE, contrast, layoutPoster, cutout, outline} from "./poster.js";
+
 const TX = {
 fr: {deal: "Type d'offre", d_price: "Prix baissé", d_pct: "Remise en %", d_nfor: "Plusieurs pour un prix (2 pour…)", d_bogo: "1 acheté = 1 offert", d_xfory: "Achetés + offerts (2 + 1…)", d_second: "Remise sur le 2e, 3e…", d_custom: "Votre propre offre", normal: "Prix normal (DT)", dpct: "Remise (%)", nItems: "Nombre d'articles", nKilo: "Nombre de kilos", dealP: "Prix pour le tout (DT)", nPay: "Achetés", nFree: "Offerts", nth: "Sur le combien ?", dF: "Texte de l'offre en français", dA: "Texte de l'offre en arabe", eDeal: "Vérifiez les chiffres de l'offre.", eDealT: "Écrivez le texte de l'offre.", eCheaper: "L'offre doit coûter moins cher que le prix normal.",
   pfT: "Votre bénéfice (vous seul le voyez)", pfNoLink: "Choisissez d'abord un produit pour voir le bénéfice.", pfNoCost: "Ajoutez le prix d'achat du produit pour voir le bénéfice.", pfNorm: "Sans offre", pfDeal: "Avec l'offre", pfEach: "{x} DT par article ({p} %)", pfKilo: "{x} DT par kilo ({p} %)", pfTot: "Le client paie {t} DT pour {n}, qui vous coûte {c} DT : il vous reste {x} DT.", pfMore: "Il faut vendre environ {k} fois plus d'articles pour gagner autant qu'avant.", pfLoss: "Attention : vous perdez {x} DT à chaque vente de cette offre.", pfZero: "Attention : vous ne gagnez rien sur cette offre.", till: "L'étiquette affiche l'offre. Vérifiez que la caisse applique le même prix.",
@@ -41,6 +43,19 @@ Object.assign(TX.fr, {addC: "+ Nouvelle carte promo (demi-A4)", newC: "Nouvelle 
 Object.assign(TX.ar, {addC: "+ بطاقة عرض جديدة (نصف A4)", newC: "بطاقة عرض جديدة", editC: "تعديل البطاقة", cardS: "بطاقة نصف A4 (148 × 210 مم)", cardH: "بطاقتان في كل ورقة A4: قصّة واحدة في الوسط."});
 Object.assign(TX.en, {addC: "+ New promo card (half A4)", newC: "New promo card", editC: "Edit the card", cardS: "Half-A4 card (148 × 210 mm)", cardH: "Two cards per A4 sheet: a single cut down the middle."});
 
+Object.assign(TX.fr, {addP: "+ Nouvelle affiche ou banderole", newP: "Nouvelle affiche", editP: "Modifier l'affiche", d_forpay: "3 pour le prix de 2", nGet: "Articles pris", nPaid: "Articles payés", mix: "Au choix dans la gamme (mix & match)",
+  look: "Modèle", tHalf: "Deux parties", tFull: "Toute la couleur", shape: "Forme derrière le prix", s_none: "Aucune", s_burst: "Éclat", s_round: "Rond", themes: "Couleurs prêtes", cShape: "Forme", heads: "Accroche", headPick: "Choisir une accroche…", hF: "Accroche en français", hA: "Accroche en arabe", mF: "Message en français", mA: "Message en arabe", mPh: "ex. Jusqu'au 15 janvier", shop: "Nom en bas",
+  photo: "Photo", phAdd: "Choisir une photo", phChg: "Changer la photo", phDel: "Enlever la photo", phMove: "Déplacez la photo avec le doigt sur l'aperçu.", phZoom: "Taille de la photo", cut: "Enlever le fond uni", cutT: "Force du détourage", phBad: "Cette photo n'a pas pu s'ouvrir.", phRules: "Affiche enregistrée sans la photo : publiez d'abord les nouvelles règles Firebase.", phWait: "Chargement de la photo…",
+  wPic: "La photo est trop petite pour cette taille : elle sera floue. Prenez une photo plus grande ou réduisez-la.", turn: "À l'horizontale", wcm: "Largeur (cm)", hcm: "Hauteur (cm)", eSizeP: "Taille : de 10 à 500 cm.", realP: "Taille réelle : {a} × {b} cm", eNameP: "Écrivez un nom, une accroche ou un message.", sumP: "Modèles : {n} · Pages : {p}", howP: "Le PDF est déjà à la taille réelle. Envoyez-le à l'imprimeur, par exemple par e-mail ou WhatsApp (en document). Les A4 s'impriment chez vous à « 100 % »."});
+Object.assign(TX.ar, {addP: "+ ملصق كبير أو لافتة جديدة", newP: "ملصق كبير جديد", editP: "تعديل الملصق الكبير", d_forpay: "3 بسعر 2", nGet: "عدد القطع", nPaid: "القطع المدفوعة", mix: "على اختيار الزبون (تشكيلة)",
+  look: "التصميم", tHalf: "جزآن", tFull: "لون كامل", shape: "الشكل خلف السعر", s_none: "بدون", s_burst: "نجمة", s_round: "دائرة", themes: "ألوان جاهزة", cShape: "الشكل", heads: "العنوان", headPick: "اختر عنوانًا…", hF: "العنوان بالفرنسية", hA: "العنوان بالعربية", mF: "الرسالة بالفرنسية", mA: "الرسالة بالعربية", mPh: "مثلاً: Jusqu'au 15 janvier", shop: "الاسم في الأسفل",
+  photo: "الصورة", phAdd: "اختيار صورة", phChg: "تغيير الصورة", phDel: "إزالة الصورة", phMove: "حرّك الصورة بإصبعك على المعاينة.", phZoom: "حجم الصورة", cut: "إزالة الخلفية الموحدة", cutT: "قوة القص", phBad: "تعذر فتح هذه الصورة.", phRules: "حُفظ الملصق بدون الصورة: انشر قواعد Firebase الجديدة أولاً.", phWait: "تحميل الصورة…",
+  wPic: "الصورة صغيرة على هذا الحجم وستكون غير واضحة. استعمل صورة أكبر أو صغّرها.", turn: "أفقي", wcm: "العرض (سم)", hcm: "الارتفاع (سم)", eSizeP: "الحجم: من 10 إلى 500 سم.", realP: "الحجم الحقيقي: {a} × {b} سم", eNameP: "اكتب اسمًا أو عنوانًا أو رسالة.", sumP: "النماذج: {n} · الصفحات: {p}", howP: "ملف PDF بالحجم الحقيقي. أرسله إلى المطبعة بالبريد أو واتساب (كمستند). صفحات A4 تُطبع عندك بحجم 100%."});
+Object.assign(TX.en, {addP: "+ New poster or banner", newP: "New poster", editP: "Edit the poster", d_forpay: "3 for the price of 2", nGet: "Items taken", nPaid: "Items paid for", mix: "Any mix from the range (mix & match)",
+  look: "Layout", tHalf: "Two halves", tFull: "Full colour", shape: "Shape behind the price", s_none: "None", s_burst: "Burst", s_round: "Round", themes: "Ready-made colours", cShape: "Shape", heads: "Headline", headPick: "Choose a headline…", hF: "Headline in French", hA: "Headline in Arabic", mF: "Message in French", mA: "Message in Arabic", mPh: "e.g. Jusqu'au 15 janvier", shop: "Name at the bottom",
+  photo: "Photo", phAdd: "Choose a photo", phChg: "Change the photo", phDel: "Remove the photo", phMove: "Move the photo with your finger on the preview.", phZoom: "Photo size", cut: "Remove the plain background", cutT: "Cut-out strength", phBad: "This photo couldn't be opened.", phRules: "Saved without the photo: publish the new Firebase rules first.", phWait: "Loading the photo…",
+  wPic: "The photo is too small for this size and will look blurry. Use a bigger photo or make it smaller.", turn: "Landscape", wcm: "Width (cm)", hcm: "Height (cm)", eSizeP: "Size: 10 to 500 cm.", realP: "Real size: {a} × {b} cm", eNameP: "Write a name, a headline or a message.", sumP: "Designs: {n} · Pages: {p}", howP: "The PDF is already at real size. Send it to the print shop, for example by email or WhatsApp (as a document). A4 pages print at home at \"100%\"."});
+
 // ---------- What a label is ----------
 export const STYLES = {
   simple: {band: "#ffffff", bg: "#ffffff", pc: "#111111"},
@@ -57,11 +72,14 @@ const CARDS = {
   weight: {band: "#2c6b1d", bg: "#ffffff", pc: "#ffffff"},
   new: {band: "#e8862b", bg: "#ffffff", pc: "#111111"}
 };
-const colsOf = L => (L.card ? CARDS : STYLES)[L.style];
+const colsOf = L => (L.card || L.poster ? CARDS : STYLES)[L.style];
+const isBig = L => L.card || L.poster;
+// A card with any of the poster's extras is drawn by the poster's layout
+const isRich = L => L.poster || L.card && !!(L.hF || L.hA || L.mF || L.mA || L.shop || L.pv || L.mix || L.shape !== "none" || L.tpl === "full" || L.deal === "forpay" && L.style === "promo");
 const UNITS = {g: ["g", "غ", 1000, "kg"], kg: ["kg", "كغ", 1, "kg"], ml: ["ml", "مل", 1000, "L"], L: ["L", "ل", 1, "L"]};
 const HEX = /^#[0-9a-f]{6}$/i;
 export const blank = () => ({fr: "", ar: "", q: 0, qu: "", price: 0, w: false, old: 0, tagF: "", tagA: "", code: "", style: "simple", ...STYLES.simple,
-  mmW: 80, mmH: 39, bar: true, unit: true, left: false, card: false, pcode: "", base: 0,
+  mmW: 80, mmH: 39, bar: true, unit: true, left: false, card: false, poster: false, mix: false, hF: "", hA: "", mF: "", mA: "", shop: "", tpl: "half", shape: "none", sc: "#ffd91a", pn: 0, pv: "", cut: false, ct: 24, pz: 1, px: 0, py: 0, pcode: "", base: 0,
   deal: "price", dn: 2, dm: 1, dp: 20, dF: "", dA: ""});
 // Anything read from the database is put back into a known shape
 function clean(v){
@@ -72,6 +90,11 @@ function clean(v){
   o.dn = Math.min(20, Math.max(1, Math.round(o.dn))); o.dm = Math.min(20, Math.max(1, Math.round(o.dm))); o.dp = Math.min(100, Math.max(0, Math.round(o.dp)));
   for(const k of ["band", "bg", "pc"]) if(!HEX.test(o[k])) o[k] = colsOf(o)[k];
   if(!UNITS[o.qu]){ o.qu = ""; o.q = 0; }
+  if(!HEX.test(o.sc)) o.sc = "#ffd91a";
+  if(!["half", "full"].includes(o.tpl)) o.tpl = "half";
+  if(!["none", "burst", "round"].includes(o.shape)) o.shape = "none";
+  o.pn = Math.min(6, Math.max(0, Math.round(o.pn))); o.ct = Math.min(80, Math.max(5, o.ct)); o.pz = Math.min(4, Math.max(.3, o.pz)); for(const k of ["px", "py"]) o[k] = Math.min(1.5, Math.max(-1.5, o[k]));
+  if(o.poster){ o.card = false; o.mmW = Math.min(5000, Math.max(100, o.mmW)); o.mmH = Math.min(5000, Math.max(100, o.mmH)); return o; }
   if(o.card){ o.mmW = CARD.w; o.mmH = CARD.h; return o; }
   o.mmW = Math.min(190, Math.max(60, o.mmW)); o.mmH = Math.min(120, Math.max(26, o.mmH));
   return o;
@@ -82,18 +105,20 @@ const num = q => String(+(+q).toFixed(3)).replace(".", ",");
 // ---------- Deals ----------
 // A deal belongs to the promo style. "old" is always the normal price of one item (or one kilo) and "price" is the big price:
 // what the customer pays for one, or for the whole deal when it covers several.
-const DEALS = ["price", "pct", "nfor", "xfory", "second", "custom"];
+const DEALS = ["price", "pct", "nfor", "xfory", "forpay", "second", "custom"];
+const WORDS = ["xfory", "forpay", "second"], SEVERAL = ["nfor", ...WORDS];
 const kindOf = L => L.style === "promo" ? L.deal : "";
 // Prices worked out from the deal (rounded to 10 millimes); typed ones are left alone
 export function derive(L){
   const k = kindOf(L), ten = x => Math.round(x / 10) * 10;
   if(k === "pct") L.price = ten(L.old * (1 - L.dp / 100));
   if(k === "xfory") L.price = L.old * L.dn;
+  if(k === "forpay") L.price = L.old * L.dm;
   if(k === "second") L.price = L.old * (L.dn - 1) + ten(L.old * (1 - L.dp / 100));
   return L;
 }
 // How many items (or kilos) the customer takes home with one deal
-export const taken = L => ({nfor: L.dn, xfory: L.dn + L.dm, second: L.dn})[kindOf(L)] || 1;
+export const taken = L => ({nfor: L.dn, xfory: L.dn + L.dm, forpay: L.dn, second: L.dn})[kindOf(L)] || 1;
 // What is earned, in millimes. cost: what one item (or one kilo) costs the shop. Never saved in the label, since the shop's phones read it
 export function profit(L, cost){
   const n = taken(L), keep = L.price - n * cost, normal = L.old - cost;
@@ -129,9 +154,11 @@ function words4(L){
   const kind = kindOf(L), kg = L.w ? " kg" : "", [din, mil] = dt(L.price).split(",");
   const head = kind === "nfor" ? [L.dn + kg + " pour", L.dn + (L.w ? " كغ" : "") + " بـ"] : kind === "custom" ? [L.dF.trim(), L.dA.trim()] : ["", ""];
   const big = kind === "xfory" ? {a: L.dn + "+" + L.dm, b: ["gratuit", .27, false], c: ["مجانًا", .3, true]}
+    : kind === "forpay" ? {a: String(L.dn), b: ["pour " + L.dm, .4, false], c: [L.dn + " بسعر " + L.dm, .28, true]}
     : kind === "second" ? {a: "−" + L.dp + "%", b: ["sur le " + L.dn + "e", .25, false], c: ["على الـ" + L.dn, .28, true]}
     : {a: din, b: ["," + mil, .435, false], c: ["DT", .25, false]};
   const tags = kind ? [kind === "pct" ? "−" + L.dp + " %" : "Promo", (["price", "pct"].includes(kind) || kind === "custom" && L.old > L.price) ? dt(L.old) : "", ["price", "pct"].includes(kind) ? "تخفيض" : "عرض"] : [L.tagF, "", L.tagA], hasT = L.style === "promo" || !!(L.tagF || L.tagA);
+  if(kind && (L.hF.trim() || L.hA.trim())){ tags[0] = L.hF.trim(); tags[2] = L.hA.trim(); }
   return {head, big, tags, hasT};
 }
 // The half-A4 card. Everything stays 8 mm from the edges, because printers can't print right up to them
@@ -161,7 +188,7 @@ function layoutCard(L, enc){
   const heads = head.filter(Boolean), hl = heads.length === 2 && tw(head[0], 10, 800) + tw(head[1], 10, 800) + 8 > room ? 2 : heads.length ? 1 : 0;
   const hs = !hl ? 0 : hl === 2 ? Math.min(...heads.map(x => fit(x, 15, 800, room))) : Math.min(15, 15 * room / (heads.reduce((a, x) => a + tw(x, 15, 800), 0) + (heads.length - 1) * 8));
   if(hl && hs < 7) warn.push("wDeal");
-  const words = kind === "xfory" || kind === "second", off = words ? .07 : 0;
+  const words = WORDS.includes(kind), off = words ? .07 : 0;
   const priceW = s => tw(big.a, s, 800) + s * .035 + Math.max(s * off + tw(big.b[0], s * big.b[1], 800), s * .07 + tw(big.c[0], s * big.c[1], 800));
   const area = mid - 6 - top, hh = hl ? hs * (hl === 2 ? 1.9 : .8) + 10 : 0, sh = sub.length ? 7 + 5 : 0;
   const ps = Math.min(100 * room / priceW(100), (area - hh - sh) / .7, 96), cap = ps * .7;
@@ -208,7 +235,8 @@ function layoutCard(L, enc){
   }
   return {W, H, ops, card: true, warn: [...new Set(warn)]};
 }
-export function layout(L, enc){
+export function layout(L, enc, pic){
+  if(isRich(L)) return layoutPoster(L, enc, pic, {tw, words4, kindOf, dt, num, UNITS, taken, boxOf});
   if(L.card) return layoutCard(L, enc);
   const W = L.mmW, H = L.mmH, ops = [], warn = [];
   const rect = (x, y, w, h, c) => ops.push({t: "r", x, y, w, h, c});
@@ -245,7 +273,9 @@ export function layout(L, enc){
 
   // Small lines under the price
   const sub = [], sz = (wide ? 2.9 : 2.5) * u;
-  if(["nfor", "xfory", "second"].includes(kind)){
+  const pick = L.mix && SEVERAL.includes(kind);
+  if(pick) sub.push([["au choix · ", 700, false], ["على اختيارك", 700, true]]);
+  if(SEVERAL.includes(kind) && pick && !(L.old > 0)){} else if(SEVERAL.includes(kind)){
     const one = "1" + kg + " = " + dt(L.old) + " DT", all = kind === "nfor" ? "" : taken(L) + " = " + dt(L.price) + " DT";
     if(wide) sub.push([[one + (all ? "   " + all : ""), 700, false]]); else { sub.push([[one, 700, false]]); if(all) sub.push([[all, 700, false]]); }
   } else if(L.w){
@@ -261,7 +291,7 @@ export function layout(L, enc){
   const parts = () => [tags[0] ? tw(tags[0], ts, 700) + 2 * pad : 0, tags[1] ? tw(tags[1], ts * 1.05, 500) : 0, tags[2] ? tw(tags[2], ts, 700) : 0];
   const tagW = () => { const p = parts().filter(Boolean); return p.reduce((a, b) => a + b, 0) + gap * (p.length - 1); };
   const base = wide ? 17 : 11.5; let ps = base * u;
-  const words = kind === "xfory" || kind === "second", off = words ? .07 : 0;
+  const words = WORDS.includes(kind), off = words ? .07 : 0;
   const priceW = s => tw(big.a, s, 800) + s * .035 + Math.max(s * off + tw(big.b[0], s * big.b[1], 800), s * .07 + tw(big.c[0], s * big.c[1], 800));
   const leftW = () => Math.max(priceW(ps), subW, headW());
   const free = () => W - px - 2 * u - 1.5 * u - leftW();
@@ -323,18 +353,39 @@ function drawOps(c, ops, s, ox = 0, oy = 0){
   ops.forEach(o => {
     c.fillStyle = o.c;
     if(o.t === "r"){ c.fillRect((ox + o.x) * s, (oy + o.y) * s, o.w * s, o.h * s); return; }
+    if(o.t === "p"){ c.beginPath(); o.pts.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"]((ox + x) * s, (oy + y) * s)); c.fill(); return; }
+    if(o.t === "i"){ const im = o.cut ? cutOf(o.pic, o.ct) : o.pic.cv, f = im.width / o.pic.w; c.drawImage(im, o.sx * f, o.sy * f, o.sw * f, o.sh * f, (ox + o.x) * s, (oy + o.y) * s, o.w * s, o.h * s); return; }
     setText(c, o, s);
     c.fillText(o.s, (ox + o.x) * s, (oy + o.y) * s);
   });
+}
+
+// ---------- Photos ----------
+// A photo is kept as a JPEG in text, in pieces small enough for Firebase (labels/{id}/pics). On screen a smaller copy is used.
+const PICS = new Map(), PART = 900000;   // pv (the photo's own name) -> {w, h, cv, b64}
+const cutOf = (pic, ct) => { if(pic.ct !== ct){ pic.ct = ct; pic.cc = cutout(pic.cv, ct); } return pic.cc; };
+const boxOf = (pic, ct) => { const [x, y, w, h] = cutOf(pic, ct).box; return {x: x * pic.w, y: y * pic.h, w: w * pic.w, h: h * pic.h}; };
+const small = (src, w, h, max) => { const k = Math.min(1, max / Math.max(w, h)), cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k)); const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(src, 0, 0, cv.width, cv.height); return cv; };
+const openImg = url => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+async function makePic(b64){ const i = await openImg("data:image/jpeg;base64," + b64); return {w: i.naturalWidth, h: i.naturalHeight, b64, cv: small(i, i.naturalWidth, i.naturalHeight, 1000)}; }
+async function readFile(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const i = await openImg(url);
+    for(const [max, q] of [[3000, .88], [3000, .75], [2400, .75], [1800, .7]]){ const b = small(i, i.naturalWidth, i.naturalHeight, max).toDataURL("image/jpeg", q).split(",")[1]; if(b.length <= PART * 4) return await makePic(b); }
+    throw new Error("size");
+  } finally { URL.revokeObjectURL(url); }
 }
 
 // ---------- A4 sheets ----------
 // Labels are placed in rows of the same height, the biggest first, so every row is cut with one straight line.
 const A4 = {w: 210, h: 297, x: 10, y: 14, uw: 190, uh: 246, rule: 266};
 export function arrange(items){   // items: [{lay, key}], one entry per printed label
-  const cards = items.filter(i => i.lay.card), small = arrangeSmall(items.filter(i => !i.lay.card));
+  const cards = items.filter(i => i.lay.card), small = arrangeSmall(items.filter(i => !i.lay.card && !i.lay.poster));
   // Cards: two side by side on a sheet turned sideways, cut once down the middle
   for(let i = 0; i < cards.length; i += 2) small.push({w: A4.h, h: A4.w, card: true, n: small.length + 1, x0: 0, marks: [], cuts: [[CARD.w, 0, CARD.w, CARD.h]], cells: cards.slice(i, i + 2).map((c, j) => ({...c, x: j * CARD.w, y: 0}))});
+  // A poster has its own page, at its real size; the big ones get a few millimetres all round for the print shop's knife
+  items.filter(i => i.lay.poster).forEach(i => small.push({w: i.lay.W, h: i.lay.H, poster: true, edge: Math.max(i.lay.W, i.lay.H) > 430 ? EDGE : 0, n: small.length + 1, x0: 0, marks: [], cuts: [], cells: [{...i, x: 0, y: 0}]}));
   return small;
 }
 function arrangeSmall(items){
@@ -371,7 +422,7 @@ function arrangeSmall(items){
 }
 // The line to check with a ruler, and the note under it
 function footer(pg, total, txt, rtl){
-  if(pg.card) return [];   // no room for it, and the size of a card doesn't have to be exact
+  if(pg.card || pg.poster) return [];   // no room for it, and the size of a card doesn't have to be exact
   const x = A4.x + 5, y = A4.rule, k = "#000000", o = [{t: "r", x, y: y + 1.85, w: 50, h: .3, c: k}, {t: "r", x, y, w: .3, h: 4, c: k}, {t: "r", x: x + 49.7, y, w: .3, h: 4, c: k}];
   o.push({t: "t", s: txt.rule, x: rtl ? A4.w - x : x, y: y + 9, size: 3.2, wt: 700, c: k, al: rtl ? "right" : "left", rtl});
   o.push({t: "t", s: txt.page(pg.n, total), x: rtl ? A4.w - x : x, y: y + 14, size: 3, wt: 500, c: k, al: rtl ? "right" : "left", rtl});
@@ -401,17 +452,24 @@ export async function makePdf(pages, txt, rtl){
   const rgb = h => [1, 3, 5].map(i => f(parseInt(h.slice(i, i + 2), 16) / 255)).join(" ");
   const cv = document.createElement("canvas"), c = cv.getContext("2d", {willReadFrequently: true});
   // Shapes to PDF drawing commands; H is the height of the box, since PDF counts from the bottom
-  async function draw(ops, H, res){
+  async function draw(ops, H, res, sharp){
     let out = "";
     for(const o of ops){
+      if(o.t === "p"){ out += `${rgb(o.c)} rg ` + o.pts.map(([x, y], i) => `${f(x * MM)} ${f((H - y) * MM)} ${i ? "l" : "m"}`).join(" ") + " h f\n"; continue; }
+      if(o.t === "i"){ const id = await photo(o); res.push(id); out += `q ${f(o.w * MM)} 0 0 ${f(o.h * MM)} ${f(o.x * MM)} ${f((H - o.y - o.h) * MM)} cm /X${id} Do Q\n`; continue; }
       if(o.t === "r"){ out += `${rgb(o.c)} rg ${f(o.x * MM)} ${f((H - o.y - o.h) * MM)} ${f(o.w * MM)} ${f(o.h * MM)} re f\n`; continue; }
       if(!o.s.trim()) continue;
-      const DT = o.size > 20 ? DOTS / 2 : DOTS;   // very big letters need fewer dots to look sharp
+      const DT = sharp ? Math.min(DOTS, 600 / o.size, 3600 / (tw(o.s, o.size, o.wt) + 1)) : o.size > 20 ? DOTS / 2 : DOTS;   // very big letters need fewer dots to look sharp
       setText(c, o, DT);
       const m = c.measureText(o.s), l = Math.ceil(m.actualBoundingBoxLeft) + 3, a = Math.ceil(m.actualBoundingBoxAscent) + 3;
       const w = l + Math.ceil(m.actualBoundingBoxRight) + 3, h = a + Math.ceil(m.actualBoundingBoxDescent) + 3;
       if(!(w > 6 && h > 6)) continue;
       cv.width = w; cv.height = h; setText(c, o, DT); c.fillStyle = "#000"; c.fillText(o.s, l, a);
+      if(sharp){   // posters: the letters are written as outlines, sharp at any size
+        const rings = outline(c.getImageData(0, 0, w, h).data, w, h);
+        if(rings.length) out += `${rgb(o.c)} rg ` + rings.map(r => r.map(([x, y], i) => `${f((o.x + (x + .5 - l) / DT) * MM)} ${f((H - o.y - (y + .5 - a) / DT) * MM)} ${i ? "l" : "m"}`).join(" ") + " h").join("\n") + " f*\n";
+        continue;
+      }
       const px = c.getImageData(0, 0, w, h).data, row = (w + 7) >> 3, bits = new Uint8Array(row * h);
       for(let y = 0; y < h; y++) for(let x = 0; x < w; x++) if(px[(y * w + x) * 4 + 3] > 127) bits[y * row + (x >> 3)] |= 128 >> (x & 7);
       const id = await stream(`/Type /XObject /Subtype /Image /ImageMask true /Decode [1 0] /Width ${w} /Height ${h} /BitsPerComponent 1`, bits);
@@ -420,11 +478,29 @@ export async function makePdf(pages, txt, rtl){
     }
     return out;
   }
+  // The part of the photo that shows, as a JPEG; a cut-out photo also has a mask that says where to see through
+  async function photo(o){
+    const im = await openImg("data:image/jpeg;base64," + o.pic.b64), w = Math.max(1, Math.round(o.sw)), h = Math.max(1, Math.round(o.sh));
+    const crop = src => { const k = document.createElement("canvas"); k.width = w; k.height = h; k.getContext("2d").drawImage(src, o.sx, o.sy, o.sw, o.sh, 0, 0, w, h); return k; };
+    const bytes = b => Uint8Array.from(atob(b), x => x.charCodeAt(0)), jpg = bytes(crop(im).toDataURL("image/jpeg", .92).split(",")[1]); let mask = "";
+    if(o.cut){
+      const full = document.createElement("canvas"); full.width = o.pic.w; full.height = o.pic.h; full.getContext("2d").drawImage(im, 0, 0);
+      const d = crop(cutout(full, o.ct)).getContext("2d").getImageData(0, 0, w, h).data, a = new Uint8Array(w * h);
+      for(let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
+      mask = ` /SMask ${await stream(`/Type /XObject /Subtype /Image /ColorSpace /DeviceGray /Width ${w} /Height ${h} /BitsPerComponent 8`, a)} 0 R`;
+    }
+    return add(`<< /Type /XObject /Subtype /Image /ColorSpace /DeviceRGB /Width ${w} /Height ${h} /BitsPerComponent 8 /Filter /DCTDecode${mask} /Length ${jpg.length} >>`, jpg);
+  }
   const xo = res => `/Resources << /XObject << ${[...new Set(res)].map(i => `/X${i} ${i} 0 R`).join(" ")} >> >>`;
   add(""); add("");   // 1: catalogue, 2: page list, written at the end
   const forms = new Map(), kids = [];
   for(const pg of pages){
     const res = [], pH = pg.h || A4.h, pW = pg.w || A4.w; let out = "";
+    if(pg.poster){
+      out = await draw(pg.cells[0].lay.ops, pH, res, true);
+      const e = pg.edge * MM, body = await stream("", enc.encode(out)), box = `[0 0 ${f(pW * MM)} ${f(pH * MM)}]`, all = `[${f(-e)} ${f(-e)} ${f(pW * MM + e)} ${f(pH * MM + e)}]`;
+      kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox ${all} /BleedBox ${all} /TrimBox ${box} ${xo(res)} /Contents ${body} 0 R >>`)); continue;
+    }
     for(const l of pg.cells){
       // The same label printed several times is stored once
       if(!forms.has(l.key)){ const r = [], d = await draw(l.lay.ops, l.lay.H, r); forms.set(l.key, await stream(`/Type /XObject /Subtype /Form /BBox [0 0 ${f(l.lay.W * MM)} ${f(l.lay.H * MM)}] ${xo(r)}`, enc.encode(d))); }
@@ -441,7 +517,7 @@ export async function makePdf(pages, txt, rtl){
   objs[1].dict = `<< /Type /Pages /Count ${kids.length} /Kids [${kids.map(k => k + " 0 R").join(" ")}] >>`;
   const parts = [], off = []; let at = 0;
   const put = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); at += b.length; };
-  put("%PDF-1.5\n"); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  put("%PDF-1.6\n"); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
   objs.forEach((o, i) => { off.push(at); put(`${i + 1} 0 obj\n${o.dict}\n`); if(o.data){ put("stream\n"); put(o.data); put("\nendstream\n"); } put("endobj\n"); });
   const x = at;
   put(`xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`);
@@ -479,7 +555,22 @@ export function init(app){
     }, () => { denied = true; unsub = null; if(view === "labels") drawList(); else if(view === "labelprint") drawPick(); });
   }
   const ready = Promise.all([loadFonts().then(() => { fontOk = true; }, () => { fontOk = false; }), app.loadJB().then(j => { J = j; }, () => {})]).then(() => { if(view === "labels") drawList(); else if(view === "labeledit" && D) preview(); else if(view === "labelprint") drawPick(); });
-  const lay = L => layout(L, J && L.bar ? encode(J, L.code) : null);
+  const lay = L => layout(L, J && L.bar && !L.poster ? encode(J, L.code) : null, L.pv ? PICS.get(L.pv) : null);
+  const loading = new Map();
+  // Fetches the photo of a saved poster, once
+  function needPic(i, L){
+    if(!L.pv || !L.pn || PICS.has(L.pv)) return null;
+    if(!loading.has(L.pv)) loading.set(L.pv, F.getDocs(F.collection(fs, "labels", i, "pics")).then(async s => {
+      const p = s.docs.map(d => d.data()).filter(d => d.pv === L.pv).sort((a, b) => a.n - b.n);
+      if(p.length === L.pn) PICS.set(L.pv, await makePic(p.map(d => d.v).join("")));
+    }).catch(() => {}).finally(() => loading.delete(L.pv)));
+    return loading.get(L.pv);
+  }
+  function writePic(i, L){
+    const b = PICS.get(L.pv).b64;
+    return Promise.all(Array.from({length: L.pn}, (_, n) => F.setDoc(F.doc(fs, "labels", i, "pics", String(n)), {pv: L.pv, n, v: b.slice(n * PART, (n + 1) * PART)})));
+  }
+  const dropPic = (i, L) => { for(let n = 0; n < L.pn; n++) F.deleteDoc(F.doc(fs, "labels", i, "pics", String(n))).catch(() => {}); };
 
   // The label keeps its own price. It only says that the product's price is no longer the one it was made with.
   function change(L){
@@ -490,7 +581,7 @@ export function init(app){
   }
   // On a promotion the product's price is the crossed-out one, so the promo price is left alone
   // Free items and "% off the 2nd" make no sense by the kilo
-  function fixW(L){ if(L.w && ["xfory", "second"].includes(L.deal)){ L.deal = "price"; if(L.style === "promo") L.price = 0; } return L; }
+  function fixW(L){ if(L.w && WORDS.includes(L.deal)){ L.deal = "price"; if(L.style === "promo") L.price = 0; } return L; }
   function applied(L, c){
     const n = {...L, base: c.b, w: c.w};
     if(L.style === "promo") n.old = c.b; else n.price = c.b;
@@ -507,19 +598,21 @@ export function init(app){
   const bar = title => `<div class="bar"><button class="back" aria-label="${esc(t("back"))}"><svg width="28" height="28"><use href="#backI"/></svg></button><h2>${esc(title)}</h2></div>`;
 
   function openList(){
-    elL.innerHTML = bar(t("title")) + `<div class="pad"><button class="go" id="lbNew">${esc(t("add"))}</button><button class="lbprint" id="lbNewC">${esc(t("addC"))}</button><button class="lbprint" id="lbPrint">🖨️ ${esc(t("pr"))}</button><div id="lbDraft"></div>
+    elL.innerHTML = bar(t("title")) + `<div class="pad"><button class="go" id="lbNew">${esc(t("add"))}</button><button class="lbprint" id="lbNewC">${esc(t("addC"))}</button><button class="lbprint" id="lbNewP">${esc(t("addP"))}</button><button class="lbprint" id="lbPrint">🖨️ ${esc(t("pr"))}</button><div id="lbDraft"></div>
       <input id="lbQ" class="lbq" type="search" placeholder="${esc(t("search"))}" aria-label="${esc(t("search"))}" value="${esc(q)}"><div id="lbList" class="lblist"></div></div>`;
     elL.querySelector(".back").onclick = () => app.go(app.isMgr() ? "menu" : "home");
     $("#lbPrint").onclick = () => app.go("labelprint");
     $("#lbNew").onclick = async () => { if(await canDrop()) edit(null, blank()); };
+    $("#lbNewP").onclick = async () => { if(await canDrop()) edit(null, {...blank(), style: "promo", poster: true, mmW: 297, mmH: 420, bar: false, shop: "Zitouna Market", shape: "burst", ...CARDS.promo, pc: "#c21d12"}); };
     $("#lbNewC").onclick = async () => { if(await canDrop()) edit(null, {...blank(), style: "promo", card: true, mmW: CARD.w, mmH: CARD.h, ...CARDS.promo}); };
     $("#lbQ").oninput = e => { q = e.target.value; drawList(); };
     drawList();
   }
+  const lastId = L => (Object.entries(LAB).find(([, x]) => x.pv === L.pv) || [""])[0];
   const canDrop = async () => !dirty() || await app.ask(t("leave"));
   function drawList(){
     const box = $("#lbList"); if(!box) return;
-    $("#lbNew").disabled = $("#lbNewC").disabled = denied; $("#lbPrint").hidden = denied || !Object.keys(LAB).length;
+    $("#lbNew").disabled = $("#lbNewC").disabled = $("#lbNewP").disabled = denied; $("#lbPrint").hidden = denied || !Object.keys(LAB).length;
     $("#lbDraft").innerHTML = dirty() ? `<div class="lbnote"><span>${esc(t("unsaved"))}: <b>${esc(lname(D) || "…")}</b></span><button id="lbGo">${esc(t("go"))}</button></div>` : "";
     if(dirty()) $("#lbGo").onclick = () => app.go("labeledit");
     if(denied){ box.innerHTML = `<p class="lbnote bad">${esc(t("noRules"))}</p>`; return; }
@@ -532,7 +625,7 @@ export function init(app){
     if(now === drawn && box.firstElementChild) return;
     drawn = now;
     box.innerHTML = rows.map(([i, L]) => { const c = change(L);
-      return `<article class="lbcard" data-i="${esc(i)}"><button class="lbprev${L.card ? " lbbig" : ""}" data-a="edit" aria-label="${esc(t("edit") + " " + lname(L))}"><canvas width="1" height="1" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></button>
+      return `<article class="lbcard" data-i="${esc(i)}"><button class="lbprev${isBig(L) && L.mmW < L.mmH * 1.2 ? " lbbig" : ""}" data-a="edit" aria-label="${esc(t("edit") + " " + lname(L))}"><canvas width="1" height="1" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></button>
         ${c ? `<div class="lbnote ${c.gone ? "" : "bad"}"><span>${c.gone ? "" : "⚠ "}${esc(c.gone ? t("gone") : t("chg", {a: dt(c.a), b: dt(c.b)}))}</span>${c.gone ? "" : `<button data-a="upd">${esc(t("upd"))}</button>`}</div>` : ""}
         <div class="lbacts"><button data-a="edit">${esc(t("edit"))}</button><button data-a="dup">${esc(t("dup"))}</button><button data-a="del" class="warn">${esc(t("del"))}</button></div></article>`; }).join("");
     watch(box);
@@ -543,7 +636,7 @@ export function init(app){
     if(a === "del"){
       if(!(await app.ask(t("delQ", {x: lname(L)})))) return;
       if(id === i){ D = null; id = null; }
-      F.deleteDoc(F.doc(fs, "labels", i)).catch(refused); app.toast(t("deleted")); return;
+      dropPic(i, L); F.deleteDoc(F.doc(fs, "labels", i)).catch(refused); app.toast(t("deleted")); return;
     }
     if(a === "upd"){
       const c = change(L); if(!c || c.gone) return;
@@ -557,22 +650,25 @@ export function init(app){
     if(a === "edit" && id === i && dirty()){ app.go("labeledit"); return; }
     if(a === "dup"){ edit(null, L); orig = ""; app.toast(t("copyMsg")); } else edit(i, L);
   }
-  function edit(i, L){ id = i; D = {...L}; delete D.at; orig = JSON.stringify(D); app.go("labeledit"); }
+  function edit(i, L){ const p = needPic(i || lastId(L), L); if(p) p.then(() => { if(view === "labeledit" && D && D.pv === L.pv) redraw(); });
+    id = i; D = {...L}; delete D.at; orig = JSON.stringify(D); app.go("labeledit"); }
 
   function check(L){
-    if(!L.fr.trim() && !L.ar.trim()) return "eName";
-    const k = kindOf(L), whole = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+    if(L.poster ? ![L.fr, L.ar, L.hF, L.hA, L.mF, L.mA].some(x => x.trim()) : !L.fr.trim() && !L.ar.trim()) return L.poster ? "eNameP" : "eName";
+    const k = kindOf(L), free = L.mix && SEVERAL.includes(k), whole = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
     if(k && k !== "custom"){
-      if(!(L.old > 0)) return "ePrice";
+      if(!(L.old > 0) && !free) return "ePrice";
       if(["pct", "second"].includes(k) && !whole(L.dp, 1, k === "pct" ? 99 : 100)) return "eDeal";
       if(["nfor", "second"].includes(k) && !whole(L.dn, 2, 20)) return "eDeal";
+      if(k === "forpay" && !(whole(L.dn, 2, 20) && whole(L.dm, 1, L.dn - 1))) return "eDeal";
       if(k === "xfory" && !(whole(L.dn, 1, 20) && whole(L.dm, 1, 20))) return "eDeal";
     }
-    if(!(L.price > 0)) return "ePrice";
+    if(!(L.price > 0) && !(free && WORDS.includes(k)) && !(L.poster && !k)) return "ePrice";
     if(k === "custom" && !L.dF.trim() && !L.dA.trim()) return "eDealT";
     if(k === "price" && !(L.old > L.price)) return "eOld";
-    if(k === "nfor" && !(L.price < L.old * L.dn)) return "eCheaper";
+    if(k === "nfor" && L.old > 0 && !(L.price < L.old * L.dn)) return "eCheaper";
     if(!(L.q >= 0)) return "eQty";
+    if(L.poster) return L.mmW >= 100 && L.mmW <= 5000 && L.mmH >= 100 && L.mmH <= 5000 ? "" : "eSizeP";
     if(!L.card && !(L.mmW >= 60 && L.mmW <= 190 && L.mmH >= 26 && L.mmH <= 120)) return "eSize";
     return "";
   }
@@ -585,28 +681,42 @@ export function init(app){
     // Each kind of deal asks only for what it needs
     const box = (k, l, dec) => `<div><label class="f" for="lb_${k}">${esc(t(l))}</label><input id="lb_${k}" inputmode="${dec ? "decimal" : "numeric"}" autocomplete="off"></div>`;
     const dealForm = () => {
-      const k = D.deal, now = k === "xfory" && D.dn === 1 && D.dm === 1 ? "bogo" : k, opts = D.w ? ["price", "pct", "nfor", "custom"] : ["price", "pct", "nfor", "bogo", "xfory", "second", "custom"];
+      const k = D.deal, now = k === "xfory" && D.dn === 1 && D.dm === 1 ? "bogo" : k, opts = D.w ? ["price", "pct", "nfor", "custom"] : ["price", "pct", "nfor", "bogo", "xfory", "forpay", "second", "custom"];
       const f = {price: [["price", D.w ? "priceK" : "price", 1], ["old", "old", 1]], pct: [["old", "normal", 1], ["dp", "dpct"]], nfor: [["dn", D.w ? "nKilo" : "nItems"], ["price", "dealP", 1], ["old", "normal", 1]],
-        xfory: [["dn", "nPay"], ["dm", "nFree"], ["old", "normal", 1]], second: [["dn", "nth"], ["dp", "dpct"], ["old", "normal", 1]], custom: [["price", D.w ? "priceK" : "price", 1], ["old", "normal", 1]]}[k];
+        forpay: [["dn", "nGet"], ["dm", "nPaid"], ["old", "normal", 1]], xfory: [["dn", "nPay"], ["dm", "nFree"], ["old", "normal", 1]], second: [["dn", "nth"], ["dp", "dpct"], ["old", "normal", 1]], custom: [["price", D.w ? "priceK" : "price", 1], ["old", "normal", 1]]}[k];
       return `<label class="f" for="lbDeal">${esc(t("deal"))}</label><select id="lbDeal">${opts.map(o => `<option value="${o}" ${o === now ? "selected" : ""}>${esc(t("d_" + o))}</option>`).join("")}</select>
         ${k === "custom" ? `<div class="lb2"><div>${inp("dF", 'autocomplete="off" dir="ltr" maxlength="40"')}</div><div>${inp("dA", 'autocomplete="off" dir="rtl" maxlength="40"')}</div></div>` : ""}
-        <div class="lb2 lbdeal">${f.map(a => box(...a)).join("")}</div><div id="lbProfit"></div><p class="lbtill">${esc(t("till"))}</p>`;
+        <div class="lb2 lbdeal">${f.map(a => box(...a)).join("")}</div>${SEVERAL.includes(k) ? chk("mix", "mix") : ""}<div id="lbProfit"></div><p class="lbtill">${esc(t("till"))}</p>`;
     };
     const color = (k, l) => `<label class="lbcol"><input type="color" id="lb_${k}" value="${D[k]}"><span>${esc(t(l))}</span></label>`;
+    const seg = (k, vals) => `<div class="lbseg" style="grid-template-columns:repeat(${vals.length},minmax(0,1fr))">${vals.map(([v, l]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${D[k] === v}" class="${D[k] === v ? "on" : ""}">${esc(t(l))}</button>`).join("")}</div>`;
+    const big = isBig(D), sect = (k, body) => `<details${openD[k] ? " open" : ""} data-o="${k}"><summary>${esc(t(k))}</summary>${body}</details>`;
+    const duo = (a, b, max) => `<div class="lb2"><div>${inp(a, `autocomplete="off" dir="ltr" maxlength="${max}" ${a === "mF" ? `placeholder="${esc(t("mPh"))}"` : ""}`)}</div><div>${inp(b, `autocomplete="off" dir="rtl" maxlength="${max}"`)}</div></div>`;
+    const headBox = () => sect("heads", `<select id="lbHead" aria-label="${esc(t("heads"))}"><option value="">${esc(t("headPick"))}</option>${HEADS.map(([a, b], i) => `<option value="${i}">${esc(a)} · ${esc(b)}</option>`).join("")}</select>${duo("hF", "hA", 40)}${big ? duo("mF", "mA", 90) + inp("shop", 'autocomplete="off" maxlength="60"') : ""}`);
+    const range = (k, l, a, b, st) => `<label class="f" for="lb_${k}">${esc(t(l))}</label><input type="range" id="lb_${k}" min="${a}" max="${b}" step="${st}" value="${D[k]}">`;
+    const photoBox = () => sect("photo", `<label class="btn lbfile"><span>${esc(t(D.pv ? "phChg" : "phAdd"))}</span><input type="file" id="lbPic" accept="image/*" hidden></label>${!D.pv ? "" : !PICS.has(D.pv) ? `<p class="lbhelp">${esc(t("phWait"))}</p>` : `<p class="lbhelp" style="margin-top:10px">${esc(t("phMove"))}</p>${range("pz", "phZoom", .3, 3, .05)}${chk("cut", "cut")}${D.cut ? range("ct", "cutT", 5, 80, 1) : ""}<button type="button" class="link" id="lbPicX">${esc(t("phDel"))}</button>`}`);
+    const lookBox = () => `<div class="f lbh">${esc(t("look"))}</div>${seg("tpl", [["half", "tHalf"], ["full", "tFull"]])}<div class="f lbh">${esc(t("shape"))}</div>${seg("shape", [["none", "s_none"], ["burst", "s_burst"], ["round", "s_round"]])}`;
+    const pi = D.poster ? POSTERS.findIndex(s => s[1] === D.mmW && s[2] === D.mmH || s[1] === D.mmH && s[2] === D.mmW) : -1, cm = v => num(v / 10);
+    const posterSize = () => `<label class="f" for="lbPSize">${esc(t("size"))}</label><select id="lbPSize">${POSTERS.map((s, i) => `<option value="${i}" ${i === pi ? "selected" : ""}>${s[0]}${s[0][0] === "A" ? ` (${cm(s[1])} × ${cm(s[2])} cm)` : ""}</option>`).join("")}<option value="-1" ${pi < 0 ? "selected" : ""}>${esc(t("custom"))}</option></select>
+      <div class="lb2" ${pi < 0 ? "" : "hidden"}><div><label class="f" for="lbWcm">${esc(t("wcm"))}</label><input id="lbWcm" inputmode="decimal" value="${cm(D.mmW)}"></div><div><label class="f" for="lbHcm">${esc(t("hcm"))}</label><input id="lbHcm" inputmode="decimal" value="${cm(D.mmH)}"></div></div>
+      ${pi >= 0 && POSTERS[pi][1] !== POSTERS[pi][2] ? `<label class="lbchk"><input type="checkbox" id="lbTurn" ${D.mmW > D.mmH ? "checked" : ""}><span>${esc(t("turn"))}</span></label>` : ""}`;
+    const themes = `<div class="f lbh">${esc(t("themes"))}</div><div class="lbth">${Object.entries(THEMES).map(([k, c]) => `<button type="button" data-th="${k}" aria-label="${k}" style="background:linear-gradient(135deg,${c[0]} 0 58%,${big ? c[3] : c[1]} 58%)"></button>`).join("")}</div>`;
     const std = D.card ? -2 : SIZES.findIndex(s => s[0] === D.mmW && s[1] === D.mmH);
-    elE.innerHTML = bar(t(D.card ? (id ? "editC" : "newC") : id ? "editT" : "newT")) + `
+    elE.innerHTML = bar(t(D.poster ? (id ? "editP" : "newP") : D.card ? (id ? "editC" : "newC") : id ? "editT" : "newT")) + `
       <div class="lbstage"><canvas id="lbCv" role="img"></canvas><small id="lbReal"></small><p id="lbWarn" class="warn" role="status"></p></div>
       <form class="pad" id="lbForm">
-        <label class="f" for="lbImp" style="margin-top:0">${esc(t("imp"))}</label><input id="lbImp" type="search" autocomplete="off" placeholder="${esc(t("impPh"))}"><div id="lbHits"></div><div id="lbLink"></div>
+        ${D.poster ? posterSize() : ""}
+        <label class="f" for="lbImp" ${D.poster ? "" : `style="margin-top:0"`}>${esc(t("imp"))}</label><input id="lbImp" type="search" autocomplete="off" placeholder="${esc(t("impPh"))}"><div id="lbHits"></div><div id="lbLink"></div>
         <div class="f lbh">${esc(t("style"))}</div><div class="lbseg">${Object.keys(STYLES).map(s => `<button type="button" data-s="${s}" aria-pressed="${s === D.style}" class="${s === D.style ? "on" : ""}">${esc(t(s))}</button>`).join("")}</div>
         ${inp("fr", 'autocomplete="off" dir="ltr"')}${inp("ar", 'autocomplete="off" dir="rtl"')}
         ${D.style === "promo" ? dealForm() : `<div class="lb2"><div>${inp("price", 'inputmode="decimal" autocomplete="off"')}</div></div>`}
         ${chk("w", "w")}
         ${D.w ? "" : `<label class="f" for="lb_q">${esc(t("qty"))}</label><div class="lb2"><input id="lb_q" inputmode="decimal" autocomplete="off"><select id="lb_qu" aria-label="${esc(t("qty"))}"><option value="">${esc(t("none"))}</option>${Object.keys(UNITS).map(x => `<option ${x === D.qu ? "selected" : ""}>${x}</option>`).join("")}</select></div>`}
         ${D.style === "promo" ? "" : `<div class="lb2"><div>${inp("tagF", 'autocomplete="off" dir="ltr"')}</div><div>${inp("tagA", 'autocomplete="off" dir="rtl"')}</div></div>`}
-        ${inp("code", 'autocomplete="off" dir="ltr"')}
-        <details${openD.c ? " open" : ""} id="lbDc"><summary>${esc(t("colors"))}</summary><div class="lbcols">${color("band", "cBand")}${color("bg", "cBg")}${color("pc", "cPrice")}</div><button type="button" class="link" id="lbReset">${esc(t("reset"))}</button></details>
-        <details${openD.s ? " open" : ""} id="lbDs"><summary>${esc(t("size"))}</summary>
+        ${big ? lookBox() + photoBox() + headBox() : D.style === "promo" ? headBox() : ""}
+        ${D.poster ? "" : inp("code", 'autocomplete="off" dir="ltr"')}
+        <details${openD.c ? " open" : ""} id="lbDc"><summary>${esc(t("colors"))}</summary>${themes}<div class="lbcols">${color("band", "cBand")}${color("bg", "cBg")}${color("pc", "cPrice")}${big ? color("sc", "cShape") : ""}</div><button type="button" class="link" id="lbReset">${esc(t("reset"))}</button></details>
+        <details${openD.s ? " open" : ""} id="lbDs" ${D.poster ? "hidden" : ""}><summary>${esc(t("size"))}</summary>
           <select id="lbSize" aria-label="${esc(t("size"))}">${SIZES.map((s, i) => `<option value="${i}" ${i === std ? "selected" : ""}>${s[0]} × ${s[1]} mm</option>`).join("")}<option value="card" ${D.card ? "selected" : ""}>${esc(t("cardS"))}</option><option value="-1" ${std === -1 ? "selected" : ""}>${esc(t("custom"))}</option></select>
           <div class="lb2" id="lbCus" ${std === -1 ? "" : "hidden"}><div><label class="f" for="lb_mmW">${esc(t("wmm"))}</label><input id="lb_mmW" inputmode="decimal"></div><div><label class="f" for="lb_mmH">${esc(t("hmm"))}</label><input id="lb_mmH" inputmode="decimal"></div></div>
           ${D.card ? `<p class="lbhelp">${esc(t("cardH"))}</p>` : ""}${chk("bar", "sBar")}${chk("unit", "sUnit")}${D.card ? "" : chk("left", "left")}</details>
@@ -615,19 +725,40 @@ export function init(app){
         ${id ? `<div class="lbacts" style="margin-top:12px"><button type="button" id="lbDup">${esc(t("dup"))}</button><button type="button" id="lbDel" class="warn">${esc(t("del"))}</button></div>` : ""}
       </form>`;
     const n = v => { const x = parseFloat(app.latin(v)); return isFinite(x) ? x : 0; };
-    const V = {fr: D.fr, ar: D.ar, tagF: D.tagF, tagA: D.tagA, code: D.code, price: dec(D.price), old: dec(D.old), q: D.q ? num(D.q) : "", dF: D.dF, dA: D.dA, dn: D.dn, dm: D.dm, dp: D.dp, mmW: D.mmW, mmH: D.mmH};
+    const V = {fr: D.fr, ar: D.ar, tagF: D.tagF, tagA: D.tagA, code: D.code, price: dec(D.price), old: dec(D.old), q: D.q ? num(D.q) : "", dF: D.dF, dA: D.dA, dn: D.dn, dm: D.dm, dp: D.dp, hF: D.hF, hA: D.hA, mF: D.mF, mA: D.mA, shop: D.shop, mmW: D.mmW, mmH: D.mmH};
     for(const k in V){
       const e = $("#lb_" + k); if(!e) continue;
       e.value = V[k];
       e.oninput = () => { const v = e.value; D[k] = k === "price" || k === "old" ? Math.max(0, toM(app.latin(v)) || 0) : ["q", "mmW", "mmH", "dn", "dm", "dp"].includes(k) ? n(v) : v; derive(D); err(""); preview(); };
     }
-    for(const k of ["w", "bar", "unit", "left"]) if($("#lb_" + k)) $("#lb_" + k).onchange = e => { D[k] = e.target.checked; if(k === "w"){ fixW(D); derive(D); redraw(); } else preview(); };
-    for(const k of ["band", "bg", "pc"]) $("#lb_" + k).oninput = e => { D[k] = e.target.value; preview(); };
+    for(const k of ["w", "bar", "unit", "left", "mix", "cut"]) if($("#lb_" + k)) $("#lb_" + k).onchange = e => { D[k] = e.target.checked; if(k === "w"){ fixW(D); derive(D); redraw(); } else if(k === "cut"){ redraw(); } else preview(); };
+    for(const k of ["band", "bg", "pc", "sc"]) if($("#lb_" + k)) $("#lb_" + k).oninput = e => { D[k] = e.target.value; preview(); };
+    for(const k of ["pz", "ct"]) if($("#lb_" + k)) $("#lb_" + k).oninput = e => { D[k] = +e.target.value; soon(); };
+    elE.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { D[b.dataset.k] = b.dataset.v; redraw(); });
+    elE.querySelectorAll("[data-o]").forEach(d => d.ontoggle = () => { openD[d.dataset.o] = d.open; });
+    elE.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { const c = THEMES[b.dataset.th]; openD.c = true; D.band = c[0]; D.bg = c[1]; D.pc = big ? c[2] : contrast(c[0], "#ffffff") > 3 ? c[0] : "#111111"; if(big){ D.sc = c[3]; if(D.shape !== "none" && contrast(D.pc, D.sc) < 2.6) D.pc = contrast(c[0], c[3]) >= 2.6 ? c[0] : "#111111"; } redraw(); });
+    if($("#lbHead")) $("#lbHead").onchange = e => { const h = HEADS[e.target.value]; if(!h) return; [D.hF, D.hA] = h; openD.heads = true; redraw(); };
+    if($("#lbPic")) $("#lbPic").onchange = async e => {
+      const f = e.target.files[0], mine = D; if(!f) return; app.toast(t("phWait"));
+      try { const p = await readFile(f); if(D !== mine) return; D.pv = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); PICS.set(D.pv, p); D.pn = Math.ceil(p.b64.length / PART); D.pz = 1; D.px = D.py = 0; openD.photo = true; redraw(); } catch(x) { app.toast(t("phBad")); }
+    };
+    if($("#lbPicX")) $("#lbPicX").onclick = () => { D.pv = ""; D.pn = 0; D.cut = false; redraw(); };
+    if(D.poster){
+      $("#lbPSize").onchange = e => { const s = POSTERS[e.target.value]; if(s){ const land = s[0][0] === "A" && pi >= 0 && POSTERS[pi][0][0] === "A" && D.mmW > D.mmH; [D.mmW, D.mmH] = land ? [s[2], s[1]] : [s[1], s[2]]; } else { D.mmW = 1200; D.mmH = 600; } redraw(); };
+      for(const [q, k] of [["#lbWcm", "mmW"], ["#lbHcm", "mmH"]]) $(q).oninput = e => { D[k] = Math.round(n(e.target.value) * 10); err(""); preview(); };
+      if($("#lbTurn")) $("#lbTurn").onchange = () => { [D.mmW, D.mmH] = [D.mmH, D.mmW]; redraw(); };
+    }
+    // The photo follows the finger on the preview
+    const cv0 = $("#lbCv"); cv0.style.touchAction = D.pv ? "none" : ""; let from = null;
+    cv0.onpointerdown = e => { if(!D.pv || !frame) return; from = [e.clientX, e.clientY, D.px, D.py]; cv0.setPointerCapture(e.pointerId); };
+    cv0.onpointermove = e => { if(!from) return; const b = cv0.getBoundingClientRect(), k = Math.min(b.width / D.mmW, b.height / D.mmH), lim = v => Math.min(1.5, Math.max(-1.5, v)); D.px = lim(from[2] + (e.clientX - from[0]) / k / (frame.w / 2)); D.py = lim(from[3] + (e.clientY - from[1]) / k / (frame.h / 2)); soon(); };
+    cv0.onpointerup = cv0.onpointercancel = () => { from = null; };
     if($("#lb_qu")) $("#lb_qu").onchange = e => { D.qu = e.target.value; preview(); };
     if($("#lbDeal")) $("#lbDeal").onchange = e => {
       const v = e.target.value, was = D.deal; D.deal = v === "bogo" ? "xfory" : v;
       if(v === "bogo") D.dn = D.dm = 1;
       if(v === "xfory"){ D.dn = 2; D.dm = 1; }
+      if(v === "forpay"){ D.dn = 3; D.dm = 2; }
       if(v === "nfor" || v === "second") D.dn = Math.max(2, D.dn);
       if(v === "pct") D.dp = 20;
       if(v === "second") D.dp = 50;
@@ -648,7 +779,9 @@ export function init(app){
     $("#lbForm").onsubmit = e => { e.preventDefault(); save(); };
     link(); preview();
   }
-  const openD = {c: false, s: false};
+  const openD = {c: false, s: false, photo: false, heads: false};
+  let frame = null, raf = 0;   // frame: where the photo is on the poster, in mm
+  const soon = () => { if(!raf) raf = requestAnimationFrame(() => { raf = 0; if(D) preview(); }); };
   function redraw(){ const y = window.scrollY; openEdit(); window.scrollTo(0, y); }
   function setStyle(s){
     const old = D.style; D.style = s; Object.assign(D, colsOf(D));
@@ -683,10 +816,10 @@ export function init(app){
   function preview(){
     const cv = $("#lbCv"); if(!cv || fontOk === null) return;
     showProfit();
-    const L = clean(D), l = lay(L);
-    paint(cv, l, l.card ? 5 : Math.max(8, 700 / l.W));
+    const L = clean(D), l = lay(L); frame = l.pic || null;
+    paint(cv, l, isBig(L) ? 900 / Math.max(l.W, l.H) : Math.max(8, 700 / l.W));
     cv.setAttribute("aria-label", t("preview") + ": " + [L.fr, L.ar, dt(L.price) + " DT"].filter(Boolean).join(", "));
-    $("#lbReal").textContent = t("real", {a: num(L.mmW), b: num(L.mmH)});
+    $("#lbReal").textContent = L.poster ? t("realP", {a: num(L.mmW / 10), b: num(L.mmH / 10)}) : t("real", {a: num(L.mmW), b: num(L.mmH)});
     $("#lbWarn").textContent = [...l.warn, ...(fontOk ? [] : ["noFont"])].map(k => t(k)).join(" ");
   }
   // What the deal really earns, from the product's cost price (managers only)
@@ -703,9 +836,13 @@ export function init(app){
   }
   function save(){
     const e = check(D); err(e);
-    if(e){ if(e === "eSize"){ $("#lbDs").open = true; } return; }
-    const L = clean(D); for(const k of ["fr", "ar", "tagF", "tagA", "code"]) L[k] = L[k].trim();
-    const isNew = !id, i = id || F.doc(col()).id, keep = D;
+    if(e){ if(e.startsWith("eSize")){ $("#lbDs").open = true; } return; }
+    const L = clean(D); for(const k of ["fr", "ar", "tagF", "tagA", "code", "hF", "hA", "mF", "mA", "shop"]) L[k] = L[k].trim();
+    const isNew = !id, i = id || F.doc(col()).id, keep = D, was = !isNew && LAB[i] || {pn: 0, pv: ""};
+    if(L.pv && !PICS.has(L.pv) && isNew){ L.pv = ""; L.pn = 0; }
+    if(!L.pv && was.pn) dropPic(i, was);
+    // Older Firebase rules refuse the photo: the poster is then kept without it, and the user is told
+    if(L.pv && L.pv !== was.pv) writePic(i, L).catch(x => { if(x && x.code === "permission-denied"){ F.setDoc(F.doc(fs, "labels", i), {pv: "", pn: 0}, {merge: true}).catch(() => {}); app.toast(t("phRules")); } });
     // If Firebase refuses, the label comes back as unsaved instead of being lost
     write(i, L, isNew).catch(x => { if(refused(x) && !D){ D = keep; id = isNew ? null : i; orig = ""; if(view === "labels") drawList(); } });
     D = null; id = null; app.toast(t("saved")); app.go("labels");
@@ -741,7 +878,7 @@ export function init(app){
     if(now === drawn && box.firstElementChild) return;
     drawn = now;
     box.innerHTML = rows.length ? rows.map(([i, L]) => { const c = change(L);
-      return `<article class="lbcard" data-i="${esc(i)}"><div class="lbprev${L.card ? " lbbig" : ""}"><canvas width="1" height="1" role="img" aria-label="${esc(lname(L))}" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></div>
+      return `<article class="lbcard" data-i="${esc(i)}"><div class="lbprev${isBig(L) && L.mmW < L.mmH * 1.2 ? " lbbig" : ""}"><canvas width="1" height="1" role="img" aria-label="${esc(lname(L))}" style="aspect-ratio:${L.mmW}/${L.mmH}"></canvas></div>
         ${c && !c.gone ? `<p class="lbnote bad">⚠ ${esc(app.isMgr() ? t("chg", {a: dt(c.a), b: dt(c.b)}) : t("chgS", {b: dt(c.b)}))}</p>` : ""}
         <div class="lpq"><button data-d="-1" aria-label="${esc(t("less") + " " + lname(L))}">−</button><output>${SEL[i] || 0}</output><button data-d="1" aria-label="${esc(t("more") + " " + lname(L))}">+</button></div></article>`; }).join("") : `<p class="lbempty">${esc(t("emptyQ"))}</p>`;
     watch(box);
@@ -754,15 +891,17 @@ export function init(app){
     const pg = denied || fontOk === null ? [] : sheets(), prev = $("#lpPrev"), foot = $("#lpBar"), rtl = app.lang() === "ar", SHOW = 4;
     foot.hidden = !pg.length;
     prev.innerHTML = pg.slice(0, SHOW).map((p, i) => `<canvas role="img" aria-label="${esc(t("page", {a: i + 1, b: pg.length}))}"></canvas>`).join("") + (pg.length > SHOW ? `<p class="lbempty">${esc(t("morePg", {n: pg.length - SHOW}))}</p>` : "");
-    prev.querySelectorAll("canvas").forEach((cv, i) => paintSheet(cv, pg[i], pg.length, txt(), rtl, 4));
+    prev.querySelectorAll("canvas").forEach((cv, i) => paintSheet(cv, pg[i], pg.length, txt(), rtl, pg[i].poster ? 800 / Math.max(pg[i].w, pg[i].h) : 4));
+    const miss = Object.keys(SEL).map(i => LAB[i] && needPic(i, LAB[i])).filter(Boolean); if(miss.length) Promise.all(miss).then(() => { if(view === "labelprint" && Object.keys(SEL).some(i => LAB[i] && PICS.has(LAB[i].pv))) picked(); });
+    const bigs = pg.some(p => p.poster);
     if(!pg.length) return;
-    const sum = `<b>${esc(t("sum", {n: nSel(), p: pg.length}))}</b>`;
+    const sum = `<b>${esc(t(bigs ? "sumP" : "sum", {n: nSel(), p: pg.length}))}</b>`;
     if(!pdf){
       foot.innerHTML = `${sum}<button class="go" id="lpMake" ${busyPdf ? "disabled" : ""}>${esc(t(busyPdf ? "making" : "make"))}</button>`;
       $("#lpMake").onclick = make; return;
     }
     const can = navigator.canShare && navigator.canShare({files: [pdf.file]});
-    foot.innerHTML = `${sum}<p>${esc(t("how"))}</p><div class="lbacts"><a class="lpa pri" href="${pdf.url}" target="_blank" rel="noopener">${esc(t("open"))}</a>${can ? `<button id="lpShare">${esc(t("share"))}</button>` : `<a class="lpa" href="${pdf.url}" download="${pdf.file.name}">${esc(t("dl"))}</a>`}</div>`;
+    foot.innerHTML = `${sum}<p>${esc(t(bigs ? "howP" : "how"))}</p><div class="lbacts"><a class="lpa pri" href="${pdf.url}" target="_blank" rel="noopener">${esc(t("open"))}</a>${can ? `<button id="lpShare">${esc(t("share"))}</button>` : `<a class="lpa" href="${pdf.url}" download="${pdf.file.name}">${esc(t("dl"))}</a>`}</div>`;
     if(can) $("#lpShare").onclick = async () => { try { await navigator.share({files: [pdf.file]}); } catch(e) {} };
   }
   async function make(){
@@ -770,9 +909,9 @@ export function init(app){
     busyPdf = true; dropPdf(); picked();
     const was = JSON.stringify([SEL, drawn, app.lang()]);
     try {
-      await ready;
-      const blob = await makePdf(sheets(), txt(), app.lang() === "ar"), d = new Date(), z = n => String(n).padStart(2, "0");
-      const file = new File([blob], `Zitouna_etiquettes_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.pdf`, {type: "application/pdf"});
+      await ready; await Promise.all(Object.keys(SEL).map(i => LAB[i] && needPic(i, LAB[i])));
+      const pages = sheets(), blob = await makePdf(pages, txt(), app.lang() === "ar"), d = new Date(), z = n => String(n).padStart(2, "0");
+      const file = new File([blob], `Zitouna_${pages.every(p => p.poster) ? "affiches" : "etiquettes"}_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.pdf`, {type: "application/pdf"});
       // If the choice changed while it was being made, that PDF is thrown away
       if(was === JSON.stringify([SEL, drawn, app.lang()])) pdf = {file, url: URL.createObjectURL(file)};
     } catch(e) { app.toast(t("pdfErr")); }
@@ -782,8 +921,12 @@ export function init(app){
   function watch(box){
     if(eye) eye.disconnect();
     if(fontOk === null) return;
-    eye = new IntersectionObserver(es => es.forEach(e => { const L = LAB[e.target.closest(".lbcard").dataset.i]; if(e.isIntersecting && L) paint(e.target, lay(L), L.card ? 5 : 8); else e.target.width = e.target.height = 1; }), {rootMargin: "500px"});
+    eye = new IntersectionObserver(es => es.forEach(e => { const L = LAB[e.target.closest(".lbcard").dataset.i]; if(e.isIntersecting && L) show1(e.target, L); else e.target.width = e.target.height = 1; }), {rootMargin: "500px"});
     box.querySelectorAll("canvas").forEach(cv => eye.observe(cv));
+  }
+  function show1(cv, L){
+    const go = () => paint(cv, lay(L), isBig(L) ? 700 / Math.max(L.mmW, L.mmH) : 8), p = needPic(lastId(L), L);
+    go(); if(p) p.then(() => { if(cv.isConnected && PICS.has(L.pv)) go(); });
   }
   const open = v => { drawn = ""; if(v === "labels") openList(); else if(v === "labelprint") openPrint(); else openEdit(); };
 

@@ -152,6 +152,13 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.24
+
+- Posters and banners on the shelf labels page: A4 to A0, banners from 1 × 0.5 m to 2 × 1 m, or any size up to 5 m. The PDF is at real size, the letters are outlines (sharp at any size) and the big sizes have 3 mm of bleed for the print shop.
+- For posters and promo cards: a photo (move it with a finger, resize it, remove a plain background), ready-made headlines in French and Arabic, a message, a burst or round shape behind the price, two layouts and ready-made colours. A photo too small for the size chosen is pointed out.
+- New on labels, cards and posters: "3 for the price of 2" and "any mix from the range" (mix & match).
+- Publish the new `firestore.rules` to keep photos (`labels/{id}/pics`). Until then a poster is saved without its photo.
+
 ## What's new in v2.23
 
 - Promo cards: half an A4 sheet, on the shelf labels page. The deal in a big coloured half, the product's name in the other. Two cards per sheet, one cut down the middle. Every kind of deal works, and a saved label can be turned into a card (Size and layout).
