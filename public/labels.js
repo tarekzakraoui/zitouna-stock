@@ -407,7 +407,7 @@ export function init(app){
   function openList(){
     elL.innerHTML = bar(t("title")) + `<div class="pad"><button class="go" id="lbNew">${esc(t("add"))}</button><button class="lbprint" id="lbPrint">🖨️ ${esc(t("pr"))}</button><div id="lbDraft"></div>
       <input id="lbQ" class="lbq" type="search" placeholder="${esc(t("search"))}" aria-label="${esc(t("search"))}" value="${esc(q)}"><div id="lbList" class="lblist"></div></div>`;
-    elL.querySelector(".back").onclick = () => app.go("menu");
+    elL.querySelector(".back").onclick = () => app.go(app.isMgr() ? "menu" : "home");
     $("#lbPrint").onclick = () => app.go("labelprint");
     $("#lbNew").onclick = async () => { if(await canDrop()) edit(null, blank()); };
     $("#lbQ").oninput = e => { q = e.target.value; drawList(); };
@@ -586,6 +586,7 @@ export function init(app){
   // What the deal really earns, from the product's cost price (managers only)
   function showProfit(){
     const box = $("#lbProfit"); if(!box) return;
+    if(!app.isMgr()){ box.innerHTML = ""; return; }
     const p = D.pcode && app.P()[D.pcode], c = p ? p.cost || 0 : 0, two = x => dt(Math.abs(Math.round(x))), sg = x => (x < 0 ? "−" : "") + two(x), pc = x => (x < 0 ? "−" : "") + Math.abs(Math.round(x));
     if(!p || !c){ box.innerHTML = `<div class="lbpf"><b>${esc(t("pfT"))}</b><p>${esc(t(p ? "pfNoCost" : "pfNoLink"))}</p></div>`; return; }
     const L = clean(D); if(!(L.price > 0 && L.old > 0)){ box.innerHTML = ""; return; }
@@ -618,7 +619,7 @@ export function init(app){
     elP.innerHTML = bar(t("prT")) + `<div class="pad"><p class="lbhelp">${esc(t("prHelp"))}</p><div class="lbacts" id="lpTop"><button id="lpAll">${esc(t("all"))}</button><button id="lpNone">${esc(t("none0"))}</button></div>
       <input id="lpQ" class="lbq" type="search" placeholder="${esc(t("search"))}" aria-label="${esc(t("search"))}"><div id="lpList" class="lblist"></div>
       <div id="lpPrev" class="lpprev"></div></div><div class="lpbar" id="lpBar" hidden></div>`;
-    elP.querySelector(".back").onclick = () => app.go(app.isMgr() ? "labels" : "home");
+    elP.querySelector(".back").onclick = () => app.go(app.canLab() ? "labels" : "home");
     $("#lpAll").onclick = () => { Object.keys(LAB).forEach(i => { SEL[i] = SEL[i] || 1; }); picked(true); };
     $("#lpNone").onclick = () => { SEL = {}; picked(true); };
     $("#lpQ").oninput = () => drawPick();

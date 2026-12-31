@@ -50,6 +50,12 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/settings/allow).data.list.get(what, false) == true;
     }
 
+    // Same idea for the stock app's deputies (Stock app > Settings > Team): settings/deputies, written by managers only.
+    function deputy(what) {
+      return exists(/databases/$(database)/documents/settings/deputies)
+        && get(/databases/$(database)/documents/settings/deputies).data.any.get(what, false) == true;
+    }
+
     // Products: everyone on the team can see, add and edit them and count them,
     // but only managers (the owner) can change the stock or delete a product.
     match /products/{id} {
@@ -62,6 +68,8 @@ service cloud.firestore {
             .hasAny(['stock', 'w', 'lastMove', 'lastCheck', 'addedAt', 'addedBy', 'lastSale', 'wait', 'okBy', 'okAt']))
         || (isStaff() && soldAtTill(id))
         || (isStaff() && allowed('stock') && receivedAtTill(id))
+        || (isStaff() && deputy('stock') && movedByDeputy(id))
+        || (isStaff() && deputy('appr') && approvedByDeputy(id))
         || (isStaff() && allowed('cancel') && cancelledAtTill(id));
       allow delete: if isManager();
 
@@ -85,6 +93,26 @@ service cloud.firestore {
           && getAfter(entry).data.type == 'in'
           && getAfter(entry).data.qty > 0
           && request.resource.data.stock == resource.data.stock + getAfter(entry).data.qty;
+      }
+
+      // Stock changed in the stock app by a deputy: up or down only by the quantity written in a history entry made at the same
+      // moment, which carries the person's name, and never below zero.
+      function movedByDeputy(id) {
+        let entry = /databases/$(database)/documents/products/$(id)/history/$(request.resource.data.lastMove.id);
+        let e = getAfter(entry).data;
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'lastMove', 'changedAt', 'changedBy'])
+          && !exists(entry)
+          && e.qty > 0
+          && ((e.type == 'in' && request.resource.data.stock == resource.data.get('stock', 0) + e.qty)
+            || (e.type == 'out' && request.resource.data.stock == resource.data.get('stock', 0) - e.qty && request.resource.data.stock >= 0));
+      }
+
+      // A new product approved in the stock app by a deputy
+      function approvedByDeputy(id) {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['wait', 'okBy', 'okAt', 'changedAt', 'changedBy'])
+          && resource.data.get('wait', false) == true
+          && request.resource.data.wait == false
+          && request.resource.data.okBy is string;
       }
 
       // A sale cancelled at the till by someone with the permission: only what that sale took off goes back, and only once.
@@ -112,6 +140,11 @@ service cloud.firestore {
           && (isManager() || !(request.resource.data.type in ['in', 'out', 'apply', 'import', 'delete', 'void', 'ok'])
               || (request.resource.data.type == 'in' && allowed('stock')
                   && getAfter(/databases/$(database)/documents/products/$(id)).data.lastMove.id == entry)
+              || (request.resource.data.type in ['in', 'out'] && deputy('stock')
+                  && getAfter(/databases/$(database)/documents/products/$(id)).data.lastMove.id == entry)
+              || (request.resource.data.type == 'ok' && deputy('appr')
+                  && get(/databases/$(database)/documents/products/$(id)).data.get('wait', false) == true
+                  && getAfter(/databases/$(database)/documents/products/$(id)).data.wait == false)
               || (request.resource.data.type == 'void' && allowed('cancel')
                   && getAfter(/databases/$(database)/documents/products/$(id)).data.lastSale == entry))
           && (request.resource.data.type != 'sale'
@@ -181,10 +214,10 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['got']));
     }
 
-    // Shelf labels: made and changed by managers, the shop's phones can only read them (to print)
+    // Shelf labels: made and changed by managers and by deputies with that switch, the shop's other phones only read them (to print)
     match /labels/{id} {
       allow read: if isStaff();
-      allow write: if isManager();
+      allow write: if isManager() || (isStaff() && deputy('lab'));
     }
 
     // Sales sent by the till: added once and never changed. A manager can delete one only while the switch for it is on in the

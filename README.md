@@ -152,6 +152,11 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.21
+
+- Deputies. In Settings > Team, the owner marks someone as deputy and opens the buttons one by one: change the stock, approve new products, create and edit shelf labels. All off at the start. A deputy uses their own PIN and never sees cost prices, the stock value, the team or "Fresh start".
+- Publish the new `firestore.rules`: until then Firebase refuses a deputy's changes. The shop's devices share one account, so Firebase knows that some deputy has a permission and the app checks which person it is.
+
 ## What's new in v2.20
 
 - The PIN screen has two buttons, "Manager" (sign-in page) and "Deputy" (own PIN). A deputy has the same access as other staff for now.

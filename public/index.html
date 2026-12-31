@@ -53,6 +53,7 @@ label.f i{color:var(--red);font-style:normal}
 .pad3 label{background:var(--blue);border:0;cursor:pointer}
 .pad3 .del{font-size:22px;background:none;border:0}
 .lock .rowc{width:min(320px,100%)}
+.drow{margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid var(--line)}.dsub{margin-inline-start:28px}
 .lock2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(320px,100%)}.lock2 button{min-height:54px;font-weight:700}
 .oprow{margin:8px 16px 0;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px}
 .oprow b{flex:1;font-weight:700}
@@ -129,8 +130,9 @@ label.f i{color:var(--red);font-style:normal}
 #v-home .tile.wide svg{width:clamp(26px,4.4vh,40px);height:clamp(26px,4.4vh,40px)}
 #v-home .tile small{font-size:13px}
 #v-home .nb{top:6px;min-width:28px;height:28px;font-size:14px}
+#v-home .tiles.many .tile.wide{grid-column:auto;gap:8px;font-size:clamp(14px,min(3.8vw,2.3vh),18px)}#v-home .tiles.many .tile.wide svg{flex:none}#v-home .tiles.many .tile.wide small{display:none}
 #v-home .footband{margin:0 16px clamp(8px,1.4vh,16px);padding:clamp(4px,.9vh,10px) 14px;line-height:1.25}
-.tiles:has(> .tile.mo[hidden]) > [data-go="products"]{grid-column:1/-1}
+.tiles:has(> #updTile[hidden]) > [data-go="products"]{grid-column:1/-1}
 /* Small phones: every button takes half the width */
 @media(max-height:640px){
   #v-home .tile.wide{grid-column:auto;gap:8px}
@@ -383,10 +385,11 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="tiles">
     <button class="tile" style="background:var(--blue)" data-go="scan"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M6 16V8h8M34 8h8v8M42 32v8h-8M14 40H6v-8"/><path d="M14 16v16M19 16v16M24 16v16M29 16v16M34 16v16" stroke-width="3"/></svg><span data-t="tScan">Scanner Code-Barres</span></button>
     <button class="tile" style="background:var(--g)" data-go="add"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><path d="M24 14v20M14 24h20" stroke="#3f8f2c" stroke-width="5" stroke-linecap="round"/></svg><span data-t="tAdd">Ajouter Nouveau Produit</span></button>
-    <button class="tile mo" hidden style="background:var(--orange)" data-go="update"><svg viewBox="0 0 48 48"><path d="M24 6 42 14v20L24 42 6 34V14z" fill="#fff"/><path d="M6 14l18 8 18-8M24 22v20" stroke="#e8862b" stroke-width="2.5" fill="none"/><path d="M15 10l18 8" stroke="#e8862b" stroke-width="2.5"/></svg><span data-t="tUpd">Mettre à Jour Stock</span></button>
+    <button class="tile" id="updTile" hidden style="background:var(--orange)" data-go="update"><svg viewBox="0 0 48 48"><path d="M24 6 42 14v20L24 42 6 34V14z" fill="#fff"/><path d="M6 14l18 8 18-8M24 22v20" stroke="#e8862b" stroke-width="2.5" fill="none"/><path d="M15 10l18 8" stroke="#e8862b" stroke-width="2.5"/></svg><span data-t="tUpd">Mettre à Jour Stock</span></button>
     <button class="tile" style="background:var(--purple)" data-go="products"><svg viewBox="0 0 48 48" fill="#fff"><circle cx="9" cy="12" r="4"/><circle cx="9" cy="24" r="4"/><circle cx="9" cy="36" r="4"/><rect x="18" y="9" width="24" height="6" rx="3"/><rect x="18" y="21" width="24" height="6" rx="3"/><rect x="18" y="33" width="24" height="6" rx="3"/></svg><span data-t="tList">Voir Produits (Stock Actuel)</span></button>
     <button class="tile wide" style="background:#a3421f" data-go="deliveries"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h24v23H4zM28 19h9l7 8v7H28"/><circle cx="14" cy="36" r="4.5" fill="#a3421f"/><circle cx="35" cy="36" r="4.5" fill="#a3421f"/></svg><span data-t="hDels">Livraisons</span><i class="nb" id="delNew" hidden style="font-style:normal"></i></button>
     <button class="tile wide" id="shopTile" hidden style="background:#1f6f8b" data-go="shop"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16h30l-3 26H12z"/><path d="M17 20v-6a7 7 0 0 1 14 0v6"/></svg><span data-t="hShop">Liste de courses</span><i class="nb" id="shopNew" style="font-style:normal"></i></button>
+    <button class="tile wide" id="apTile" hidden style="background:#2e8b2e" data-go="approve"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M15 25l6 6 12-13"/></svg><span data-t="tAppr"></span><i class="chn in apn" hidden></i></button>
     <button class="tile wide" id="labTile" hidden style="background:#b8451f" data-go="labelprint"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><path d="M5 12h38v24H5z"/><path d="M12 20h10M12 28h6M29 20v8M34 20v8M38 20v8" stroke-width="3"/></svg><span data-t="tLab"></span></button>
     <button class="tile wide" style="background:var(--teal)" data-go="count"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="38" rx="4"/><path d="M17 6v5h14V6M16 22l4 4 8-8M16 35h16"/></svg><span><span data-t="tCount">Inventaire (comptage)</span><small id="countSub"></small></span></button>
     <button class="tile wide mo" hidden style="background:#8a4b2a" data-go="reports"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h20l9 9v29H10z"/><path d="M24.5 17 34 34H15z" fill="#fff"/><path d="M24.5 23v5M24.5 31v.2" stroke="#8a4b2a" stroke-width="3"/></svg><span data-t="hReps">Rapports de comptage</span><i class="nb" id="repNew" hidden style="font-style:normal"></i></button>
@@ -394,7 +397,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b>Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.20</span>
+    <span>v2.21</span>
   </div>
 </main>
 
@@ -627,7 +630,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <div class="card mo" hidden><h3 data-t="who">Votre nom</h3><input id="who" data-tp="whoPh" placeholder="Personne qui compte"></div>
     <div class="card mo" hidden>
       <h3 data-t="team">Équipe</h3>
-      <p data-t="teamHelp"></p>
+      <p data-t="teamHelp"></p><p data-t="depHelp"></p>
       <div id="teamList"></div>
       <form id="memForm" style="margin-top:12px">
         <label class="f" for="memName" data-t="addMember">Ajouter une personne</label>
@@ -1035,6 +1038,12 @@ function startData(){
   }, () => {});
   watchShops(); watchChat();
   unsubL = F.onSnapshot(F.doc(fs, "settings", "live"), d => { shopLive = d.exists(); $("#frRow").hidden = shopLive; if(shopLive && curView === "fresh") drawFresh(); }, () => {});
+  unsubDp = F.onSnapshot(F.doc(fs, "settings", "deputies"), d => {
+    if(d.exists() || !d.metadata.fromCache) depOk = true;
+    const l = d.exists() ? d.data().list : null;
+    DEP = l && typeof l === "object" ? l : {};
+    applyDep(); renderTeam(); render();
+  }, () => {});
   unsubM = F.onSnapshot(F.doc(fs, "settings", "deliveries"), d => { dMust = d.exists() && !!d.data().photo; $("#dMust").checked = dMust; dPhotoText(); }, () => {});
   unsubF = F.onSnapshot(F.doc(fs, "settings", "families"), d => {
     const c = d.exists() ? cleanCats(d.data().list) : null;
@@ -1069,9 +1078,39 @@ function stopData(){
   watchReps(); watchDels(); sent = null; sentMsg(""); dMust = false;
   if(unsubS){ unsubS(); unsubS = null; } SHOPS = []; curShop = null; shopSel = null;
   if(unsubM){ unsubM(); unsubM = null; }
+  if(unsubDp){ unsubDp(); unsubDp = null; } DEP = {}; depOk = false;
   if(unsubL){ unsubL(); unsubL = null; }
 }
 // Name saved with each change: the person who unlocked the device, or the manager's own name
+// Deputies: people of the team to whom the owner opened some of the manager's buttons (Settings > Team). They use their own PIN.
+// settings/deputies = {list: {person: {on, stock, appr, lab}}, any: {what: true when at least one person has it}}.
+// The shop's devices share one account, so Firebase checks "any" and the app checks the person.
+const DEP_K = ["stock", "appr", "lab"];
+let DEP = {}, depOk = false, unsubDp = null, depMode = false;
+const isDep = () => !isMgr && !!(actor && DEP[actor.id] && DEP[actor.id].on === true);
+const can = k => isMgr || (isDep() && DEP[actor.id][k] === true);
+const VIEW_CAN = {update: "stock", approve: "appr", labels: "lab", labeledit: "lab"};
+const noGo = v => !isMgr && (["reports", "report", "dreport", "menu", "fresh", "shopnew", "value"].includes(v) || (!!VIEW_CAN[v] && !can(VIEW_CAN[v])));
+Object.assign(TX.fr, {tAppr: "Produits à approuver", depOn: "Adjoint", dp_stock: "Modifier le stock", dp_appr: "Approuver les nouveaux produits", dp_lab: "Créer et modifier les étiquettes", depNot: "Pas encore adjoint : accès normal", depWait: "Pas encore chargé. Vérifiez Internet.", depHelp: "Un adjoint utilise son propre code PIN. Tout est fermé au départ : ouvrez les boutons un par un."});
+Object.assign(TX.ar, {tAppr: "منتجات للموافقة", depOn: "نائب", dp_stock: "تعديل المخزون", dp_appr: "الموافقة على المنتجات الجديدة", dp_lab: "إنشاء الملصقات وتعديلها", depNot: "ليس نائبًا بعد: دخول عادي", depWait: "لم يتم التحميل بعد. تحقق من الإنترنت.", depHelp: "يستعمل النائب رمزه السري الخاص. كل شيء مغلق في البداية: افتح الأزرار واحدًا واحدًا."});
+Object.assign(TX.en, {tAppr: "Products to approve", depOn: "Deputy", dp_stock: "Change the stock", dp_appr: "Approve new products", dp_lab: "Create and edit shelf labels", depNot: "Not a deputy yet: normal access", depWait: "Not loaded yet. Check the internet.", depHelp: "A deputy uses their own PIN. Everything starts off: open the buttons one by one."});
+function applyDep(){
+  $("#updTile").hidden = !can("stock");
+  $("#apTile").hidden = isMgr || !can("appr");
+  const lab = can("lab"), sp = $("#labTile span");
+  $("#labTile").dataset.go = lab ? "labels" : "labelprint";
+  sp.dataset.t = lab ? "mLab" : "tLab"; sp.textContent = T(sp.dataset.t);
+  $("#v-home .tiles").classList.toggle("many", can("stock") && !isMgr || !isMgr && can("appr"));
+  if(!["login", "lock"].includes(curView) && noGo(curView)) go("home");
+  drawWait();
+}
+// Saves the whole list. Only once it has been read, so that nobody's switches are wiped by mistake
+function saveDeps(list){
+  const any = {};
+  for(const k of DEP_K) any[k] = Object.keys(list).some(i => TEAM[i] && list[i].on && list[i][k]);
+  DEP = list;
+  F.setDoc(F.doc(fs, "settings", "deputies"), {list, any, changedAt: Date.now()}).catch(fail);
+}
 const whoName = () => actor ? actor.name : (isMgr ? (ls.get("zs_who") || (user && user.email ? user.email.split("@")[0] : "")) : "");
 function put(p){
   p = {...p, changedAt: Date.now(), changedBy: whoName()};
@@ -1108,9 +1147,12 @@ const list = () => Object.values(P).sort((a, b) => pname(a).localeCompare(pname(
 const href = code => F.collection(fs, "products", did(code), "history");
 function logEv(code, type, data){
   if(!F || !fs || !user) return;
+  F.setDoc(F.doc(href(code)), evDoc(code, type, data)).catch(() => {});
+}
+function evDoc(code, type, data){
   const p = P[code] || {};
-  F.setDoc(F.doc(href(code)), {type, code: String(code), name: p.fr || "", by: whoName(), byId: actor ? actor.id : (isMgr ? "owner" : ""),
-    acct: user.email || "", at: Date.now(), server: F.serverTimestamp(), ...(p.w ? {w: true} : {}), ...data}).catch(() => {});
+  return {type, code: String(code), name: p.fr || "", by: whoName(), byId: actor ? actor.id : (isMgr ? "owner" : ""),
+    acct: user.email || "", at: Date.now(), server: F.serverTimestamp(), ...(p.w ? {w: true} : {}), ...data};
 }
 const loc = () => lang === "ar" ? "ar-TN" : lang === "fr" ? "fr-FR" : "en-GB";
 const when = ms => ms ? new Date(ms).toLocaleString(loc(), {dateStyle: "medium", timeStyle: "medium"}) : "";
@@ -1190,11 +1232,12 @@ function applyRole(){
   $$(".mo").forEach(el => { el.hidden = !isMgr; });
   $("#applyNote").hidden = isMgr;
   $("#sendRep").hidden = isMgr;
+  applyDep();
   $("#labTile").hidden = isMgr;   // managers find the labels in the menu
   $("#gearBtn").hidden = isMgr;   // managers find the settings in the menu
   watchReps(); watchDels(); drawChat(); tidyVoice();
   if(curView === "add") openAddRole();
-  if(!isMgr && ["update", "deliveries", "reports", "report", "dreport", "menu", "approve", "fresh", "shopnew", "value", "labels", "labeledit"].includes(curView)) go("home");
+  if(noGo(curView) || (!isMgr && curView === "deliveries")) go("home");
   setStatus();
   // A manager's own device doesn't need the PIN screen
   if(isMgr && curView === "lock") show(location.hash.slice(1) || "home");
@@ -1236,10 +1279,10 @@ function show(v){
   if(!user){ showLogin(); return; }
   if(!isMgr && !actorOk()){ showLock(); return; }
   if(!VIEWS.includes(v)) v = "home";
-  if(v === "labels" && !isMgr) v = "labelprint";   // the shop's phones can only print labels
+  if(v === "labels" && !can("lab")) v = "labelprint";   // the shop's phones can only print labels
   // Only the owner changes stock
   if(v === "deliveries" && !isMgr) v = "delivery";   // staff only fill in deliveries, the list is for the manager
-  if(["update", "reports", "report", "dreport", "menu", "approve", "fresh", "shopnew", "value", "labels", "labeledit"].includes(v) && !isMgr) v = "home";
+  if(noGo(v)) v = "home";
   if(v === "dreport" && !curDel) v = "deliveries";
   if(v === "shoplist" && !curShop) v = "shop";
   if(v !== "add" && v !== "delivery") backTo = "";
@@ -1485,7 +1528,7 @@ function showResult(code){
       <h3>${esc(pname(p))}</h3><div class="pr">${esc(T("priceL", {p: priceTxt(p)}))}</div>
       <svg id="sBar" class="bc" hidden aria-hidden="true"></svg>
       <div class="stockline">${esc(T("cur"))} : <b class="${isLow(p) ? "low" : ""}">${esc(fmtQ(p, s))}</b></div>
-      <div class="btns">${isMgr ? `<button class="btn-b" data-act="upd">${esc(T("modStock"))}</button>` : `<button data-act="hist">🕘 ${esc(T("hist"))}</button>`}<button data-act="x">✕ ${esc(T("cancel"))}</button>
+      <div class="btns">${can("stock") ? `<button class="btn-b" data-act="upd">${esc(T("modStock"))}</button>` : `<button data-act="hist">🕘 ${esc(T("hist"))}</button>`}<button data-act="x">✕ ${esc(T("cancel"))}</button>
       <button class="btn-t full" data-act="cnt">${esc(T("countIt"))}</button></div>`;
   }
   drawBar($("#sBar"), code);
@@ -1495,7 +1538,7 @@ function showResult(code){
     const act = a.dataset.act;
     if(act === "x"){ r.hidden = true; if(fine) $("#v-scan .codeIn").focus(); }
     if(act === "new"){ newCode = code; editCode = null; go("add"); }
-    if(act === "upd" && isMgr){ sel = code; go("update"); }
+    if(act === "upd" && can("stock")){ sel = code; go("update"); }
     if(act === "hist") openHist(code);
     if(act === "cnt" && P[code]){ openCount(P[code]); }
   };
@@ -1683,7 +1726,7 @@ $("#updQ").oninput = render;
 $("#updForm").onsubmit = e => {
   e.preventDefault();
   const p = P[sel]; if(!p) return;
-  if(!isMgr){ toast(T("ownerOnly")); return; }
+  if(!can("stock")){ toast(T("ownerOnly")); return; }
   const q = readQ("uQty", p.w);
   if(!(q > 0)){ $("#updErr").textContent = T("errQty"); return; }
   const s = p.stock || 0, delta = op === "add" ? q : -q, n = s + delta;
@@ -1695,8 +1738,17 @@ $("#updForm").onsubmit = e => {
     COSTS[p.code] = cost; LASTS[p.code] = nc;
     F.setDoc(cref(p.code), {code: p.code, cost, last: nc}, {merge: true}).catch(fail);
   }
-  bump(sel, "stock", delta, {lastMove: {op, qty: q, by: whoName(), at: Date.now()}});
-  logEv(sel, op === "add" ? "in" : "out", {qty: q, from: s, to: n});
+  if(isMgr){
+    bump(sel, "stock", delta, {lastMove: {op, qty: q, by: whoName(), at: Date.now()}});
+    logEv(sel, op === "add" ? "in" : "out", {qty: q, from: s, to: n});
+  } else {
+    // A deputy: the stock and its history entry go together, or Firebase refuses both
+    const at = Date.now(), by = whoName(), h = F.doc(href(sel)), b = F.writeBatch(fs), lastMove = {op, qty: q, by, at, id: h.id};
+    b.set(h, evDoc(sel, op === "add" ? "in" : "out", {qty: q, from: s, to: n}));
+    b.update(pref(sel), {stock: F.increment(delta), lastMove, changedAt: at, changedBy: by});
+    P[sel] = {...p, stock: n, lastMove, changedAt: at, changedBy: by};
+    b.commit().catch(fail); render();
+  }
   toast(T("updated") + " : " + fmtQ(p, n));
   openUpdate(sel);
 };
@@ -1707,7 +1759,7 @@ $("#fam").onchange = render; $("#cfam").onchange = render;
 $$("[data-f]").forEach(b => b.onclick = () => { lf = b.dataset.f; $$("[data-f]").forEach(x => x.classList.toggle("on", x === b)); render(); });
 $("#rows").onclick = e => {
   const r = e.target.closest("[data-c]"); if(!r) return;
-  if(isMgr){ sel = r.dataset.c; go("update"); } else { editCode = r.dataset.c; go("add"); }
+  if(can("stock")){ sel = r.dataset.c; go("update"); } else { editCode = r.dataset.c; go("add"); }
 };
 
 // ---------- Count ----------
@@ -1810,7 +1862,7 @@ function openLabels(){
   if(LB){ LB.show(curView); return; }
   if(!lbLoad){
     const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "labels.css"; document.head.appendChild(css);
-    lbLoad = import("./labels.js").then(m => m.init({F, fs, P: () => P, list, loaded: () => loaded, pname, who: whoName, lang: () => lang, isMgr: () => isMgr, latin, toM, esc, ask, toast, go, loadJB}));
+    lbLoad = import("./labels.js").then(m => m.init({F, fs, P: () => P, list, loaded: () => loaded, pname, who: whoName, lang: () => lang, isMgr: () => isMgr, canLab: () => can("lab"), latin, toM, esc, ask, toast, go, loadJB}));
   }
   lbLoad.then(l => { LB = l; if(curView.startsWith("label")) LB.show(curView); }, () => { lbLoad = null; toast(T("loadErr")); });
 }
@@ -2267,26 +2319,28 @@ Object.assign(TX.fr, {hAppr:"Nouveaux produits à approuver", mApprS:"Ajoutés p
 Object.assign(TX.ar, {hAppr:"منتجات جديدة للموافقة", mApprS:"أضافها الفريق", apHelp:"لا يبيعها الصندوق قبل موافقتك.", apNone:"لا شيء للموافقة. ✓", apBy:"أضافه {n} يوم {t}", apOk:"موافقة", apEdit:"تعديل", apNo:"رفض", apNoAsk:"رفض وحذف {x}؟", apDone:"تمت الموافقة على {x}", apGone:"تم حذف {x}", apCost:"لا يوجد سعر شراء", apZero:"لا يوجد سعر بيع", apPrice:"سعر البيع", waitTag:"في انتظار الموافقة", addedW:"أُرسل المنتج إلى المسؤول للموافقة", evOk:"وافق عليه المسؤول", mgStock:"المخزون", mgTeam:"الفريق والإعدادات"});
 Object.assign(TX.en, {hAppr:"New products to approve", mApprS:"Added by the team", apHelp:"The till does not sell them until you approve them.", apNone:"Nothing to approve. ✓", apBy:"Added by {n}, {t}", apOk:"Approve", apEdit:"Edit", apNo:"Refuse", apNoAsk:"Refuse and delete {x}?", apDone:"{x} is approved", apGone:"{x} is deleted", apCost:"No cost price", apZero:"No selling price", apPrice:"Selling price", waitTag:"To approve", addedW:"Product sent to the manager to approve", evOk:"Approved by the manager", mgStock:"Stock", mgTeam:"Team and settings"});
 function drawWait(){
-  const w = isMgr ? Object.values(P).filter(p => p.wait).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)) : [];
+  const w = can("appr") ? Object.values(P).filter(p => p.wait).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)) : [];
   $$(".apn").forEach(el => { el.hidden = !w.length; el.textContent = w.length > 99 ? "99+" : w.length; });
   if(curView !== "approve") return;
   $("#apList").innerHTML = w.map(p => `<div class="apc" data-c="${esc(p.code)}"><div class="aptop">${safeImg(p.img) ? `<img class="ph" src="${p.img}" alt="">` : `<span class="ph">${esc(p.ic || catOf(p).ic || "📦")}</span>`}<div><b>${esc(p.fr || p.code)}</b>${p.ar ? `<p dir="rtl" style="text-align:start">${esc(p.ar)}</p>` : ""}<p>${esc(p.code)} · ${esc(catName(catOf(p)))}</p>
-    ${p.price > 0 ? `<p>${esc(T("apPrice"))} : <strong>${esc(money(p.price))}${p.w ? " / kg" : ""}</strong></p>` : `<p class="apw">⚠ ${esc(T("apZero"))}</p>`}${p.cost > 0 ? "" : `<p>${esc(T("apCost"))}</p>`}<p>${esc(T("apBy", {n: p.addedBy || "?", t: when(p.addedAt)}))}</p></div></div>
-    <div class="apb"><button type="button" class="go" data-a="ok">✓ ${esc(T("apOk"))}</button><button type="button" data-a="edit">${esc(T("apEdit"))}</button><button type="button" class="no" data-a="no">${esc(T("apNo"))}</button></div></div>`).join("") || `<div class="empty">${esc(T("apNone"))}</div>`;
+    ${p.price > 0 ? `<p>${esc(T("apPrice"))} : <strong>${esc(money(p.price))}${p.w ? " / kg" : ""}</strong></p>` : `<p class="apw">⚠ ${esc(T("apZero"))}</p>`}${p.cost > 0 || !isMgr ? "" : `<p>${esc(T("apCost"))}</p>`}<p>${esc(T("apBy", {n: p.addedBy || "?", t: when(p.addedAt)}))}</p></div></div>
+    <div class="apb"><button type="button" class="go" data-a="ok">✓ ${esc(T("apOk"))}</button><button type="button" data-a="edit">${esc(T("apEdit"))}</button>${isMgr ? `<button type="button" class="no" data-a="no">${esc(T("apNo"))}</button>` : ""}</div></div>`).join("") || `<div class="empty">${esc(T("apNone"))}</div>`;
 }
 $("#apList").onclick = async e => {
   const b = e.target.closest("[data-a]"), c = b && b.closest("[data-c]").dataset.c, p = c && P[c];
-  if(!p || !isMgr) return;
+  if(!p || !can("appr")) return;
   if(b.dataset.a === "edit"){ editCode = c; newCode = ""; go("add"); return; }
   if(b.dataset.a === "no"){
+    if(!isMgr) return;
     if(!(await ask(T("apNoAsk", {x: pname(p)}))) || !P[c]) return;
     logEv(c, "delete", {stock: p.stock || 0}); del(c); toast(T("apGone", {x: pname(p)})); return;
   }
   if(!(p.price > 0)){ toast(T("apZero")); editCode = c; go("add"); return; }
   const at = Date.now(), upd = {wait: false, okBy: whoName(), okAt: at, changedAt: at, changedBy: whoName()};
   P[c] = {...p, ...upd};
-  F.updateDoc(pref(c), upd).catch(fail);
-  logEv(c, "ok", {});
+  const w = F.writeBatch(fs);
+  w.update(pref(c), upd); w.set(F.doc(href(c)), evDoc(c, "ok", {}));
+  w.commit().catch(fail);
   toast(T("apDone", {x: pname(p)})); render();
 };
 
@@ -2636,7 +2690,7 @@ function showLock(){
   curView = "lock";
   pinBuf = ""; drawDots();
   $("#lockErr").textContent = ""; $("#badgeIn").value = "";
-  lockMsgUpdate(); $("#lockHelp").textContent = T("lockHelp");
+  depMode = false; lockMsgUpdate(); $("#lockHelp").textContent = T("lockHelp");
   $("#lockAcct").textContent = (user && user.email) || "";
   if(fine) setTimeout(() => $("#badgeIn").focus(), 50);
 }
@@ -2649,7 +2703,9 @@ function enter(m){
   fails = 0; lastAct = Date.now();
   actor = {id: m.id, name: m.name, uid: user.uid};
   saveActor();
-  toast(T("hello", {n: m.name}));
+  applyDep();
+  toast(T(depMode && !isDep() ? "depNot" : "hello", {n: m.name}));
+  depMode = false;
   go("home");
 }
 async function tryPin(pin){
@@ -2689,7 +2745,7 @@ document.addEventListener("keydown", e => {
 $("#badgeForm").onsubmit = e => { e.preventDefault(); const v = $("#badgeIn").value; $("#badgeIn").value = ""; tryBadge(v); };
 $("#badgePhoto").onchange = async e => { const c = await readPhoto(e.target); if(c) tryBadge(c); };
 // The deputy has no separate account: they unlock with their own PIN, like the rest of the team
-$("#lockDep").onclick = () => { pinBuf = ""; drawDots(); $("#lockErr").textContent = ""; $("#lockHelp").textContent = T("lockDepH"); window.scrollTo(0, 0); };
+$("#lockDep").onclick = () => { depMode = true; pinBuf = ""; drawDots(); $("#lockErr").textContent = ""; $("#lockHelp").textContent = T("lockDepH"); window.scrollTo(0, 0); };
 $("#switchBtn").onclick = lockNow;
 
 // Auto-lock after a few minutes without use (set per device in Settings)
@@ -2715,11 +2771,24 @@ async function pinUsed(pin, exceptId){
   }
   return false;
 }
+function depRow(m){
+  const d = DEP[m.id] || {}, box = (k, on, t) => `<label class="tog${k === "on" ? "" : " dsub"}"><input type="checkbox" data-dk="${k}" data-di="${esc(m.id)}"${on ? " checked" : ""}><span>${esc(t)}</span></label>`;
+  return `<div class="drow">${box("on", d.on, T("depOn"))}${d.on ? DEP_K.map(k => box(k, d[k], T("dp_" + k))).join("") : ""}</div>`;
+}
+$("#teamList").onchange = e => {
+  const x = e.target.closest("[data-dk]"); if(!x || !isMgr) return;
+  if(!depOk){ x.checked = !x.checked; toast(T("depWait")); return; }
+  const id = x.dataset.di, l = {...DEP};
+  // Someone who stops being a deputy loses every switch, so nothing comes back by itself later
+  if(x.dataset.dk === "on"){ if(x.checked) l[id] = {on: true, stock: false, appr: false, lab: false}; else delete l[id]; }
+  else if(l[id]) l[id] = {...l[id], [x.dataset.dk]: x.checked};
+  saveDeps(l); renderTeam();
+};
 function renderTeam(){
   if(!isMgr) return;
   const ms = Object.values(TEAM).sort((a, b) => String(a.name).localeCompare(String(b.name)));
   $("#teamList").innerHTML = ms.length ? ms.map(m => `<div class="trow"><span><b>${esc(m.name)}</b><small>${esc(T(m.badgeHash ? "hasBadge" : "noBadge"))}</small></span>
-    <button type="button" data-mb="${esc(m.id)}">${esc(T("badge"))}</button><button type="button" data-mp="${esc(m.id)}">${esc(T("pin"))}</button><button type="button" class="warn" data-md="${esc(m.id)}" aria-label="${esc(T("delMem", {n: m.name}))}">✕</button></div>`).join("")
+    <button type="button" data-mb="${esc(m.id)}">${esc(T("badge"))}</button><button type="button" data-mp="${esc(m.id)}">${esc(T("pin"))}</button><button type="button" class="warn" data-md="${esc(m.id)}" aria-label="${esc(T("delMem", {n: m.name}))}">✕</button></div>${depRow(m)}`).join("")
     : `<p>${esc(T("teamEmpty"))}</p>`;
 }
 $("#teamList").onclick = async e => {
@@ -2741,6 +2810,7 @@ $("#teamList").onclick = async e => {
   if(b.dataset.md){
     if(!(await ask(T("delMem", {n: m.name})))) return;
     F.deleteDoc(tref(m.id)).catch(fail);
+    if(depOk && DEP[m.id]){ const l = {...DEP}; delete l[m.id]; saveDeps(l); }
     toast(T("memRemoved"));
   }
 };
