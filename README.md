@@ -152,6 +152,10 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.22
+
+- A sound for new messages while the app is open (Settings > This device): five tones or none, chosen on each device. Android phones also vibrate.
+
 ## What's new in v2.21
 
 - Deputies. In Settings > Team, the owner marks someone as deputy and opens the buttons one by one: change the stock, approve new products, create and edit shelf labels. All off at the start. A deputy uses their own PIN and never sees cost prices, the stock value, the team or "Fresh start".
