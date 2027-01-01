@@ -411,7 +411,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b class="shop1">Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.31</span>
+    <span>v2.32</span>
   </div>
 </main>
 
@@ -983,12 +983,95 @@ const SPICES = [
   [/\bsel\b|\bsalt\b|ملح/, "#f7f7f4", "#d3d5d2", ""]
 ];
 const plainTxt = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0653-\u0655]/g, "");
+// Same list as on the till
+// Breads and groceries: [names in French and English (accents removed), names in Arabic, picture, label fr, ar, en]. The first word of the name that is known wins.
+const BRD = {
+  tab: `<ellipse cx="32" cy="52" rx="29" ry="5" fill="#000" opacity=".13"/><path d="M3 36Q3 47 32 52Q61 47 61 36Z" fill="#a9652a"/><ellipse cx="32" cy="33" rx="29" ry="17" fill="#d6934a"/><ellipse cx="32" cy="31.5" rx="26" ry="14.5" fill="#edbd78"/><ellipse cx="32" cy="32.5" rx="17" ry="8.5" fill="#f6d7a4"/><g fill="#6d3a14" opacity=".62"><path d="M12 27Q17 20 25 21Q23 26 12 27Z"/><path d="M40 20Q50 21 53 28Q45 28 40 20Z"/><path d="M19 40Q27 38 32 43Q25 46 19 40Z"/><path d="M43 40Q48 36 52 37Q50 42 43 40Z"/></g><g fill="#9a5a26" opacity=".5"><ellipse cx="28" cy="31" rx="4" ry="1.8"/><ellipse cx="38" cy="34.5" rx="3.4" ry="1.5"/></g>`,
+  flat: `<ellipse cx="32" cy="48" rx="27" ry="8" fill="#a9682a"/><ellipse cx="32" cy="44" rx="27" ry="9" fill="#d89a4e"/><ellipse cx="32" cy="38" rx="27" ry="9" fill="#b9762f"/><ellipse cx="32" cy="34" rx="27" ry="10" fill="#f0c98c"/><g fill="#a4602a" opacity=".7"><ellipse cx="20" cy="33" rx="5" ry="2"/><ellipse cx="38" cy="30" rx="6" ry="2"/><ellipse cx="33" cy="39" rx="5" ry="1.8"/><ellipse cx="48" cy="35" rx="3.4" ry="1.5"/></g>`,
+  mlawi: `<path d="M10 16L50 10L56 48L14 54Z" fill="#b9762f"/><path d="M9 13L49 8L54 45L13 51Z" fill="#f0c98c"/><path d="M9 13L49 8L31 30Z" fill="#e0ab62"/><path d="M49 8L54 45L31 30Z" fill="#e9bb78"/><g fill="#a4602a" opacity=".7"><ellipse cx="21" cy="40" rx="5" ry="2.6"/><ellipse cx="38" cy="42" rx="4" ry="2"/><ellipse cx="29" cy="16" rx="5" ry="2"/><ellipse cx="45" cy="28" rx="2.4" ry="4"/></g>`,
+  cous: `<path d="M8 34Q32 2 56 34Z" fill="#f2cf73"/><g fill="#c99a34"><circle cx="24" cy="27" r="1.2"/><circle cx="31" cy="21" r="1.2"/><circle cx="38" cy="26" r="1.2"/><circle cx="18" cy="32" r="1.2"/><circle cx="45" cy="31" r="1.2"/><circle cx="31" cy="30" r="1.2"/></g><path d="M5 34H59Q58 55 40 57H24Q6 55 5 34Z" fill="#b5482a"/><path d="M5 34H59L58.4 39H5.6Z" fill="#d86a48"/>`,
+  makr: `<g stroke="#8a4b14" stroke-width="1.5"><path d="M20 20L36 28L20 36L4 28Z" fill="#d98f35"/><path d="M44 20L60 28L44 36L28 28Z" fill="#d98f35"/><path d="M32 32L50 41L32 50L14 41Z" fill="#e6a247"/></g><g fill="#5a2c10"><ellipse cx="20" cy="28" rx="5" ry="2.4"/><ellipse cx="44" cy="28" rx="5" ry="2.4"/><ellipse cx="32" cy="41" rx="6" ry="2.8"/></g>`,
+  sack: `<path d="M16 10H48L45 17Q56 34 51 56H13Q8 34 19 17Z" fill="COL" stroke="#9a8a6a" stroke-width="1.5"/><path d="M19 17H45" stroke="#9a8a6a" stroke-width="3"/><ellipse cx="32" cy="38" rx="11" ry="9" fill="#fff" opacity=".85"/>EXT`
+};
+const drawn = k => `<svg class="bowl" viewBox="0 0 64 64" aria-hidden="true">${k === "flour" ? BRD.sack.replace("COL", "#efe2c4").replace("EXT", '<text x="32" y="44" font-size="17" text-anchor="middle">🌾</text>') : k === "sugar" ? BRD.sack.replace("COL", "#cfe3f5").replace("EXT", '<g fill="#fff" stroke="#8fa9bf"><rect x="25" y="35" width="8" height="8"/><rect x="32" y="33" width="8" height="8"/></g>') : BRD[k]}</svg>`;
+const FOODS = [
+  ["(?:pain |khobz |khobz et |bread )?tab+o?u?na|pain maison|home.?made bread", "خبز طابونة|طابونة|خبز طابونه|طابونه|خبز دار", "@tab", "Tabouna", "طابونة", "Tabouna"],
+  ["mlaoui|mlawi|melaoui|mlewi", "ملاوي", "@mlawi", "Mlawi", "ملاوي", "Mlawi"],
+  ["chapati|chappati|mella|kesra|khobz mella|pain plat|pita|flat ?bread", "شباتي|ملة|كسرة|خبز ملة", "@flat", "Pain plat", "كسرة", "Flatbread"],
+  ["croissant", "كرواسون|كرواسان", "🥐", "Croissant", "كرواسون", "Croissant"],
+  ["pain complet|pain de mie|pain tranche|sliced bread|brown bread|toast", "خبز كامل|خبز توست|توست", "🍞", "Pain de mie", "خبز توست", "Sliced bread"],
+  ["baguette|pain|khobz|bread", "باقات|باغيت|خبز", "🥖", "Baguette", "خبز", "Baguette"],
+  ["makroudh?|makrout", "مقروض", "@makr", "Makroudh", "مقروض", "Makroudh"],
+  ["bambalouni|beignet|donut|doughnut", "بمبالوني|فطاير", "🍩", "Beignet", "بمبالوني", "Doughnut"],
+  ["gateau|patisserie|cake", "قاتو|كعك|مرطبات", "🍰", "Gâteau", "قاتو", "Cake"],
+  ["biscuit|cookie|gaufrette", "بسكويت|بشكوطو", "🍪", "Biscuits", "بسكويت", "Biscuits"],
+  ["oeuf|egg|plateau d.oeuf", "بيض|عظم|عضم", "🥚", "Œufs", "عظم", "Eggs"],
+  ["fromage|cheese|ricotta|rigouta", "جبن|ريقوتة", "🧀", "Fromage", "جبن", "Cheese"],
+  ["beurre|butter|margarine", "زبدة|مرغرين", "🧈", "Beurre", "زبدة", "Butter"],
+  ["lait|milk|leben|lben|raieb|rayeb|yaourt|yogh?urt", "حليب|لبن|رايب|ياغورت|ياغرت", "🥛", "Lait", "حليب", "Milk"],
+  ["eau|water", "ماء", "💧", "Eau", "ماء", "Water"],
+  ["jus|(?:[a-z]+ )?juice", "عصير", "🧃", "Jus", "عصير", "Juice"],
+  ["soda|cola|coca|boga|fanta|limonade|gazouz|fizzy drink", "قازوز|كولا", "🥤", "Soda", "قازوز", "Soda"],
+  ["cafe|coffee|nescafe", "قهوة|بن", "☕", "Café", "قهوة", "Coffee"],
+  ["the vert|the noir|the|tea", "شاي|تاي", "🍵", "Thé", "تاي", "Tea"],
+  ["couscous|cous cous|kosksi", "كسكسي|كسكس", "@cous", "Couscous", "كسكسي", "Couscous"],
+  ["pate|spaghetti|macaroni|makrouna|nouille|pasta|vermicelle", "معكرونة|مقرونة|سباقيتي|شعرية|نواصر", "🍝", "Pâtes", "مقرونة", "Pasta"],
+  ["riz|rice", "ارز|روز", "🍚", "Riz", "روز", "Rice"],
+  ["farine|semoule|flour|semolina|smid", "فرينة|سميد|دقيق", "@flour", "Farine", "فرينة", "Flour"],
+  ["sucre|sugar", "سكر", "@sugar", "Sucre", "سكر", "Sugar"],
+  ["huile|(?:olive |vegetable )?oil|olive", "زيت|زيتون|زيت زيتون", "🫒", "Huile", "زيت", "Oil"],
+  ["miel|honey", "عسل", "🍯", "Miel", "عسل", "Honey"],
+  ["concentre|tomates? concentree?|double concentre|tomato paste|conserve|sardine en boite", "طماطم معجون|معجون طماطم|مصبرات", "🥫", "Conserve", "مصبرات", "Tin"],
+  ["thon|sardine|poisson|tuna|fish", "تن|سردين|سردينة|حوت|سمك", "🐟", "Poisson", "حوت", "Fish"],
+  ["poulet|escalope|dinde|chicken|turkey", "دجاج|سكالوب", "🍗", "Poulet", "دجاج", "Chicken"],
+  ["viande|boeuf|agneau|merguez|meat|beef|lamb", "لحم|مرقاز", "🥩", "Viande", "لحم", "Meat"],
+  ["pommes? de terre|patate|potatoe?", "بطاطا|بطاطس", "🥔", "Pommes de terre", "بطاطا", "Potatoes"],
+  ["tomate|tomatoe?", "طماطم", "🍅", "Tomates", "طماطم", "Tomatoes"],
+  ["oignon|onion", "بصل", "🧅", "Oignons", "بصل", "Onions"],
+  ["ail|garlic", "ثوم", "🧄", "Ail", "ثوم", "Garlic"],
+  ["carotte|carrot", "سفنارية|جزر", "🥕", "Carottes", "سفنارية", "Carrots"],
+  ["piment|harissa|felfel|chil+i", "فلفل|هريسة", "🌶️", "Piment", "فلفل", "Chilli"],
+  ["salade|laitue|lettuce", "سلاطة|خس", "🥬", "Salade", "خس", "Lettuce"],
+  ["concombre|cucumber", "فقوس|خيار", "🥒", "Concombre", "فقوس", "Cucumber"],
+  ["orange|clementine|mandarine", "برتقال|كليمنتين|مندرين", "🍊", "Oranges", "برتقال", "Oranges"],
+  ["citron|lemon", "قارص|ليمون", "🍋", "Citrons", "قارص", "Lemons"],
+  ["banane|banana", "موز|بنان", "🍌", "Bananes", "موز", "Bananas"],
+  ["pomme|apple", "تفاح", "🍎", "Pommes", "تفاح", "Apples"],
+  ["fraise|strawberry|strawberrie", "فراولة|فراز", "🍓", "Fraises", "فراز", "Strawberries"],
+  ["raisin|grape", "عنب", "🍇", "Raisin", "عنب", "Grapes"],
+  ["pasteque|watermelon", "دلاع", "🍉", "Pastèque", "دلاع", "Watermelon"],
+  ["datte|deglet|date", "دقلة|تمر", "🌴", "Dattes", "دقلة", "Dates"],
+  ["amande|noix|pistache|cacahuete|noisette|almond|peanut|nut", "لوز|فستق|كاكوية|جوز|بوفريوة", "🥜", "Fruits secs", "فواكه جافة", "Nuts"],
+  ["chocolat|chocolate|nutella", "شكلاطة|شوكولاتة", "🍫", "Chocolat", "شكلاطة", "Chocolate"],
+  ["bonbon|chewing ?gum|sweets?|candy", "حلوى|علكة", "🍬", "Bonbons", "حلوى", "Sweets"],
+  ["glace|ice cream", "قلاص|مثلجات", "🍦", "Glace", "قلاص", "Ice cream"],
+  ["savon|soap", "صابون", "🧼", "Savon", "صابون", "Soap"],
+  ["shampo+ing|shampoo|gel douche|shower gel|creme", "شامبو|شمبوان", "🧴", "Shampooing", "شمبوان", "Shampoo"],
+  ["papier toilette|papier hygienique|toilet (?:paper|roll)|essuie.?tout|mouchoir|tissue|lotus", "ورق صحي|بابيي|مناديل", "🧻", "Papier", "ورق صحي", "Paper"],
+  ["dentifrice|brosse a dents|toothpaste|toothbrush", "معجون اسنان|فرشاة اسنان", "🪥", "Dentifrice", "معجون أسنان", "Toothpaste"],
+  ["couche|diaper|nappie|nappy|biberon", "حفاضات|كوش", "🍼", "Bébé", "حفاضات", "Baby"],
+  ["lessive|detergent|washing powder", "مسحوق غسيل|اومو", "🧺", "Lessive", "مسحوق غسيل", "Washing"],
+  ["javel|bleach|nettoyant|eponge|sponge|cleaner", "جافال|سفنجة", "🧽", "Nettoyage", "تنظيف", "Cleaning"],
+  ["pile|battery|batterie", "حجرة|بطارية|بطاريات", "🔋", "Piles", "بطاريات", "Batteries"],
+  ["bougie|candle", "شمع|شمعة", "🕯️", "Bougies", "شمع", "Candles"]
+].map(f => ({re: new RegExp(`(?:^|[^a-z])(?:${f[0]})(?:s|es|x)?(?![a-z])`), ar: new RegExp(`(?:^|[^\\u0620-\\u064a])(?:ال)?(?:${f[1]})(?![\\u0620-\\u064a])`), pic: f[2], fr: f[3], arN: f[4], en: f[5]}));
+function foodPic(p){
+  for(const raw of [p.fr, p.ar, p.en]){
+    const n = plainTxt(raw).replace(/œ/g, "oe").replace(/ـ/g, "");
+    let best = null, at = 1e9;
+    if(n) FOODS.forEach(f => [f.re, f.ar].forEach(r => { const m = r.exec(n); if(m && m.index < at){ at = m.index; best = f; } }));
+    if(best) return best.pic;
+  }
+  return "";
+}
+const picHTML = x => x[0] === "@" ? drawn(x.slice(1)) : x;
 function autoPic(p){
   // An icon chosen on the till wins over the bowl, as it does there
   if((!p.ic || p.ic === "🛒") && catOf(p).id === "spice"){
     const n = [p.fr, p.en, p.ar].map(plainTxt).join(" | "), s = SPICES.find(x => x[0].test(n));
     if(s) return `<svg class="bowl" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 35Q18 27 24 18Q32 5 40 18Q46 27 55 35Z" fill="${s[1]}"/><path d="M34 11Q38 14 41 20Q47 29 55 35H40Q43 24 34 11Z" fill="${s[2]}" opacity=".55"/><g fill="${s[2]}"><circle cx="26" cy="27" r="1.2"/><circle cx="32" cy="20" r="1.1"/><circle cx="21" cy="32" r="1.2"/><circle cx="33" cy="30" r="1.3"/></g><path d="M5 35H59Q58 55 40 57H24Q6 55 5 35Z" fill="#2f6f8f"/><path d="M5 35H59L58.4 40H5.6Z" fill="#4d95b8"/><path d="M12 47h40" stroke="#ffd21f" stroke-width="2.5" stroke-dasharray="3 4"/>${s[3] ? `<text x="47" y="62" font-size="25" text-anchor="middle">${s[3]}</text>` : ""}</svg>`;
   }
+  if(!p.ic || p.ic === "🛒"){ const food = foodPic(p); if(food) return picHTML(food); }
   // Its own icon, then the one of its family; "" when neither says anything (the first letter is shown)
   const ic = p.ic && p.ic !== "🛒" ? p.ic : catOf(p).ic;
   return ic && ic !== "🛒" ? esc(ic) : "";

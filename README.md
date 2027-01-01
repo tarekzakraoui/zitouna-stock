@@ -152,6 +152,10 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.32
+
+- Bread and groceries get their own picture from their name, in French, Arabic or English (tabouna, mlawi, couscous, eggs, milk…), the same as on the till.
+
 ## What's new in v2.31
 
 - Takings: the quick deliveries taken in at the till (bread, eggs...), with who, when and what was paid from the drawer. Needs a till 9.4 or later.
