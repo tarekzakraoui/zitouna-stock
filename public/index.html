@@ -150,6 +150,10 @@ label.f i{color:var(--red);font-style:normal}
 .bar{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:6px;padding:8px 8px;min-height:60px}
 .bar h2{flex:1;text-align:center;font-size:21px;font-weight:700;padding-inline-end:48px}
 .shopl{max-width:170px;max-height:84px;object-fit:contain}.login .shopl,.badge .shopl{display:block;margin:0 auto 8px}.shopl[hidden]{display:none!important}#v-home .shopl{max-width:clamp(52px,20vw,110px);max-height:clamp(44px,8.8vh,74px)}@media(prefers-color-scheme:dark){.shopl,.shnew{background:#fff;border-radius:10px;padding:5px}}
+.daynav{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;align-items:stretch}.daynav button{font-size:28px;font-weight:700;padding:0;min-height:56px}[dir=rtl] .daynav button{transform:scaleX(-1)}.daynav label{position:relative;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center;padding:6px}.daynav input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.daynav label:focus-within{outline:3px solid var(--g)}
+.tkbig{background:#1f5fbf;color:#fff;border-radius:18px;padding:16px 18px;margin:14px 0}.tkbig b{display:block;font-size:clamp(34px,11vw,48px);line-height:1.1;font-weight:800}.tkbig span{font-size:15px}
+.stats div.red{border-color:var(--red)}.stats div.red b{color:var(--red)}.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.seg3 .on{background:var(--g);border-color:var(--g);color:#fff}
+.dl.red{border-color:var(--red)}.dl.red strong{color:var(--red)}.aln{position:absolute;bottom:-3px;inset-inline-end:-3px;min-width:22px;height:22px;border-radius:11px;background:#e8862b;color:#111;font:700 13px/22px inherit;font-style:normal;text-align:center;padding:0 5px}.aln[hidden]{display:none}
 .copyr{text-align:center;color:var(--mut);font-size:14px;margin:18px 0 6px}
 .shopn{overflow-wrap:anywhere}#v-home .shopn.long{font-size:clamp(16px,4.6vw,24px)}.login .shopn.long{font-size:clamp(24px,6.5vw,34px)}.shprev{min-height:76px;display:grid;place-items:center;background:var(--soft);border-radius:12px;padding:10px;margin-bottom:10px;color:var(--mut);text-align:center}.shnew{max-width:100%;max-height:110px}
 .bar:has(.homeb) h2{padding-inline-end:0}
@@ -387,7 +391,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
     <img class="shopl" alt="" hidden><svg class="logo shopd" width="84" height="74" aria-hidden="true"><use href="#logo"/></svg>
     <div class="brand"><h1 class="shopn">Zitouna<br>Market</h1><em data-t="appSub">Gestion de Stock</em></div>
     <button class="gear chbtn" data-go="chat" data-ta="hChat" aria-label="Messages"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.700h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><i class="chn" hidden></i></button>
-    <button class="gear mo" hidden data-go="menu" data-ta="hMenu" aria-label="Menu"><i class="chn apn" hidden></i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
+    <button class="gear mo" hidden data-go="menu" data-ta="hMenu" aria-label="Menu"><i class="chn apn" hidden></i><i class="aln" hidden></i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
     <button class="gear" id="gearBtn" data-go="setup" data-ta="hSet" aria-label="Réglages"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
   </div>
   <div class="status" role="status"><span class="dot" id="dot"></span><span id="status"></span></div>
@@ -407,7 +411,7 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="footband">
     <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 12 7 2h26l4 10z" fill="#e8862b"/><path d="M3 12h34v3H3z" fill="#c0392b"/><rect x="5" y="15" width="30" height="19" fill="#3f8f2c"/><rect x="10" y="20" width="8" height="14" fill="#fff"/><rect x="22" y="20" width="9" height="7" fill="#cfe9c2"/></svg>
     <span><b class="shop1">Zitouna Market</b><small data-t="foot">Toujours à vos côtés</small></span>
-    <span>v2.29</span>
+    <span>v2.30</span>
   </div>
 </main>
 
@@ -554,6 +558,10 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
 <main class="view" id="v-menu" hidden>
   <div class="bar"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hMenu">Menu</h2></div>
   <div class="pad">
+    <h3 class="mgh" data-t="mgSales"></h3><div class="mgg">
+    <button class="mrow" data-go="takings"><span class="mic" style="background:#1f5fbf"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.600"/><path d="M6.500 9.500v5M17.500 9.500v5"/></svg></span><span><b data-t="hTak"></b><small data-t="mTakS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="mrow" data-go="alerts"><span class="mic" style="background:#b3261e"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4.500M12 17.200v.1"/></svg></span><span><b data-t="hAl"></b><small data-t="mAlS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
     <h3 class="mgh" data-t="mgStock"></h3><div class="mgg">
     <button class="mrow" data-go="approve"><span class="mic" style="background:#2e8b2e"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v5M4 7.500l8 4.500 8-4.500M12 3L4 7.500v9l7 4M12 12v4"/><path d="M14 18.500l2.500 2.500 5-5.500"/></svg></span><span><b data-t="hAppr"></b><small data-t="mApprS"></small></span><span class="mrt"><i class="chn in apn" hidden></i><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
     <button class="mrow" data-go="value"><span class="mic" style="background:#2c6b1d"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-7M12 21V9M18 21V4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b data-t="hVal"></b><small data-t="mValS"></small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -618,6 +626,20 @@ label.btn{display:grid;place-items:center;border-radius:12px;border:1px solid va
   <div class="pad" id="sBody"></div>
 </main>
 
+<main class="view" id="v-takings" hidden>
+  <div class="bar" style="background:#1f5fbf"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hTak">Recette du jour</h2></div>
+  <div class="pad">
+    <div class="daynav"><button type="button" id="tkPrev" data-ta="tkPrevL">‹</button><label><b id="tkDay"></b><input type="date" id="tkDate" data-ta="tkPick"></label><button type="button" id="tkNext" data-ta="tkNextL">›</button></div>
+    <div id="tkBody"></div>
+  </div>
+</main>
+<main class="view" id="v-alerts" hidden>
+  <div class="bar" style="background:#b3261e"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hAl">Alertes</h2></div>
+  <div class="pad">
+    <div class="seg3" id="alPer"></div>
+    <div id="alBody"></div>
+  </div>
+</main>
 <main class="view" id="v-value" hidden>
   <div class="bar" style="background:#2c6b1d"><button class="back" data-back data-ta="back" aria-label="Retour"><svg width="28" height="28"><use href="#backI"/></svg></button><h2 data-t="hVal">Valeur du stock</h2></div>
   <div class="pad" id="valBody"></div>
@@ -1046,9 +1068,9 @@ function startData(){
     COSTS = {}; LASTS = {};
     snap.docs.forEach(d => { const v = d.data(); if(v && v.code != null){ COSTS[v.code] = +v.cost || 0; if(v.last) LASTS[v.code] = +v.last; } });
     Object.values(P).forEach(p => { p.cost = COSTS[p.code] || 0; });
-    if(!isMgr){ isMgr = true; ls.set(mgrKey(), "1"); applyRole(); }
+    if(!isMgr){ isMgr = true; ls.set(mgrKey(), "1"); applyRole(); alWatch(); }
     render();
-  }, () => { COSTS = {}; isMgr = false; ls.set(mgrKey(), "0"); applyRole(); });
+  }, () => { COSTS = {}; isMgr = false; ls.set(mgrKey(), "0"); applyRole(); alWatch(); });
   unsubT = F.onSnapshot(F.collection(fs, "team"), snap => {
     const next = {};
     snap.docs.forEach(d => { const v = d.data(); if(v && v.id && v.active !== false) next[v.id] = v; });
@@ -1063,6 +1085,7 @@ function startData(){
   watchShops(); watchChat();
   unsubL = F.onSnapshot(F.doc(fs, "settings", "live"), d => { shopLive = d.exists(); $("#frRow").hidden = shopLive; if(shopLive && curView === "fresh") drawFresh(); }, () => {});
   unsubSh = F.onSnapshot(F.doc(fs, "settings", "shop"), d => { if(d.exists() && d.data().list && d.data().list.name) setShop(d.data().list); }, () => {});
+  alWatch();
   unsubDp = F.onSnapshot(F.doc(fs, "settings", "deputies"), d => {
     if(d.exists() || !d.metadata.fromCache) depOk = true;
     const l = d.exists() ? d.data().list : null;
@@ -1104,9 +1127,116 @@ function stopData(){
   if(unsubS){ unsubS(); unsubS = null; } SHOPS = []; curShop = null; shopSel = null;
   if(unsubM){ unsubM(); unsubM = null; }
   if(unsubSh){ unsubSh(); unsubSh = null; }
+  tillStop(); if(unsubAl){ unsubAl(); unsubAl = null; }
   if(unsubDp){ unsubDp(); unsubDp = null; } DEP = {}; depOk = false;
   if(unsubL){ unsubL(); unsubL = null; }
 }
+// ---------- Takings and alerts (owner only), from what a linked till sends ----------
+// Sales: "sales". Cancelled ones: "voids". Items taken off, cleared baskets and closings: "activity" (till 8.2 or later).
+Object.assign(TX.fr, {mgSales: "Ventes", hTak: "Recette du jour", mTakS: "Ce que la caisse a encaissé", hAl: "Alertes", mAlS: "Articles retirés, ventes annulées, argent manquant", tkPrevL: "Jour précédent", tkNextL: "Jour suivant", tkPick: "Choisir un jour", today: "Aujourd'hui", yest: "Hier",
+  tkTot: "Total des ventes", tkN: "Ventes : {n}", tkCash: "Espèces", tkCard: "Carte", tkCred: "Crédit", tkVou: "Tickets Resto", tkDebt: "Dettes remboursées", tkVoid: "Ventes annulées", tkBy: "Par caissier", tkTill: "Par caisse", tkClose: "Fermetures de caisse", tillN: "Caisse {n}", noBy: "Non indiqué", boss: "Gérant",
+  tkNone: "Aucune vente ce jour-là.", tkNote: "Les ventes arrivent ici dès que la caisse est reliée à Firebase.", clExp: "Attendu", clGot: "compté", clOk: "Juste", clMiss: "Manque {x}", clMore: "{x} en trop", clNo: "Pas compté", clOpen: "Ouverte à {h}, fond {x}", salErr: "Impossible de lire les ventes. Vérifiez Internet, ou publiez les nouvelles règles Firebase.", cashNow: "Espèces encaissées",
+  p1: "Aujourd'hui", p7: "7 jours", p30: "30 jours", alNone: "Rien à signaler. ✓", a_rm: "Article retiré", a_less: "Quantité baissée", a_clear: "Panier vidé", a_void: "Vente annulée", a_close: "Fermeture de caisse", alSum: "Par personne", alSumL: "Alertes : {n}", alHelp: "Un article retiré peut être une simple erreur. Regardez surtout ce qui se répète chez la même personne.", alList: "Détail"});
+Object.assign(TX.ar, {mgSales: "المبيعات", hTak: "مداخيل اليوم", mTakS: "ما قبضه الصندوق", hAl: "تنبيهات", mAlS: "منتجات محذوفة، مبيعات ملغاة، نقود ناقصة", tkPrevL: "اليوم السابق", tkNextL: "اليوم التالي", tkPick: "اختيار يوم", today: "اليوم", yest: "أمس",
+  tkTot: "مجموع المبيعات", tkN: "المبيعات: {n}", tkCash: "نقدًا", tkCard: "بطاقة", tkCred: "دين", tkVou: "تذاكر المطعم", tkDebt: "ديون مسددة", tkVoid: "مبيعات ملغاة", tkBy: "حسب البائع", tkTill: "حسب الصندوق", tkClose: "إغلاق الصندوق", tillN: "الصندوق {n}", noBy: "غير محدد", boss: "المدير",
+  tkNone: "لا توجد مبيعات في هذا اليوم.", tkNote: "تصل المبيعات هنا عند ربط الصندوق بـ Firebase.", clExp: "المتوقع", clGot: "المحسوب", clOk: "مضبوط", clMiss: "ينقص {x}", clMore: "زيادة {x}", clNo: "لم يُحسب", clOpen: "فُتح على {h}، الرصيد {x}", salErr: "تعذرت قراءة المبيعات. تحقق من الإنترنت أو انشر قواعد Firebase الجديدة.", cashNow: "النقد المقبوض",
+  p1: "اليوم", p7: "7 أيام", p30: "30 يومًا", alNone: "لا شيء للإبلاغ عنه. ✓", a_rm: "حُذف منتج", a_less: "خُفضت الكمية", a_clear: "أُفرغت السلة", a_void: "أُلغي بيع", a_close: "إغلاق الصندوق", alSum: "حسب الشخص", alSumL: "التنبيهات: {n}", alHelp: "قد يكون حذف منتج مجرد خطأ. انتبه لما يتكرر عند نفس الشخص.", alList: "التفاصيل"});
+Object.assign(TX.en, {mgSales: "Sales", hTak: "Today's takings", mTakS: "What the till has taken", hAl: "Alerts", mAlS: "Items removed, cancelled sales, missing cash", tkPrevL: "Previous day", tkNextL: "Next day", tkPick: "Choose a day", today: "Today", yest: "Yesterday",
+  tkTot: "Total sales", tkN: "Sales: {n}", tkCash: "Cash", tkCard: "Card", tkCred: "Credit", tkVou: "Meal vouchers", tkDebt: "Debts repaid", tkVoid: "Cancelled sales", tkBy: "By cashier", tkTill: "By till", tkClose: "Till closings", tillN: "Till {n}", noBy: "Not recorded", boss: "Manager",
+  tkNone: "No sales that day.", tkNote: "Sales show here once the till is connected to Firebase.", clExp: "Expected", clGot: "counted", clOk: "Correct", clMiss: "{x} missing", clMore: "{x} too much", clNo: "Not counted", clOpen: "Opened at {h}, float {x}", salErr: "The sales can't be read. Check the internet, or publish the new Firebase rules.", cashNow: "Cash taken",
+  p1: "Today", p7: "7 days", p30: "30 days", alNone: "Nothing to report. ✓", a_rm: "Item removed", a_less: "Quantity lowered", a_clear: "Basket cleared", a_void: "Sale cancelled", a_close: "Till closing", alSum: "By person", alSumL: "Alerts: {n}", alHelp: "A removed item can be a simple mistake. Look for what keeps happening with the same person.", alList: "Details"});
+// Days are the shop's days, wherever the owner is
+const ZONE = (window.ZITOUNA_SHOP || {}).zone || "Africa/Tunis";
+const dayOf = ms => new Date(ms).toLocaleDateString("sv-SE", {timeZone: ZONE});
+function dayStart(d){ const u = Date.parse(d + "T00:00:00Z"), w = new Date(u).toLocaleString("sv-SE", {timeZone: ZONE}); return u - (Date.parse(w.replace(" ", "T") + "Z") - u); }
+const dayAdd = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+const hourOf = ms => new Date(ms).toLocaleTimeString(loc(), {timeZone: ZONE, hour: "2-digit", minute: "2-digit"});
+const dayName = d => d === dayOf(Date.now()) ? T("today") : d === dayAdd(dayOf(Date.now()), -1) ? T("yest") : new Date(d + "T12:00:00Z").toLocaleDateString(loc(), {timeZone: "UTC", weekday: "long", day: "numeric", month: "long"});
+const whoIs = b => b === "*" ? T("boss") : b || T("noBy");
+const AL_P = ["rm", "less", "clear"];
+let tkOn = [], tkD = "", TKS = null, TKV = [], TKA = [], tkBad = false, alDays = 1, unsubAl = null;
+function tillStop(){ tkOn.forEach(f => f()); tkOn = []; }
+function tillPages(v){ tillStop(); if(v === "takings") openTakings(dayOf(Date.now())); if(v === "alerts") openAlerts(); }
+// a closing: d = "float|expected|counted", counted is empty when the cashier didn't count
+function closing(x){ const [f, e, c] = String(x.d).split("|"); return {float: +f || 0, due: +e || 0, got: c === "" || c === undefined ? null : +c, diff: c === "" || c === undefined ? null : +c - (+e || 0)}; }
+const closeBad = x => { const c = closing(x); return c.got === null || c.diff !== 0; };
+function closeSay(c){ return c.got === null ? T("clNo") : !c.diff ? T("clOk") : T(c.diff < 0 ? "clMiss" : "clMore", {x: money(Math.abs(c.diff))}); }
+function listen(from, to, draw){
+  const Q = (c, k, ...x) => F.query(F.collection(fs, c), F.where(k, ">=", from), F.where(k, "<", to), F.orderBy(k, "desc"), ...x), bad = () => { tkBad = true; draw(); };
+  return {
+    sales: () => tkOn.push(F.onSnapshot(Q("sales", "at"), s => { TKS = s.docs.map(d => ({...d.data(), id: d.id})); draw(); }, bad)),
+    voids: () => tkOn.push(F.onSnapshot(Q("voids", "sat"), s => { TKV = s.docs.map(d => ({...d.data(), id: d.id})).filter(v => v.kind === "void"); draw(); }, bad)),
+    acts: () => tkOn.push(F.onSnapshot(Q("activity", "at", F.limit(1000)), s => { TKA = s.docs.map(d => ({...d.data(), id: d.id})); if(TKS === null) TKS = []; draw(); }, bad))
+  };
+}
+function openTakings(d){
+  tillStop(); tkD = d; TKS = null; TKV = []; TKA = []; tkBad = false;
+  const now = dayOf(Date.now()); $("#tkDay").textContent = dayName(d); $("#tkDate").value = d; $("#tkDate").max = now; $("#tkNext").disabled = d >= now;
+  const l = listen(dayStart(d), dayStart(dayAdd(d, 1)), drawTakings); l.sales(); l.voids(); l.acts(); drawTakings();
+}
+$("#tkPrev").onclick = () => openTakings(dayAdd(tkD, -1));
+$("#tkNext").onclick = () => openTakings(dayAdd(tkD, 1));
+$("#tkDate").onchange = e => { if(e.target.value && e.target.value <= dayOf(Date.now())) openTakings(e.target.value); };
+const saleCash = s => s.method === "cash" ? s.total : s.method === "ticket" ? (s.tk || {}).cash || 0 : s.method === "debtpay" && !s.tkIn ? s.total : 0;
+function sumSales(list){
+  const o = {cash: 0, card: 0, credit: 0, vou: 0, debt: 0, drawer: 0, n: 0};
+  for(const s of list){
+    const x = s.total || 0; o.drawer += saleCash(s);
+    if(s.method === "debtpay"){ o.debt += x; continue; }
+    if((s.items || []).length) o.n++;
+    if(s.method === "ticket"){ o.vou += (s.tk || {}).val || 0; o.cash += (s.tk || {}).cash || 0; }
+    else if(s.method in o) o[s.method] += x;
+  }
+  o.total = o.cash + o.card + o.credit + o.vou; return o;
+}
+function drawTakings(){
+  const box = $("#tkBody"); if(curView !== "takings") return;
+  if(tkBad){ box.innerHTML = `<div class="empty">${esc(T("salErr"))}</div>`; return; }
+  if(TKS === null){ box.innerHTML = `<div class="empty">…</div>`; return; }
+  const gone = new Set(TKV.map(v => v.id)), all = TKS.filter(s => !gone.has(s.id)), t = sumSales(all), cl = TKA.filter(x => x.p === "close");
+  const by = (key, name) => { const g = {}; all.forEach(s => { (g[key(s)] = g[key(s)] || []).push(s); }); return Object.entries(g).map(([k, l]) => ({k, t: sumSales(l)})).sort((a, b) => b.t.total - a.t.total).map(x => `<div class="dl"><span><b>${esc(name(x.k))}</b><small>${esc(T("tkN", {n: x.t.n}))} · ${esc(T("cashNow"))} ${esc(money(x.t.drawer))}</small></span><strong>${esc(money(x.t.total))}</strong></div>`).join(""); };
+  const cell = (v, k, cls = "") => `<div class="${cls}"><b>${esc(money(v))}</b><span>${esc(T(k))}</span></div>`, vt = TKV.reduce((a, v) => a + (v.total || 0), 0);
+  box.innerHTML = (all.length || TKV.length || cl.length ? "" : `<div class="empty">${esc(T("tkNone"))}<br><small>${esc(T("tkNote"))}</small></div>`) +
+    (all.length ? `<div class="tkbig"><span>${esc(T("tkTot"))}</span><b><bdi>${esc(money(t.total))}</bdi></b><span>${esc(T("tkN", {n: t.n}))}</span></div>` : "") +
+    (all.length || TKV.length ? `<div class="stats">${cell(t.cash, "tkCash")}${cell(t.card, "tkCard")}${cell(t.credit, "tkCred")}${cell(t.vou, "tkVou")}${t.debt ? cell(t.debt, "tkDebt") : ""}${TKV.length ? cell(vt, "tkVoid", "red") : ""}</div>` : "") +
+    (all.length ? `<h3 class="rsec">${esc(T("tkBy"))}</h3>${by(s => s.by || "", whoIs)}<h3 class="rsec">${esc(T("tkTill"))}</h3>${by(s => s.till || "", k => T("tillN", {n: k || "?"}))}` : "") +
+    (cl.length ? `<h3 class="rsec">${esc(T("tkClose"))}</h3>${cl.map(closeRow).join("")}` : "");
+}
+function closeRow(x){
+  const c = closing(x), o = Date.parse(x.n);
+  return `<div class="dl${closeBad(x) ? " red" : ""}"><span><b>${esc(whoIs(x.by))} · ${esc(hourOf(x.at))}</b><small>${esc(T("clExp"))} ${esc(money(c.due))}${c.got === null ? "" : " · " + esc(T("clGot")) + " " + esc(money(c.got))}</small>${o ? `<small>${esc(T("clOpen", {h: hourOf(o), x: money(c.float)}))}</small>` : ""}</span><strong>${esc(closeSay(c))}</strong></div>`;
+}
+function openAlerts(){
+  tillStop(); TKS = null; TKV = []; TKA = []; tkBad = false;
+  ls.set("zs_alseen", String(Date.now())); alWatch();   // seen: the number on the menu starts again
+  $("#alPer").innerHTML = [1, 7, 30].map(n => `<button type="button" data-n="${n}" class="${n === alDays ? "on" : ""}" aria-pressed="${n === alDays}">${esc(T("p" + n))}</button>`).join("");
+  const d = dayOf(Date.now()), l = listen(dayStart(dayAdd(d, 1 - alDays)), dayStart(dayAdd(d, 1)), drawAlerts); l.voids(); l.acts(); drawAlerts();
+}
+$("#alPer").onclick = e => { const b = e.target.closest("[data-n]"); if(b){ alDays = +b.dataset.n; openAlerts(); } };
+function drawAlerts(){
+  const box = $("#alBody"); if(curView !== "alerts") return;
+  if(tkBad){ box.innerHTML = `<div class="empty">${esc(T("salErr"))}</div>`; return; }
+  if(TKS === null){ box.innerHTML = `<div class="empty">…</div>`; return; }
+  const offs = TKA.filter(x => x.p === "cancel");   // who cancelled a sale, when it was done by someone of the team
+  const list = [...TKA.filter(x => AL_P.includes(x.p) || x.p === "close" && closeBad(x)), ...TKV.map(v => { const w = offs.find(x => v.no && x.n.includes(v.no)); return {p: "void", at: Date.parse(v.when) || v.sat, by: w ? w.by : v.acct && v.acct === (user || {}).email ? "*" : "", n: [v.no, v.why].filter(Boolean).join(" · "), d: v.total || 0}; })].sort((a, b) => b.at - a.at);
+  const g = {}; list.forEach(x => { const o = g[x.by || ""] = g[x.by || ""] || {n: 0, p: {}}; o.n++; o.p[x.p] = (o.p[x.p] || 0) + 1; });
+  let last = "";
+  box.innerHTML = !list.length ? `<div class="empty">${esc(T("alNone"))}<br><small>${esc(T("tkNote"))}</small></div>` : `<h3 class="rsec">${esc(T("alSum"))}</h3>` +
+    Object.entries(g).sort((a, b) => b[1].n - a[1].n).map(([k, o]) => `<div class="dl"><span><b>${esc(whoIs(k))}</b><small>${Object.entries(o.p).map(([p, n]) => esc(T("a_" + p)) + " × " + n).join(" · ")}</small></span><strong>${esc(T("alSumL", {n: o.n}))}</strong></div>`).join("") +
+    `<p class="hmeta" style="margin-top:12px">${esc(T("alHelp"))}</p>` +
+    list.map(x => { const d = dayOf(x.at), h = d !== last ? `<h3 class="rsec">${esc(dayName(d))}</h3>` : ""; last = d; return h + (x.p === "close" ? closeRow(x) : `<div class="dl${x.p === "void" || x.p === "clear" ? " red" : ""}"><span><b>${esc(T("a_" + x.p))}</b><small>${esc(x.n)}</small><small>${esc(whoIs(x.by))} · ${esc(hourOf(x.at))}</small></span><strong>${esc(money(+x.d || 0))}</strong></div>`); }).join("");
+}
+// The number of new alerts on the menu button
+function alWatch(){
+  if(unsubAl){ unsubAl(); unsubAl = null; } $(".aln").hidden = true;
+  if(!isMgr) return;
+  let t = +ls.get("zs_alseen") || 0; if(!t){ t = Date.now(); ls.set("zs_alseen", String(t)); }
+  unsubAl = F.onSnapshot(F.query(F.collection(fs, "activity"), F.where("at", ">", t), F.orderBy("at", "desc"), F.limit(100)), s => {
+    const n = curView === "alerts" ? 0 : s.docs.map(d => d.data()).filter(x => AL_P.includes(x.p) || x.p === "cancel" || x.p === "close" && closeBad(x)).length;
+    $$(".aln").forEach(e => { e.hidden = !n; e.textContent = n > 99 ? "99+" : n; });
+  }, () => {});
+}
+
 // ---------- The shop's name and logo ----------
 // One place for every app: settings/shop, the same details as "My shop" in the till. The last ones received are kept on the device,
 // so the sign-in page has them too. Before that, the name comes from config.js (each shop's own copy of the app).
@@ -1166,7 +1296,7 @@ let DEP = {}, depOk = false, unsubDp = null, depMode = false;
 const isDep = () => !isMgr && !!(actor && DEP[actor.id] && DEP[actor.id].on === true);
 const can = k => isMgr || (isDep() && DEP[actor.id][k] === true);
 const VIEW_CAN = {update: "stock", approve: "appr", labels: "lab", labeledit: "lab"};
-const noGo = v => !isMgr && (["reports", "report", "dreport", "menu", "fresh", "shopnew", "value"].includes(v) || (!!VIEW_CAN[v] && !can(VIEW_CAN[v])));
+const noGo = v => !isMgr && (["reports", "report", "dreport", "menu", "fresh", "shopnew", "value", "takings", "alerts"].includes(v) || (!!VIEW_CAN[v] && !can(VIEW_CAN[v])));
 Object.assign(TX.fr, {tAppr: "Produits à approuver", depOn: "Adjoint", dp_stock: "Modifier le stock", dp_appr: "Approuver les nouveaux produits", dp_lab: "Créer et modifier les étiquettes", depNot: "Pas encore adjoint : accès normal", depWait: "Pas encore chargé. Vérifiez Internet.", depHelp: "Un adjoint utilise son propre code PIN. Tout est fermé au départ : ouvrez les boutons un par un."});
 Object.assign(TX.ar, {tAppr: "منتجات للموافقة", depOn: "نائب", dp_stock: "تعديل المخزون", dp_appr: "الموافقة على المنتجات الجديدة", dp_lab: "إنشاء الملصقات وتعديلها", depNot: "ليس نائبًا بعد: دخول عادي", depWait: "لم يتم التحميل بعد. تحقق من الإنترنت.", depHelp: "يستعمل النائب رمزه السري الخاص. كل شيء مغلق في البداية: افتح الأزرار واحدًا واحدًا."});
 Object.assign(TX.en, {tAppr: "Products to approve", depOn: "Deputy", dp_stock: "Change the stock", dp_appr: "Approve new products", dp_lab: "Create and edit shelf labels", depNot: "Not a deputy yet: normal access", depWait: "Not loaded yet. Check the internet.", depHelp: "A deputy uses their own PIN. Everything starts off: open the buttons one by one."});
@@ -1347,7 +1477,7 @@ $("#outBtn").onclick = $("#lockOut").onclick = async () => {
 };
 
 // ---------- Screens ----------
-const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "shop", "shopnew", "shoplist", "value", "setup", "chat", "approve", "fresh", "labels", "labeledit", "labelprint"];
+const VIEWS = ["home", "scan", "add", "update", "products", "count", "deliveries", "delivery", "dreport", "reports", "report", "menu", "shop", "shopnew", "shoplist", "value", "takings", "alerts", "setup", "chat", "approve", "fresh", "labels", "labeledit", "labelprint"];
 let curView = "home", sel = null, editCode = null, newCode = "";
 function go(v){ const h = v === "home" ? "" : v; if(location.hash.slice(1) === h) show(v); else location.hash = h; }
 function show(v){
@@ -1362,7 +1492,7 @@ function show(v){
   if(v === "shoplist" && !curShop) v = "shop";
   if(v !== "add" && v !== "delivery") backTo = "";
   if(v === "report" && !curRep) v = "reports";
-  curView = v;
+  curView = v; tillPages(v);
   $("#v-login").hidden = true;
   $("#v-lock").hidden = true;
   VIEWS.forEach(x => { $("#v-" + x).hidden = x !== v; });
@@ -1438,7 +1568,7 @@ let lf = "all", cf = "todo";
 function render(){
   if(!user) return;
   const t = totals(), all = list(), k = counts();
-  if(curView === "value") drawValue();
+  if(curView === "value") drawValue(); if(curView === "takings"){ $("#tkDay").textContent = dayName(tkD); drawTakings(); } if(curView === "alerts") drawAlerts();
   drawWait();
   if(LB) LB.refresh(curView);
   $("#countSub").textContent = all.length ? T("countSub", {a: k.c.length, b: all.length}) : "";

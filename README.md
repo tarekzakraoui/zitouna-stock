@@ -152,6 +152,11 @@ Devices pick up the new version the next time they open the app online. It may t
 ## Cost
 The free Firebase plan covers a shop this size: up to 50,000 reads and 20,000 writes per day, plus 1 GB of data. You don't need to add a card.
 
+## What's new in v2.30
+
+- Menu > Sales, owner only. Takings: any day's total, cash, card, credit, meal vouchers, by cashier and by till, and the cash counted at each closing. Alerts: items taken off or lowered before paying, cleared baskets, cancelled sales and cash differences, over 1, 7 or 30 days, with a count per person and a number on the menu button for new ones.
+- Needs a till 8.2 or later linked to Firebase, and the rules of 29 December 2026 or later (no change to the rules in this version). Days follow the shop's time zone (`zone` in `public/config.js`).
+
 ## What's new in v2.29
 
 - Copyright line on the sign-in page and at the bottom of the settings.
