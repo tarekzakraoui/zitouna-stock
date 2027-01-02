@@ -40,7 +40,7 @@ header button{min-width:44px;border-radius:10px;font-size:15px}header button[ari
 .demo{background:var(--sun);color:#2b2300;font-size:14px;padding:3px 16px;text-align:center}
 </style>
 <header><img id="slogo" alt="" hidden><b id="sname"><i>Zitouna</i> Market</b><button data-l="fr">FR</button><button data-l="ar">عربي</button><button data-l="en">EN</button></header>
-<p class="demo" id="demo"><span data-t="demo"></span> · v2.6 <button id="quit" data-t="quit"></button></p>
+<p class="demo" id="demo"><span data-t="demo"></span> · <span class="ver"></span> <button id="quit" data-t="quit"></button></p>
 <style>
 .demo button{min-height:32px;text-decoration:underline;font-weight:700;margin-inline-start:8px}.demo[hidden],nav[hidden]{display:none!important}
 #gate h2{font-size:32px;font-weight:800;line-height:1.05;margin:6px 0 8px}#gate form{margin-top:14px}#gate label{display:block;font-weight:700;margin:12px 0 4px}
@@ -404,7 +404,7 @@ function lang(l){
   L=l; const t=T[l], R=document.documentElement; R.lang=l; R.dir=l==="ar"?"rtl":"ltr";
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
   document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
-  shop(); document.querySelectorAll(".copyr").forEach(e=>e.innerHTML=COPY[l]);
+  shop(); document.querySelectorAll(".copyr").forEach(e=>e.innerHTML=COPY[l]+" · <bdi>v"+VER+"</bdi>"); document.querySelectorAll(".ver").forEach(e=>e.textContent="v"+VER);
   $("name").textContent=C.name; $("no").textContent=C.no;
   mine(); if(!keepSheet)shut(); chat(); sndText(); if(!$("gate").hidden)gate(gs);
   $("owe").textContent=owe>0?dt(owe):t.none; $("lim").textContent=dt(C.limit); $("left").textContent=dt(C.limit-owe);
@@ -430,6 +430,19 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>view(b.dataset.
 const FB="https://www.gstatic.com/firebasejs/10.12.2/", CFG={apiKey:"AIzaSyC6s4dsdHM9g5APm2q7CGSXdiU8D7_4ljE",authDomain:"zitouna-stock.firebaseapp.com",projectId:"zitouna-stock",storageBucket:"zitouna-stock.firebasestorage.app",messagingSenderId:"991841417753",appId:"1:991841417753:web:4e41c8abec381adb5e0888"};
 let F=null, au=null, db=null, gs="load", unU=()=>{}, un=[], me=null, busy=false, errT="", mail="", newName="", newTel="";
 const E2=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Online, the app looks for a newer version when it opens and when the customer comes back to it, and loads it by itself
+const VER="2.7";
+let upAt=0;
+async function update(){
+  if(!/^https?:$/.test(location.protocol)||document.visibilityState!=="visible"||Date.now()-upAt<60000)return; upAt=Date.now();
+  try{
+    const x=await(await fetch(location.pathname,{cache:"reload"})).text(), v=(x.match(/const VER="([\d.]+)"/)||[])[1];
+    if(!v||v===VER||sessionStorage.getItem("zitouna_up")===v)return;   // tried once already: no endless reloading
+    if(busy||$("msg").value.trim()||!$("sheet").hidden||[...document.querySelectorAll("#gate input")].some(i=>i.value)){upAt=0;return}   // never in the middle of something
+    sessionStorage.setItem("zitouna_up",v); location.reload();
+  }catch(e){}
+}
+document.addEventListener("visibilitychange",update); setTimeout(update,1500); setInterval(update,300000);
 const COPY={fr:"<bdi>© 2026 Tarek Zakraoui</bdi> · Tous droits réservés",ar:"<bdi>© 2026 Tarek Zakraoui</bdi> · جميع الحقوق محفوظة",en:"<bdi>© 2026 Tarek Zakraoui</bdi> · All rights reserved"};
 function gate(st){
   const t=T[L], g=$("gate"), keepV={}; g.querySelectorAll("input").forEach(i=>keepV[i.id]=i.value);
@@ -440,7 +453,7 @@ function gate(st){
    :st==="up"?`<h2>${t.g.up}</h2><form>${f("gn",t.g.name,"text","name",'maxlength="60"')}${f("gt",t.g.tel,"tel","tel",'dir="ltr" maxlength="30"')}${f("gm",t.g.mail,"email","username",'dir="ltr"')}${f("gp",t.g.pw6,"password","new-password",'dir="ltr" minlength="6"')}${go(t.g.up)}</form>${tx("in",t.g.toIn)}`
    :st==="who"?`<h2>${t.g.who}</h2><form>${f("gn",t.g.name,"text","name",'maxlength="60"')}${f("gt",t.g.tel,"tel","tel",'dir="ltr" maxlength="30"')}${go(t.g.ok)}</form>${tx("out",t.out)}`
    :`<h2>${t.g.pend.replace("{n}",()=>E2((me&&me.name||"").split(" ")[0]))}</h2><p>${t.g.pendP}</p>${me&&!me.ver?`<p class="hi">✉️ ${t.g.ver.replace("{e}",()=>`<bdi>${E2(mail)}</bdi>`)}</p>${tx("ver",t.g.verOk)}`:""}<p class="err" id="gerr" role="alert">${E2(errT)}</p>${tx("out",t.out)}`;
-  g.insertAdjacentHTML("beforeend",`<p class="copyr">${COPY[L]}</p>`);
+  g.insertAdjacentHTML("beforeend",`<p class="copyr">${COPY[L]} · <bdi>v${VER}</bdi></p>`);
   g.querySelectorAll("input").forEach(i=>{if(keepV[i.id]!=null&&i.type!=="password"||busy)i.value=keepV[i.id]||""});
   const fm=g.querySelector("form"); if(fm)fm.onsubmit=e=>{e.preventDefault();submit()};
 }
