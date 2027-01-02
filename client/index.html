@@ -40,7 +40,7 @@ header button{min-width:44px;border-radius:10px;font-size:15px}header button[ari
 .demo{background:var(--sun);color:#2b2300;font-size:14px;padding:3px 16px;text-align:center}
 </style>
 <header><img id="slogo" alt="" hidden><b id="sname"><i>Zitouna</i> Market</b><button data-l="fr">FR</button><button data-l="ar">عربي</button><button data-l="en">EN</button></header>
-<p class="demo" id="demo"><span data-t="demo"></span> · v2.4 <button id="quit" data-t="quit"></button></p>
+<p class="demo" id="demo"><span data-t="demo"></span> · v2.5 <button id="quit" data-t="quit"></button></p>
 <style>
 .demo button{min-height:32px;text-decoration:underline;font-weight:700;margin-inline-start:8px}.demo[hidden],nav[hidden]{display:none!important}
 #gate h2{font-size:32px;font-weight:800;line-height:1.05;margin:6px 0 8px}#gate form{margin-top:14px}#gate label{display:block;font-weight:700;margin:12px 0 4px}
@@ -217,6 +217,19 @@ function loadV(){
   if(C.live)keep();
 }
 const keep=()=>{try{localStorage.setItem(vkey(),JSON.stringify(V))}catch(e){}};
+// Vouchers the till used with its own button (o.pv of them, without reading a code): that many of the vouchers activated before
+// the sale go away here, once per sale. Then, if the points left no longer cover the vouchers kept, those go too.
+// A short wait first: the points and the purchase arrive separately.
+let prT=0;
+function prune(){clearTimeout(prT);if(C.live)prT=setTimeout(()=>{
+  if(!C.live)return;
+  const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, was=V.length, T0=rd(vkey()+"_t")||{}, done=rd(vkey()+"_d")||[], had=done.length;
+  C.ops.filter(o=>o.pv>0&&!done.includes(o.id)).sort((a,b)=>a.at-b.at).forEach(o=>{for(let n=o.pv;n>0;n--){const i=V.findIndex(c=>(T0[c]||0)<o.at);if(i<0)break;V.splice(i,1)}done.push(o.id)});
+  while(V.length&&free()<0)V.shift();
+  if(done.length!==had)wr(vkey()+"_d",done.slice(-200));
+  if(V.length!==was){keep();if(shown!==null&&shown>=0)shut();mine();put(PK,+(free()>=NEED))}
+},2500)}
+const born=c=>{try{const k=vkey()+"_t",o=JSON.parse(localStorage.getItem(k))||{};o[c]=Date.now();localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
 const free=()=>pts-V.length*NEED, spaced=c=>c.replace(/^(9[89])(\d+)(\d{4})$/,"$1 $2 $3");
 function newCode(){let c;do{const n=new Uint32Array(1);crypto.getRandomValues(n);c="99"+C.no+String(n[0]%10000).padStart(4,"0")}while(V.includes(c));return c}
 // QR code, version 1-M, numbers only (up to 34 digits)
@@ -318,7 +331,7 @@ $("mine").onclick=e=>{const b=e.target.closest("[data-i]");if(b)sheet(+b.dataset
 $("gifts").onclick=e=>{const b=e.target.closest("[data-g]");if(b)giftSheet(+b.dataset.g)};
 $("sheet").onclick=e=>{
   const a=e.target===$("sheet")?"close":(e.target.closest("[data-a]")||{dataset:{}}).dataset.a;
-  if(a==="yes"){if(free()<NEED)return shut();V.push(newCode());keep();mine();sheet(V.length-1,true);party();put(PK,+(free()>=NEED))}
+  if(a==="yes"){if(free()<NEED)return shut();V.push(newCode());born(V[V.length-1]);keep();mine();sheet(V.length-1,true);party();put(PK,+(free()>=NEED))}
   if(a==="party")party();
   if(a==="undo"){V.splice(shown,1);keep();mine();shut();put(PK,+(free()>=NEED))}
   if(a==="close")shut();
@@ -461,7 +474,7 @@ function live(cid){
   stop();
   const N={live:true,no:cid,name:me.name,limit:0,owe:0,pts:0,gifts:[],used:[],ops:[],offers:[],msgs:[[],[]]}; let ready=false;
   const show=()=>{
-    if(!ready)return; C=N; calc(); loadV();
+    if(!ready)return; C=N; calc(); loadV(); prune();
     keepSheet=!$("sheet").hidden&&(shown==null||shown<V.length)&&shown!==null; lang(L); keepSheet=false;
     if(!$("gate").hidden){$("gate").hidden=true;$("nav").hidden=false;$("demo").hidden=true;view("card");if(free()>=NEED&&get(PK)!=="1")confetti();put(PK,+(free()>=NEED))}
   };
