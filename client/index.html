@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Copyright © 2026 Tarek Zakraoui. All rights reserved. -->
+<meta name="author" content="Tarek Zakraoui">
+<title>Zitouna Market</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f6b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zitouna">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="claude:search" content="A phone app preview for customers of Zitouna Market, in French, Arabic and English. A green and yellow loyalty card shows a QR code and points towards a 5 DT voucher, which the customer activates with a burst of confetti and applause and shows at the till, and a gift voucher from the shop; other tabs show offers, the amount owed on credit and a dated history, and a chat to write to the shop with a question or a complaint. All figures are sample data.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10200f);--ink:light-dark(#142213,#eef6ea);--soft:light-dark(#52604f,#a9bba5);--line:light-dark(#dbe5d6,#2b412a);--green:#1f6b1f;--deep:#14501a;--sun:#ffd21f;--owe:light-dark(#b3261e,#ff9d94);--ok:light-dark(#1f6b1f,#8fd68a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#fff,#000)){:root{color-scheme:light;--bg:#fff;--ink:#142213;--soft:#52604f;--line:#dbe5d6;--owe:#b3261e;--ok:#1f6b1f}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:500 17px/1.45 "Baloo Bhaijaan 2",system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,p{margin:0}
+.app{max-width:440px;height:100%;margin:auto;display:flex;flex-direction:column;background:var(--bg)}
+.view{flex:1;overflow-y:auto}.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<style>
+header{background:var(--green);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 16px}
+#slogo{max-width:92px;max-height:44px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}#slogo[hidden]{display:none}
+header b{flex:1;overflow-wrap:anywhere;font-size:21px;font-weight:800;line-height:1.1}header b i{font-style:normal;color:var(--sun)}
+header button{min-width:44px;border-radius:10px;font-size:15px}header button[aria-pressed=true]{background:#fff;color:var(--green);font-weight:700}
+.demo{background:var(--sun);color:#2b2300;font-size:14px;padding:3px 16px;text-align:center}
+</style>
+<header><img id="slogo" alt="" hidden><b id="sname"><i>Zitouna</i> Market</b><button data-l="fr">FR</button><button data-l="ar">عربي</button><button data-l="en">EN</button></header>
+<p class="demo" id="demo"><span data-t="demo"></span> · v2.4 <button id="quit" data-t="quit"></button></p>
+<style>
+.demo button{min-height:32px;text-decoration:underline;font-weight:700;margin-inline-start:8px}.demo[hidden],nav[hidden]{display:none!important}
+#gate h2{font-size:32px;font-weight:800;line-height:1.05;margin:6px 0 8px}#gate form{margin-top:14px}#gate label{display:block;font-weight:700;margin:12px 0 4px}
+#gate input{width:100%;font:inherit;font-size:18px;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;min-height:52px}#gate input:focus{outline:none;border-color:var(--green)}
+#gate .txt{display:block;width:100%;color:var(--ok);text-decoration:underline;font-weight:700;margin-top:6px}.err{color:var(--owe);font-weight:700;min-height:26px;margin-top:10px}.out{display:block;margin:26px auto 0;color:var(--soft);text-decoration:underline}.op[data-r]{cursor:pointer}.op .rc{grid-column:1/-1;text-align:start!important;color:var(--ok)!important;font-weight:700;background:none;padding:4px 0;min-height:44px}.tk.rcp{background:#fff;color:#111;text-align:start;border-radius:14px}.tk.rcp pre{font:500 15px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.op.no b,.op.no small{text-decoration:line-through;opacity:.7}.op .li{grid-column:1/-1;text-align:start!important}
+#gate .hi{background:var(--sun);color:#2b2300;border-radius:18px;padding:14px 18px;margin-top:16px;font-size:18px}
+</style>
+<style>.copyr{text-align:center;color:var(--soft);font-size:13px;margin:22px 0 10px}</style>
+<section class="view pad" id="gate" hidden></section>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--green);color:#fff;padding:14px 20px 28px;text-align:center}
+.hero .art{position:absolute;inset:0;width:100%;height:100%}
+.hero>*:not(.art){position:relative}
+.hero h1{font-size:32px;font-weight:800;line-height:1.05}
+.qr{background:#fff;border-radius:22px;width:min(230px,64vw);margin:14px auto 8px;padding:10px}.qr svg{display:block;width:100%}
+.hero p{font-size:16px}.num{font-size:20px!important;font-weight:700}
+.pts{padding:20px}
+.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.big strong{font-size:58px;line-height:1;font-weight:800}.big span{font-size:20px}
+.bar{height:18px;border-radius:9px;background:var(--line);margin:12px 0 8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--sun)}
+.soft{color:var(--soft);font-size:15px}
+.act{display:block;width:100%;background:var(--sun);color:#2b2300;border-radius:18px;font-size:21px;font-weight:800;padding:14px;margin:18px 0 0;line-height:1.2}.act[hidden]{display:none}
+.vou{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 18px;border-radius:18px;background:var(--green);color:#fff;text-align:start}
+.vou b{flex:1;font-size:21px;font-weight:800;line-height:1.15}.vou b small{display:block;font-size:14px;font-weight:500}.vou i{font-style:normal;background:#fff;color:var(--green);border-radius:12px;padding:6px 14px;font-weight:700}
+.vou.gift{background:#8c2f1b}.vou.gift i{color:#8c2f1b}
+.gifts:empty{display:none}.gifts{padding:0 20px 14px;margin-top:-12px;position:relative;background:var(--green)}.gifts .vou{margin-top:0;box-shadow:0 0 0 3px var(--sun)}.gifts .vou+.vou{margin-top:12px}
+.tk.gift{background:#8c2f1b;color:#fff}.tk.gift .main{background:#fff;color:#8c2f1b}.tk.gift .qr{color:#000}
+.sheet{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px}.sheet[hidden]{display:none}
+.tk{width:min(400px,100%);max-height:100%;overflow:auto;background:var(--sun);color:#2b2300;border-radius:26px;padding:20px;text-align:center}
+.tk h2{font-size:24px;font-weight:800;line-height:1.1}.tk .val{font-size:64px;font-weight:800;line-height:1.05;direction:ltr}
+.tk .qr{margin:8px auto}.tk .code{font-size:23px;font-weight:800;letter-spacing:1px;direction:ltr}
+#party{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}#party[hidden]{display:none}
+.tk .val.win{display:block;width:100%;margin:0;padding:0;font-size:72px;animation:pop .7s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes pop{from{transform:scale(.1) rotate(-14deg)}to{transform:none}}
+.snd{margin-top:4px;padding:0;font-size:15px;color:var(--soft);text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.tk .val.win{animation:none}}
+.tk p{font-size:16px;line-height:1.35;margin-top:4px}
+.tk button{display:block;width:100%;border-radius:16px;margin-top:12px;font-weight:800;font-size:19px;padding:10px}
+.tk .main{background:var(--deep);color:#fff}.tk .sub{font-size:16px;font-weight:700;text-decoration:underline;margin-top:4px}
+</style>
+<section class="view" id="v-card">
+  <div class="hero">
+    <svg class="art" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#14501a" stroke-width="7" stroke-linecap="round"><path d="M-10 90Q60 180 40 440"/><path d="M410 40Q330 170 372 440"/></g><g fill="#2e8b2e"><path id="lf" d="M0 0Q34 -46 88 -34Q62 10 0 0Z" transform="translate(28 160) rotate(-18)"/><use href="#lf" transform="translate(12 86)"/><use href="#lf" transform="translate(4 172)"/><path d="M0 0Q-34 -46 -88 -34Q-62 10 0 0Z" transform="translate(362 120) rotate(14)"/><path d="M0 0Q-34 -46 -88 -34Q-62 10 0 0Z" transform="translate(354 225) rotate(4)"/><path d="M0 0Q-34 -46 -88 -34Q-62 10 0 0Z" transform="translate(362 330) rotate(-8)"/></g><g fill="#ffd21f"><ellipse cx="30" cy="222" rx="13" ry="18"/><ellipse cx="368" cy="182" rx="13" ry="18"/><ellipse cx="376" cy="292" rx="12" ry="17"/></g></svg>
+    <h1 id="name"></h1>
+    <div class="qr" role="img" aria-label="QR 10031"><svg viewBox="0 0 25 25"><path stroke="#000" d="M2 2.5h7m1 0h1m2 0h2m1 0h7m-21 1h1m5 0h1m2 0h1m1 0h2m1 0h1m5 0h1m-21 1h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-21 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-21 1h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h3m1 0h1m-21 1h1m5 0h1m2 0h2m3 0h1m5 0h1m-21 1h7m1 0h1m1 0h1m1 0h1m1 0h7m-12 1h2m1 0h1m-11 1h1m1 0h3m1 0h2m1 0h3m3 0h1m2 0h1m-21 1h2m2 0h2m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m-16 1h4m1 0h3m2 0h1m1 0h2m1 0h2m-20 1h5m2 0h1m1 0h1m2 0h2m3 0h3m-18 1h2m1 0h2m1 0h1m1 0h3m2 0h1m2 0h2m-13 1h1m5 0h2m1 0h1m1 0h1m-20 1h7m5 0h4m2 0h3m-21 1h1m5 0h1m1 0h3m3 0h4m-18 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m-21 1h1m1 0h3m1 0h1m4 0h1m6 0h2m-20 1h1m1 0h3m1 0h1m1 0h1m1 0h5m1 0h1m3 0h1m-21 1h1m5 0h1m2 0h1m2 0h1m1 0h1m3 0h1m-19 1h7m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1"/></svg></div>
+    <p class="num" id="no"></p><p data-t="show"></p>
+  </div>
+  <div class="gifts" id="gifts"></div>
+  <div class="pts"><div class="big"><strong id="pts"></strong><span data-t="points"></span></div><div class="bar"><i id="fill"></i></div><p id="togo"></p><button class="act" id="act"></button><div id="mine"></div>
+    <p class="soft" data-t="rule" style="margin-top:12px"></p><button class="snd" id="snd"></button></div>
+</section>
+
+<style>
+.pad{padding:20px}.pad h2{font-size:32px;font-weight:800;line-height:1.05;margin-bottom:14px}
+.offer{border-radius:20px;padding:18px 20px;margin-bottom:14px;background:var(--green);color:#fff}.offer:nth-of-type(2){background:var(--sun);color:#2b2300}.offer:nth-of-type(3){background:#8c2f1b}
+.offer b{display:block;font-size:26px;font-weight:800;line-height:1.1;margin-bottom:4px}
+</style>
+<section class="view pad" id="v-offers" hidden><h2 data-t="offers"></h2><div id="offers"></div><p class="soft" id="smp" data-t="sampleOffers"></p></section>
+
+<style>
+.owe{font-size:46px;font-weight:800;line-height:1.05;color:var(--owe);white-space:nowrap}
+.lim{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+.tip{background:var(--sun);color:#2b2300;border-radius:14px;padding:12px 16px;margin:10px 0 24px}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;border-top:1px solid var(--line);padding:12px 0}.op b:nth-child(2){text-align:end;white-space:nowrap}.op small{color:var(--soft);font-size:15px}.op small:last-child{text-align:end}
+.eco{display:flex;gap:14px;align-items:flex-start;background:var(--green);color:#fff;border-radius:18px;padding:14px 18px;margin:0 0 24px}.eco>span{flex:0 0 38px;font-size:30px;line-height:1.1}.eco b{display:block;font-size:20px;font-weight:800;line-height:1.2;margin-bottom:2px}.eco p{font-size:16px;line-height:1.4}
+h3{font-size:22px;margin:0 0 6px}
+</style>
+<section class="view pad" id="v-account" hidden>
+  <h2 data-t="account"></h2><p data-t="youOwe"></p><p class="owe" id="owe"></p>
+  <div style="margin-top:14px"><div class="lim"><span data-t="limit"></span><b id="lim"></b></div><div class="lim"><span data-t="left"></span><b id="left"></b></div></div>
+  <p class="tip" id="tip"></p>
+  <div class="eco"><span aria-hidden="true">🌿</span><p><b data-t="ecoT"></b><span data-t="eco"></span></p></div>
+  <h3 data-t="history"></h3><div id="ops"></div>
+  <button class="out" id="out" data-t="out"></button>
+  <p class="copyr"></p>
+</section>
+
+<style>
+#v-chat:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
+.chead{padding:12px 20px 8px}.chead h2{font-size:28px;font-weight:800;line-height:1.05}
+#thread{flex:1;min-height:0;overflow-y:auto;padding:6px 16px 12px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:84%;border-radius:20px;padding:10px 15px;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}
+.m.shop{align-self:flex-start;background:var(--line);border-end-start-radius:5px}.m.me{align-self:flex-end;background:var(--green);color:#fff;border-end-end-radius:5px}
+.m b{display:block;font-size:14px}.m small{display:block;font-size:13px;opacity:.85;margin-top:2px;white-space:normal}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 8px}
+.tops button{border:2px solid var(--line);border-radius:16px;padding:6px 8px;font-size:17px;font-weight:700;line-height:1.2}.tops button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2b2300}
+.wr{display:flex;gap:8px;align-items:flex-end;padding:8px 16px 12px}
+.wr textarea{flex:1;resize:none;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:9px 15px;height:50px;max-height:120px}
+.wr textarea:focus{outline:none;border-color:var(--green)}
+.wr button{background:var(--sun);color:#2b2300;border-radius:20px;font-weight:800;padding:0 18px;height:50px}
+@media(max-height:480px){.chead{display:none}.tops{padding-top:8px}}
+</style>
+<section class="view" id="v-chat" hidden>
+  <div class="chead"><h2 data-t="chatT"></h2><p class="soft" id="cnote"></p></div>
+  <div class="tops" id="tops"></div>
+  <div id="thread" role="log" aria-live="polite"></div>
+  <div class="wr"><textarea id="msg" rows="1" maxlength="500"></textarea><button id="send" data-t="send"></button></div>
+</section>
+
+<style>
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg);padding:6px 8px max(8px,env(safe-area-inset-bottom,0px))}
+nav button{display:grid;justify-items:center;border-radius:14px;padding:6px 2px;font-size:15px;line-height:1.2;color:var(--soft)}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav button[aria-current=page]{background:var(--green);color:#fff;font-weight:700}
+</style>
+<nav id="nav">
+  <button data-v="card"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v6h-6"/></svg><span data-t="card"></span></button>
+  <button data-v="offers"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.01"/></svg><span data-t="offers"></span></button>
+  <button data-v="account"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg><span data-t="account"></span></button>
+  <button data-v="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg><span data-t="chat"></span></button>
+</nav>
+</div>
+<div class="sheet" id="sheet" hidden><div class="tk" id="tk" role="dialog" aria-modal="true"></div></div>
+<canvas id="party" hidden aria-hidden="true"></canvas>
+<script>
+{
+// Sample customer, for "See an example". The signed-in customer comes from Firebase (see "Real account" below).
+const SAMPLE = {name:"Fatma Trabelsi", no:"10031", limit:50000, startPts:162, gifts:[{c:"98100315050",a:5,until:"2027-01-31"}], ops:[
+  {d:"2026-12-05", k:"credit", a:32000, by:"Sami"},
+  {d:"2026-12-08", k:"cash",   a:4500,  by:"Leïla"},
+  {d:"2026-12-12", k:"credit", a:28500, by:"Leïla"},
+  {d:"2026-12-19", k:"pay",    a:15500, by:"Sami"}]};
+let C = SAMPLE, owe = 0, pts = 0, G = [];
+function calc(){
+  owe = C.live ? C.owe : C.ops.reduce((n,o)=>n+(o.k==="credit"?o.a:o.k==="pay"?-o.a:0),0);
+  pts = C.live ? C.pts : Math.floor(C.startPts + C.ops.reduce((n,o)=>n+(o.k==="credit"?0:o.a),0)/1000);
+  const today=new Date().toLocaleDateString("sv-SE"); G=C.gifts.filter(g=>!g.until||g.until>=today);
+}
+const T = {
+ fr:{seeR:"Voir le reçu",ecoLive:"Vos reçus arrivent ici tout seuls. Moins de papier, ce sont des économies que nous partageons avec vous.",quit:"Quitter l'exemple",out:"Se déconnecter",chatLive:"La boutique lit vos messages et vous répond ici.",fromD:"à partir du {d}",noOff:"Pas d'offre en ce moment. Revenez bientôt !",noOps:"Vos achats apparaîtront ici.",voided:"Annulé",
+  g:{hi:"Bienvenue !",why:"Vos points, vos bons et vos offres, dans votre poche.",wait:"Un instant…",mail:"Email",pw:"Mot de passe",pw6:"Mot de passe (6 caractères au moins)",in:"Se connecter",up:"Créer mon compte",toUp:"Pas encore de compte ? En créer un",toIn:"J'ai déjà un compte",lost:"Mot de passe oublié ?",demo:"Voir un exemple",name:"Prénom et nom",tel:"Téléphone",who:"Encore une chose",ok:"Continuer",
+   pend:"Merci {n} !",pendP:"La boutique va accepter votre compte. Cette page s'ouvrira toute seule : vous pouvez aussi le demander à la caisse.",ver:"Confirmez votre email : un lien a été envoyé à {e}. Regardez aussi dans les indésirables.",verOk:"J'ai confirmé mon email",notYet:"Pas encore confirmé. Touchez le lien reçu par email, puis réessayez.",typeM:"Écrivez d'abord votre email.",sent:"Si un compte existe, un lien vient d'être envoyé.",
+   eNet:"Pas de connexion. Vérifiez Internet et réessayez.",eDup:"Cet email a déjà un compte. Connectez-vous.",ePw:"Mot de passe trop court : 6 caractères au moins.",eMail:"Cet email n'est pas valide.",eMany:"Trop d'essais. Attendez quelques minutes.",eIn:"Email ou mot de passe incorrect.",eShop:"La boutique n'a pas encore ouvert les inscriptions.",eSend:"Message non envoyé. Réessayez."},
+  win:"Bravo {n} !",win2:"Vous avez gagné 5 DT",again:"Rejouer la fête",snd:["🔇 Son de la fête : non","🔊 Son de la fête : oui"],demo:"Aperçu – données d'exemple",show:"Montrez ce code à la caisse",points:"points",rule:"1 dinar payé = 1 point. 100 points = 5 DT de remise.",togo:"Encore {n} points pour un bon de 5 DT",
+  gift:"Un cadeau pour vous !",giftV:"Bon de {n} DT",giftP:"Merci pour votre fidélité. Ce bon ne coûte aucun point.",giftF:"Valable à partir de {n} DT d'achats",untl:"jusqu'au {d}",act:"🎁 Activer mon bon de 5 DT",vou:"Bon de 5 DT",showIt:"Montrer",from:"Valable à partir de 5 DT d'achats",ask:"Activer votre bon ?",askP:"100 points deviennent un bon de 5 DT. Utilisez-le quand vous voulez, à partir de 5 DT d'achats.",yes:"Oui, activer",no:"Pas maintenant",till:"Montrez ce code à la caisse. Il sert une seule fois.",close:"Fermer",undo:"Annuler le bon et garder mes points",resv:"100 points réservés",
+  chat:"Messages",chatT:"Écrivez-nous",chatNote:"Aperçu : la boutique ne reçoit pas encore ces messages.",tops:["🛒 La caisse","👤 Le responsable"],hello:["Bonjour {n} ! Une question rapide : un produit, un prix, nos horaires ? La caisse vous répond ici.","Bonjour {n} ! Une réclamation ou une idée ? Ces messages vont directement au responsable, pas à la caisse."],ph:"Votre message…",send:"Envoyer",wait:"Gardé sur ce téléphone",
+  card:"Ma carte",offers:"Offres",account:"Mon compte",youOwe:"Vous devez",limit:"Plafond de crédit",left:"Crédit disponible",history:"Historique",tip:"En payant ce montant, vous gagnez {n} points.",none:"Rien à payer",
+  ecoT:"Dites non au papier",eco:"Demandez votre reçu par WhatsApp ou par email. Moins de papier, ce sont des économies que nous partageons avec vous.",
+  credit:"Achat à crédit",cash:"Achat payé",pay:"Paiement",by:"Servi par",ptsS:"pts",sampleOffers:"Exemples d'offres. Vous les activez et les arrêtez depuis la caisse.",
+  o:[["Points doublés","Sur le nouveau mélange d'épices, jusqu'au 31 décembre."],["Pain de fin de journée","Prix réduit sur la boulangerie avant la fermeture."],["Lot d'épices","Trois épices achetées ensemble, à prix spécial."]]},
+ ar:{seeR:"عرض الوصل",ecoLive:"تصل وصولاتك هنا وحدها. ورق أقل يعني توفيرًا نتقاسمه معك.",quit:"الخروج من المثال",out:"تسجيل الخروج",chatLive:"يقرأ المحل رسائلك ويرد عليك هنا.",fromD:"ابتداءً من {d}",noOff:"لا توجد عروض الآن. عد قريبًا!",noOps:"ستظهر مشترياتك هنا.",voided:"ملغى",
+  g:{hi:"مرحبًا!",why:"نقاطك وقسائمك وعروضك في جيبك.",wait:"لحظة…",mail:"البريد الإلكتروني",pw:"كلمة السر",pw6:"كلمة السر (6 أحرف على الأقل)",in:"تسجيل الدخول",up:"إنشاء حسابي",toUp:"ليس لديك حساب؟ أنشئ واحدًا",toIn:"لدي حساب",lost:"نسيت كلمة السر؟",demo:"مشاهدة مثال",name:"الاسم واللقب",tel:"الهاتف",who:"شيء أخير",ok:"متابعة",
+   pend:"شكرًا {n}!",pendP:"سيقبل المحل حسابك قريبًا. ستفتح هذه الصفحة وحدها، ويمكنك أيضًا أن تطلب ذلك عند الصندوق.",ver:"أكّد بريدك: أُرسل رابط إلى {e}. انظر أيضًا في الرسائل غير المرغوب فيها.",verOk:"لقد أكدت بريدي",notYet:"لم يتأكد بعد. المس الرابط في البريد ثم أعد المحاولة.",typeM:"اكتب بريدك أولاً.",sent:"إذا كان هناك حساب فقد أُرسل رابط.",
+   eNet:"لا يوجد اتصال. تحقق من الإنترنت وأعد المحاولة.",eDup:"لهذا البريد حساب بالفعل. سجّل الدخول.",ePw:"كلمة السر قصيرة: 6 أحرف على الأقل.",eMail:"هذا البريد غير صالح.",eMany:"محاولات كثيرة. انتظر بضع دقائق.",eIn:"البريد أو كلمة السر غير صحيحة.",eShop:"لم يفتح المحل التسجيل بعد.",eSend:"لم تُرسل الرسالة. أعد المحاولة."},
+  win:"مبروك {n}!",win2:"لقد ربحت 5 دنانير",again:"إعادة الاحتفال",snd:["🔇 صوت الاحتفال: لا","🔊 صوت الاحتفال: نعم"],demo:"معاينة – بيانات تجريبية",show:"أظهر هذا الرمز عند الصندوق",points:"نقطة",rule:"كل دينار مدفوع = نقطة. 100 نقطة = تخفيض 5 دنانير.",togo:"بقي {n} نقطة للحصول على قسيمة 5 دنانير",
+  gift:"هدية لك!",giftV:"قسيمة {n} دنانير",giftP:"شكرًا على وفائك. هذه القسيمة لا تكلفك أي نقطة.",giftF:"صالحة ابتداءً من مشتريات بـ {n} دنانير",untl:"إلى غاية {d}",act:"🎁 تفعيل قسيمة 5 دنانير",vou:"قسيمة 5 دنانير",showIt:"إظهار",from:"صالحة ابتداءً من مشتريات بـ 5 دنانير",ask:"تفعيل القسيمة؟",askP:"تتحول 100 نقطة إلى قسيمة بقيمة 5 دنانير. استعملها متى شئت، ابتداءً من مشتريات بـ 5 دنانير.",yes:"نعم، تفعيل",no:"ليس الآن",till:"أظهر هذا الرمز عند الصندوق. يُستعمل مرة واحدة.",close:"إغلاق",undo:"إلغاء القسيمة والاحتفاظ بنقاطي",resv:"100 نقطة محجوزة",
+  chat:"رسائل",chatT:"راسلونا",chatNote:"معاينة: لا تصل هذه الرسائل إلى المحل بعد.",tops:["🛒 الصندوق","👤 المسؤول"],hello:["مرحبًا {n}! سؤال سريع عن منتج أو سعر أو أوقات العمل؟ يجيبك الصندوق هنا.","مرحبًا {n}! شكوى أو اقتراح؟ تصل هذه الرسائل مباشرة إلى المسؤول وليس إلى الصندوق."],ph:"رسالتك…",send:"إرسال",wait:"محفوظة على هذا الهاتف",
+  card:"بطاقتي",offers:"العروض",account:"حسابي",youOwe:"المبلغ المستحق عليك",limit:"سقف الدين",left:"الدين المتاح",history:"السجل",tip:"عند دفع هذا المبلغ تكسب {n} نقطة.",none:"لا شيء للدفع",
+  ecoT:"وداعًا للورق",eco:"اطلب وصلك عبر واتساب أو البريد الإلكتروني. ورق أقل يعني توفيرًا نتقاسمه معك.",
+  credit:"شراء بالدين",cash:"شراء مدفوع",pay:"دفعة",by:"خدمك",ptsS:"نقطة",sampleOffers:"أمثلة على العروض. تشغّلها وتوقفها من الصندوق.",
+  o:[["نقاط مضاعفة","على خلطة التوابل الجديدة حتى 31 ديسمبر."],["خبز آخر النهار","سعر مخفض على المخبزة قبل الإغلاق."],["باقة توابل","ثلاثة توابل معًا بسعر خاص."]]},
+ en:{seeR:"See the receipt",ecoLive:"Your receipts arrive here by themselves. Less paper means savings we share with you.",quit:"Leave the example",out:"Sign out",chatLive:"The shop reads your messages and answers you here.",fromD:"from {d}",noOff:"No offers right now. Come back soon!",noOps:"Your purchases will appear here.",voided:"Cancelled",
+  g:{hi:"Welcome!",why:"Your points, vouchers and offers, in your pocket.",wait:"One moment…",mail:"Email",pw:"Password",pw6:"Password (at least 6 characters)",in:"Sign in",up:"Create my account",toUp:"No account yet? Create one",toIn:"I already have an account",lost:"Forgotten your password?",demo:"See an example",name:"First and last name",tel:"Phone",who:"One more thing",ok:"Continue",
+   pend:"Thank you {n}!",pendP:"The shop will accept your account. This page opens by itself, or you can ask at the till.",ver:"Confirm your email: a link was sent to {e}. Check your junk folder too.",verOk:"I've confirmed my email",notYet:"Not confirmed yet. Tap the link in the email, then try again.",typeM:"Type your email first.",sent:"If there is an account, a link is on its way.",
+   eNet:"No connection. Check the internet and try again.",eDup:"This email already has an account. Sign in.",ePw:"Password too short: at least 6 characters.",eMail:"This email isn't valid.",eMany:"Too many tries. Wait a few minutes.",eIn:"Wrong email or password.",eShop:"The shop hasn't opened sign-up yet.",eSend:"Message not sent. Try again."},
+  win:"Well done {n}!",win2:"You've won 5 DT",again:"Play the party again",snd:["🔇 Party sound: off","🔊 Party sound: on"],demo:"Preview – sample data",show:"Show this code at the till",points:"points",rule:"1 dinar paid = 1 point. 100 points = 5 DT off.",togo:"{n} more points for a 5 DT voucher",
+  gift:"A gift for you!",giftV:"{n} DT voucher",giftP:"Thank you for your loyalty. This voucher costs you no points.",giftF:"Valid from {n} DT of shopping",untl:"until {d}",act:"🎁 Activate my 5 DT voucher",vou:"5 DT voucher",showIt:"Show",from:"Valid from 5 DT of shopping",ask:"Activate your voucher?",askP:"100 points become a 5 DT voucher. Use it whenever you like, from 5 DT of shopping.",yes:"Yes, activate",no:"Not now",till:"Show this code at the till. It works once.",close:"Close",undo:"Cancel the voucher and keep my points",resv:"100 points set aside",
+  chat:"Messages",chatT:"Write to us",chatNote:"Preview: the shop doesn't receive these messages yet.",tops:["🛒 The till","👤 The manager"],hello:["Hello {n}! A quick question: a product, a price, our hours? The till answers you here.","Hello {n}! A complaint or an idea? These messages go straight to the manager, not to the till."],ph:"Your message…",send:"Send",wait:"Kept on this phone",
+  card:"My card",offers:"Offers",account:"My account",youOwe:"You owe",limit:"Credit limit",left:"Credit available",history:"History",tip:"Paying this earns you {n} points.",none:"Nothing to pay",
+  ecoT:"Go paperless",eco:"Ask for your receipt by WhatsApp or email. Less paper means savings we share with you.",
+  credit:"Bought on credit",cash:"Bought and paid",pay:"Payment",by:"Served by",ptsS:"pts",sampleOffers:"Sample offers. You'll switch them on and off from the till.",
+  o:[["Double points","On the new spice blend, until 31 December."],["End-of-day bread","Reduced bakery prices before closing."],["Spice bundle","Three spices together at a special price."]]}};
+const LOC={fr:"fr-FR",ar:"ar-TN",en:"en-GB"}, $=i=>document.getElementById(i), dt=m=>"\u2066"+(m/1000).toFixed(3)+" DT\u2069";
+// Vouchers: 99 + customer number + 4 digits. The till takes the 100 points when it scans the code, and refuses it a second time.
+// Until Firebase links the two, the vouchers live on this phone only and stay listed after use.
+const NEED=100, KEY="zitouna_vouchers_v1";
+// Gifts come from the shop: 98 + customer number + 4 digits, given in the till (version 5.0). They cost no points.
+let V=[], L="fr";
+// One list per customer number on this phone. A voucher the till has taken (it is in a purchase) leaves the list
+const vkey=()=>C.live?KEY+"_"+C.no:KEY;
+function loadV(){
+  V=[]; try{const x=JSON.parse(localStorage.getItem(vkey()));if(Array.isArray(x))V=x.filter(c=>typeof c==="string"&&/^99\d+$/.test(c)&&c.slice(2,-4)===C.no&&!(C.used||[]).includes(c))}catch(e){}
+  if(C.live)keep();
+}
+const keep=()=>{try{localStorage.setItem(vkey(),JSON.stringify(V))}catch(e){}};
+const free=()=>pts-V.length*NEED, spaced=c=>c.replace(/^(9[89])(\d+)(\d{4})$/,"$1 $2 $3");
+function newCode(){let c;do{const n=new Uint32Array(1);crypto.getRandomValues(n);c="99"+C.no+String(n[0]%10000).padStart(4,"0")}while(V.includes(c));return c}
+// QR code, version 1-M, numbers only (up to 34 digits)
+function qr(s){
+  let b="0001"+s.length.toString(2).padStart(10,"0");
+  for(let i=0;i<s.length;i+=3){const g=s.slice(i,i+3);b+=(+g).toString(2).padStart([0,4,7,10][g.length],"0")}
+  b+="0000";while(b.length%8)b+="0";
+  const d=b.match(/.{8}/g).map(x=>parseInt(x,2));for(let i=0;d.length<16;i++)d.push(i%2?17:236);
+  const E=[],G=[];for(let i=0,x=1;i<255;i++){E[i]=x;G[x]=i;x<<=1;if(x>255)x^=285}
+  const mul=(a,c)=>a&&c?E[(G[a]+G[c])%255]:0;
+  let g=[1];for(let i=0;i<10;i++){const h=[...g,0];g.forEach((v,j)=>h[j+1]^=mul(v,E[i]));g=h}
+  const e=[...d,...Array(10).fill(0)];for(let i=0;i<16;i++){const k=e[i];g.forEach((v,j)=>e[i+j]^=mul(v,k))}
+  const bits=[...d,...e.slice(16)].map(x=>x.toString(2).padStart(8,"0")).join("");
+  const M=Array.from({length:21},()=>Array(21).fill(null)), set=(x,y,v)=>{M[y][x]=v?1:0};
+  for(let i=0;i<21;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  for(const [X,Y] of [[3,3],[17,3],[3,17]])for(let y=-4;y<5;y++)for(let x=-4;x<5;x++){const p=Math.max(Math.abs(x),Math.abs(y));if(M[Y+y]&&X+x>=0&&X+x<21)set(X+x,Y+y,p!==2&&p!==4)}
+  let q=0;for(let i=0;i<10;i++)q=q<<1^(q>>9)*1335;
+  const f=(0<<10|q)^21522, bit=i=>f>>i&1;
+  for(let i=0;i<6;i++)set(8,i,bit(i));set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));for(let i=9;i<15;i++)set(14-i,8,bit(i));
+  for(let i=0;i<8;i++)set(20-i,8,bit(i));for(let i=8;i<15;i++)set(8,6+i,bit(i));set(8,13,1);
+  let n=0;for(let r=20;r>0;r-=2){if(r===6)r=5;for(let v=0;v<21;v++)for(let j=0;j<2;j++){const x=r-j,y=(r+1&2)===0?20-v:v;if(M[y][x]===null)M[y][x]=+bits[n++]^((x+y)%2===0?1:0)}}
+  return `<svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path d="${M.flatMap((w,y)=>w.map((v,x)=>v?`M${x+2} ${y+2}h1v1h-1z`:"")).join("")}"/></svg>`;
+}
+const untl=g=>g.until?T[L].untl.replace("{d}",new Date(g.until+"T12:00").toLocaleDateString(LOC[L],{day:"numeric",month:"long"})):"";
+function mine(){
+  const t=T[L];
+  $("gifts").innerHTML=G.map((g,i)=>`<button class="vou gift" data-g="${i}"><b>🎁 ${t.gift}<small>${t.giftV.replace("{n}",g.a)} ${untl(g)}</small></b><i>${t.showIt}</i></button>`).join("");
+  $("pts").textContent=free(); $("fill").style.width=Math.min(100,Math.max(0,free()))+"%";
+  $("togo").textContent=t.togo.replace("{n}",NEED-free()); $("togo").hidden=free()>=NEED;
+  $("act").textContent=t.act; $("act").hidden=free()<NEED;
+  $("mine").innerHTML=V.map((c,i)=>`<button class="vou" data-i="${i}"><b>🎫 ${t.vou}<small>${t.resv}</small></b><i>${t.showIt}</i></button>`).join("");
+}
+// The 5 DT party: confetti, a bang, a fanfare and applause, all made by the code (no sound files).
+// Phones only allow sound after a touch, so opening the app with 100 points gives confetti alone.
+const SK="zitouna_sound_v1", PK="zitouna_party_v1", get=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let loud=get(SK)!=="0", ac=null, raf=0;
+const sndText=()=>{$("snd").textContent=T[L].snd[+loud];$("snd").setAttribute("aria-pressed",loud)};
+function noise(){
+  const A=window.AudioContext||window.webkitAudioContext; if(!loud||!A)return;
+  if(ac)ac.close().catch(()=>{});   // a second party replaces the first
+  try{
+    ac=new A(); Promise.resolve(ac.resume()).catch(()=>{});
+    const t0=ac.currentTime+.03, out=ac.createDynamicsCompressor(), vol=ac.createGain(); vol.gain.value=1.1; out.connect(vol).connect(ac.destination);
+    const buf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate), ch=buf.getChannelData(0); for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+    const env=(at,peak,len)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(peak,at+.006);g.gain.exponentialRampToValueAtTime(.0001,at+len);g.connect(out);return g};
+    const hiss=(at,peak,len,type,hz)=>{const n=ac.createBufferSource(),q=ac.createBiquadFilter();n.buffer=buf;q.type=type;q.frequency.value=hz;n.connect(q).connect(env(at,peak,len));n.start(at,Math.random()*.5,len)};
+    const tone=(at,peak,len,type,hz,to)=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(hz,at);if(to)o.frequency.exponentialRampToValueAtTime(to,at+len*.6);o.connect(env(at,peak,len));o.start(at);o.stop(at+len)};
+    tone(t0,1,.55,"sine",170,42); hiss(t0,.9,.4,"lowpass",1400);                                    // bang
+    for(let i=0;i<14;i++)hiss(t0+.18+Math.random()*.9,.12+Math.random()*.15,.04,"highpass",3000);   // crackle
+    [[523,.25,.2],[659,.4,.2],[784,.55,.2],[1047,.72,1],[784,.72,1],[659,.72,1]].forEach(([hz,at,len])=>{tone(t0+at,.2,len,"triangle",hz);tone(t0+at,.05,len,"square",hz)});
+    for(let i=0;i<150;i++){const x=Math.random();hiss(t0+.7+x*2.3,1.1*(1-x*.7),.045,"bandpass",900+Math.random()*1500)}   // applause
+    const mine=ac; setTimeout(()=>{if(ac===mine){ac.close().catch(()=>{});ac=null}},3800);
+  }catch(e){}
+}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const c=$("party"), g=c.getContext("2d"), W=innerWidth, H=innerHeight, k=Math.min(2,devicePixelRatio||1), hues=["#ffd21f","#2e8b2e","#e0433a","#ffffff","#f59a1b","#2a5bd7"];
+  c.hidden=false; c.width=W*k; c.height=H*k; g.setTransform(k,0,0,k,0,0);
+  const P=Array.from({length:170},(_,i)=>{const s=i%3, a=s===0?-Math.PI/2+(Math.random()-.5)*2.6:s===1?-1.05+(Math.random()-.5)*.6:-2.09+(Math.random()-.5)*.6, v=(s?.95:.6)*H*(.55+Math.random()*.6);
+    return {x:s===0?W/2:s===1?0:W,y:s===0?H*.38:H*.85,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,w:(Math.random()-.5)*14,z:6+Math.random()*7,h:hues[i%6],round:i%5===0}});
+  cancelAnimationFrame(raf); const t0=performance.now(); let last=t0;
+  const step=now=>{
+    const d=Math.min(.04,(now-last)/1000), age=(now-t0)/1000; last=now; g.clearRect(0,0,W,H);
+    if(age>4.5){c.hidden=true;return}
+    g.globalAlpha=Math.min(1,(4.5-age)/.8);
+    for(const p of P){p.vx*=1-1.3*d;p.vy+=(H*1.1-p.vy*1.3)*d;p.x+=p.vx*d+Math.sin(age*3+p.r)*.5;p.y+=p.vy*d;p.r+=p.w*d;
+      g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.h;if(p.round){g.beginPath();g.arc(0,0,p.z/2,0,7);g.fill()}else g.fillRect(-p.z/2,-p.z/4*Math.cos(age*6+p.r),p.z,p.z/2*Math.cos(age*6+p.r)||1);g.restore()}
+    raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+function party(){noise();confetti();if(loud&&navigator.vibrate)navigator.vibrate([90,50,160])}
+$("snd").onclick=()=>{loud=!loud;put(SK,loud?"1":"0");if(!loud&&ac){ac.close().catch(()=>{});ac=null}sndText()};
+let shown=null;
+function sheet(i,win){
+  const t=T[L]; shown=i;
+  $("sheet").hidden=false; $("tk").className="tk";
+  $("tk").innerHTML=i<0?`<h2>${t.ask}</h2><div class="val">5 DT</div><p>${t.askP}</p><button class="main" data-a="yes">${t.yes}</button><button class="sub" data-a="close">${t.no}</button>`
+    :`${win?`<h2>🎉 ${t.win.replace("{n}",C.name.split(" ")[0])}<br>${t.win2}</h2><button class="val win" data-a="party" aria-label="${t.again}" title="${t.again}">5 DT</button>`:`<h2>${t.vou}</h2>`}<div class="qr" role="img" aria-label="QR ${V[i]}">${qr(V[i])}</div><div class="code">${spaced(V[i])}</div><p><b>${t.till}</b></p><p>${t.from}</p><button class="main" data-a="close">${t.close}</button><button class="sub" data-a="undo">${t.undo}</button>`;
+  $("tk").querySelector("button.main").focus();
+}
+function giftSheet(i){
+  const t=T[L], g=G[i]; shown=null;
+  $("sheet").hidden=false; $("tk").className="tk gift";
+  $("tk").innerHTML=`<h2>🎁 ${t.gift}</h2><div class="val" style="font-size:44px">${g.a} DT</div><div class="qr" role="img" aria-label="QR ${g.c}">${qr(g.c)}</div><div class="code">${spaced(g.c)}</div><p><b>${t.till}</b></p><p>${t.giftP}</p><p>${t.giftF.replace("{n}",g.a)}${g.until?", "+untl(g):""}</p><button class="main" data-a="close">${t.close}</button>`;
+  $("tk").querySelector("button").focus();
+}
+// The till's own receipt, word for word
+function receipt(i){
+  const o=C.ops[i], t=T[L]; if(!o||!o.rc)return; shown=null;
+  $("sheet").hidden=false; $("tk").className="tk rcp";
+  $("tk").innerHTML=`<pre dir="auto"></pre><button class="main" data-a="close">${t.close}</button>`;
+  $("tk").querySelector("pre").textContent=(o.void?"*** "+t.voided+" ***\n\n":"")+(o.rc[L]||o.rc.fr||"");
+  $("tk").querySelector("button").focus();
+}
+$("ops").onclick=e=>{const b=e.target.closest("[data-r]");if(b)receipt(+b.dataset.r)};
+function shut(){$("sheet").hidden=true;shown=null}
+$("act").onclick=()=>sheet(-1);
+$("mine").onclick=e=>{const b=e.target.closest("[data-i]");if(b)sheet(+b.dataset.i)};
+$("gifts").onclick=e=>{const b=e.target.closest("[data-g]");if(b)giftSheet(+b.dataset.g)};
+$("sheet").onclick=e=>{
+  const a=e.target===$("sheet")?"close":(e.target.closest("[data-a]")||{dataset:{}}).dataset.a;
+  if(a==="yes"){if(free()<NEED)return shut();V.push(newCode());keep();mine();sheet(V.length-1,true);party();put(PK,+(free()>=NEED))}
+  if(a==="party")party();
+  if(a==="undo"){V.splice(shown,1);keep();mine();shut();put(PK,+(free()>=NEED))}
+  if(a==="close")shut();
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+// Messages to the shop. Each one: {to: 0 the till, 1 the manager, x: text, at: time}. Two separate threads:
+// complaints go to the manager only, because they may be about the person at the till.
+// Until Firebase carries them to the shop they stay on this phone, and the screen says so.
+const CK="zitouna_chat_v1", DK="zitouna_chat_draft_v1";
+let M=[], to=0;
+try{const x=JSON.parse(localStorage.getItem(CK));if(Array.isArray(x))M=x.filter(m=>m&&typeof m.x==="string"&&(m.to===0||m.to===1)&&m.at>0);$("msg").value=localStorage.getItem(DK)||""}catch(e){}
+const down=()=>{$("thread").scrollTop=$("thread").scrollHeight};
+const draft=()=>{try{localStorage.setItem(DK,$("msg").value)}catch(e){}};
+function chat(){
+  const t=T[L], box=$("thread"), bub=(cls,head,text,foot)=>{const d=document.createElement("div");d.className="m "+cls;if(head){const b=document.createElement("b");b.textContent=head;d.append(b)}d.append(text);if(foot){const s=document.createElement("small");s.textContent=foot;d.append(s)}box.append(d)};
+  box.textContent="";
+  bub("shop",t.tops[to],t.hello[to].replace("{n}",C.name.split(" ")[0]));
+  const wh=m=>new Date(m.at).toLocaleString(LOC[L],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  if(C.live)for(const m of C.msgs[to])bub(m.from==="s"?"shop":"me",m.from==="s"?t.tops[to]:"",m.text,wh(m)+(m.pend?" · ⏳":""));
+  else for(const m of M)if(m.to===to)bub("me","",m.x,wh(m)+" · "+t.wait);
+  $("cnote").textContent=C.live?t.chatLive:t.chatNote;
+  $("tops").innerHTML=t.tops.map((x,i)=>`<button data-k="${i}" aria-pressed="${i===to}">${x}</button>`).join("");
+  $("msg").placeholder=t.ph; $("msg").setAttribute("aria-label",t.ph); down();
+}
+function grow(){const m=$("msg");m.style.height="50px";m.style.height=Math.min(120,Math.max(50,m.scrollHeight+4))+"px"}
+$("tops").onclick=e=>{const b=e.target.closest("[data-k]");if(b){to=+b.dataset.k;chat()}};
+$("msg").oninput=()=>{grow();draft()};
+$("send").onclick=()=>{
+  const x=$("msg").value.trim(); if(!x){$("msg").focus();return}
+  if(C.live){$("msg").value="";draft();grow();sendMsg(x,to);return}
+  M.push({to,x,at:Date.now()}); try{localStorage.setItem(CK,JSON.stringify(M))}catch(e){}
+  $("msg").value="";draft();grow();chat();
+};
+let keepSheet=false;
+function lang(l){
+  L=l; const t=T[l], R=document.documentElement; R.lang=l; R.dir=l==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  shop(); document.querySelectorAll(".copyr").forEach(e=>e.innerHTML=COPY[l]);
+  $("name").textContent=C.name; $("no").textContent=C.no;
+  mine(); if(!keepSheet)shut(); chat(); sndText(); if(!$("gate").hidden)gate(gs);
+  $("owe").textContent=owe>0?dt(owe):t.none; $("lim").textContent=dt(C.limit); $("left").textContent=dt(C.limit-owe);
+  $("tip").textContent=t.tip.replace("{n}",Math.floor(owe/1000)); $("tip").hidden=owe<=0;
+  const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])), day=new Date().toLocaleDateString("sv-SE"), dl=x=>new Date(x+"T12:00").toLocaleDateString(LOC[l],{day:"numeric",month:"long"});
+  $("offers").innerHTML=!C.live?t.o.map(o=>`<div class="offer"><b>${o[0]}</b>${o[1]}</div>`).join(""):C.offers.filter(o=>o&&o[l]&&!(o.to&&day>o.to)).map(o=>`<div class="offer"><b>${esc(o[l][0])}</b>${esc(o[l][1])}${o.from&&day<o.from?"<br>"+t.fromD.replace("{d}",dl(o.from)):""}${o.to?"<br>"+t.untl.replace("{d}",dl(o.to)):""}${o.h1||o.h2?`<br><bdi dir="ltr">${esc(o.h1||"00:00")} – ${esc(o.h2||"24:00")}</bdi>`:""}</div>`).join("")||`<p>${t.noOff}</p>`;
+  document.querySelector("[data-t=eco]").textContent=C.live?t.ecoLive:t.eco; $("smp").hidden=!!C.live; $("out").hidden=!C.live;
+  if(C.live)$("ops").innerHTML=C.ops.map((o,i)=>{const k=o.m==="debtpay"?"pay":o.m==="credit"?"credit":"cash", p=(o.pts||0)/1000;
+    return `<div class="op${o.void?" no":""}"><b>${t[k]}</b><b style="color:var(--${k==="credit"?"owe":"ok"})">${dt(o.total)}</b><small>${new Date(o.at).toLocaleString(LOC[l],{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</small><small>${p?`<bdi dir="ltr">${p>0?"+":"−"}${Math.abs(p).toLocaleString(LOC[l])}</bdi> ${t.ptsS}`:""}</small>${(o.items||[]).length?`<small class="li">${esc(o.items.slice(0,6).map(x=>(l==="ar"&&x.a||l==="en"&&x.e||x.n)+(x.w?" "+(x.q<1000?x.q+" g":x.q/1000+" kg"):x.q>1?" × "+x.q:"")).join(", "))}${o.items.length>6?"…":""}</small>`:""}${o.rc?`<button class="rc" data-r="${i}">🧾 ${t.seeR}</button>`:""}${o.void?`</div><p class="soft">${t.voided}</p>`:"</div>"}`}).join("")||`<p class="soft">${t.noOps}</p>`;
+  else $("ops").innerHTML=[...C.ops].reverse().map(o=>`<div class="op"><b>${t[o.k]}</b><b style="color:var(--${o.k==="credit"?"owe":"ok"})">${dt(o.a)}</b><small>${new Date(o.d+"T12:00").toLocaleDateString(LOC[l],{day:"numeric",month:"long"})} · ${t.by} ${o.by}</small><small>${o.k==="credit"?"":"+"+(o.a/1000).toLocaleString(LOC[l])+" "+t.ptsS}</small></div>`).join("");
+}
+function view(v){
+  for(const x of ["card","offers","account","chat"]) $("v-"+x).hidden=x!==v;
+  document.querySelectorAll("nav button").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  if(v==="chat")down();
+}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{put("zitouna_lang_v1",b.dataset.l);lang(b.dataset.l)});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>view(b.dataset.v));
+
+// ---------- Real account (Firebase) ----------
+// Signing up opens nothing by itself: the shop accepts each person in the till (Gear > App customers) and links them to their
+// customer number. The rules of the database, not this page, decide who may read what.
+const FB="https://www.gstatic.com/firebasejs/10.12.2/", CFG={apiKey:"AIzaSyC6s4dsdHM9g5APm2q7CGSXdiU8D7_4ljE",authDomain:"zitouna-stock.firebaseapp.com",projectId:"zitouna-stock",storageBucket:"zitouna-stock.firebasestorage.app",messagingSenderId:"991841417753",appId:"1:991841417753:web:4e41c8abec381adb5e0888"};
+let F=null, au=null, db=null, gs="load", unU=()=>{}, un=[], me=null, busy=false, errT="", mail="", newName="", newTel="";
+const E2=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COPY={fr:"<bdi>© 2026 Tarek Zakraoui</bdi> · Tous droits réservés",ar:"<bdi>© 2026 Tarek Zakraoui</bdi> · جميع الحقوق محفوظة",en:"<bdi>© 2026 Tarek Zakraoui</bdi> · All rights reserved"};
+function gate(st){
+  const t=T[L], g=$("gate"), keepV={}; g.querySelectorAll("input").forEach(i=>keepV[i.id]=i.value);
+  gs=st; g.hidden=false; $("nav").hidden=true; $("demo").hidden=true; ["card","offers","account","chat"].forEach(x=>$("v-"+x).hidden=true); shut();
+  const f=(id,lab,type,ac,x="")=>`<label for="${id}">${lab}</label><input id="${id}" type="${type}" autocomplete="${ac}" ${x} required>`, go=x=>`<p class="err" id="gerr" role="alert">${E2(errT)}</p><button class="act" type="submit" ${busy?"disabled":""}>${busy?t.g.wait:x}</button>`, tx=(a,x)=>`<button type="button" class="txt" data-g="${a}">${x}</button>`;
+  g.innerHTML=st==="load"?`<h2>${t.g.hi}</h2><p>${t.g.wait}</p>`
+   :st==="in"?`<h2>${t.g.hi}</h2><p>${t.g.why}</p><form>${f("gm",t.g.mail,"email","username",'dir="ltr"')}${f("gp",t.g.pw,"password","current-password",'dir="ltr"')}${go(t.g.in)}</form>${tx("up",t.g.toUp)}${tx("lost",t.g.lost)}${tx("demo",t.g.demo)}`
+   :st==="up"?`<h2>${t.g.up}</h2><form>${f("gn",t.g.name,"text","name",'maxlength="60"')}${f("gt",t.g.tel,"tel","tel",'dir="ltr" maxlength="30"')}${f("gm",t.g.mail,"email","username",'dir="ltr"')}${f("gp",t.g.pw6,"password","new-password",'dir="ltr" minlength="6"')}${go(t.g.up)}</form>${tx("in",t.g.toIn)}`
+   :st==="who"?`<h2>${t.g.who}</h2><form>${f("gn",t.g.name,"text","name",'maxlength="60"')}${f("gt",t.g.tel,"tel","tel",'dir="ltr" maxlength="30"')}${go(t.g.ok)}</form>${tx("out",t.out)}`
+   :`<h2>${t.g.pend.replace("{n}",()=>E2((me&&me.name||"").split(" ")[0]))}</h2><p>${t.g.pendP}</p>${me&&!me.ver?`<p class="hi">✉️ ${t.g.ver.replace("{e}",()=>`<bdi>${E2(mail)}</bdi>`)}</p>${tx("ver",t.g.verOk)}`:""}<p class="err" id="gerr" role="alert">${E2(errT)}</p>${tx("out",t.out)}`;
+  g.insertAdjacentHTML("beforeend",`<p class="copyr">${COPY[L]}</p>`);
+  g.querySelectorAll("input").forEach(i=>{if(keepV[i.id]!=null&&i.type!=="password"||busy)i.value=keepV[i.id]||""});
+  const fm=g.querySelector("form"); if(fm)fm.onsubmit=e=>{e.preventDefault();submit()};
+}
+const say=x=>{errT=x;if(!$("gate").hidden)gate(gs)};
+function why(e){const c=String(e&&e.code||""),g=T[L].g;return c.includes("network")||c==="unavailable"?g.eNet:c.includes("email-already")?g.eDup:c.includes("weak")?g.ePw:c.includes("invalid-email")?g.eMail:c.includes("too-many")?g.eMany:c.includes("credential")||c.includes("password")||c.includes("not-found")?g.eIn:c==="permission-denied"?g.eShop:g.eNet}
+const doc1=(n,p,v)=>({uid:au.currentUser.uid,name:n.trim().slice(0,60),phone:p.trim().slice(0,30),email:au.currentUser.email,ver:!!v,cid:"",at:Date.now(),server:F.serverTimestamp()});
+async function submit(){
+  if(busy)return; const v=i=>$(i)?$(i).value:"", st=gs, m=v("gm").trim(), p=v("gp"), n=v("gn"), tel=v("gt");
+  busy=true; say("");
+  try{
+    if(!await sdk())throw {code:"unavailable"};
+    if(st==="in")await F.signInWithEmailAndPassword(au,m,p);
+    if(st==="up"){newName=n;newTel=tel;await F.createUserWithEmailAndPassword(au,m,p);F.sendEmailVerification(au.currentUser).catch(()=>{})}
+    if(st==="up"||st==="who"){await F.setDoc(F.doc(db,"members",au.currentUser.uid),doc1(n,tel,au.currentUser.emailVerified));}
+    busy=false; errT=""; if(!$("gate").hidden)gate(gs);
+  }catch(e){busy=false;say(why(e))}
+}
+$("gate").onclick=async e=>{
+  const b=e.target.closest("[data-g]"), a=b&&b.dataset.g; if(!a||busy)return; errT="";
+  if(a==="in"||a==="up")return gate(a);
+  if(a==="demo")return demo();
+  if(a==="out")return out();
+  if(a==="lost"){const m=$("gm").value.trim(); if(!m)return say(T[L].g.typeM); try{if(!await sdk())throw {code:"unavailable"};await F.sendPasswordResetEmail(au,m);say(T[L].g.sent)}catch(x){say(String(x.code).includes("not-found")?T[L].g.sent:why(x))}}
+  if(a==="ver"){try{await au.currentUser.reload();if(!au.currentUser.emailVerified)return say(T[L].g.notYet);await au.currentUser.getIdToken(true);await F.updateDoc(F.doc(db,"members",au.currentUser.uid),{ver:true})}catch(x){say(why(x))}}
+};
+let starting=null;
+function sdk(){
+  if(F)return Promise.resolve(true);
+  return starting=starting||(async()=>{
+    try{
+      const [a,b,c]=await Promise.all(["app","auth","firestore"].map(x=>import(FB+"firebase-"+x+".js"))), X={...a,...b,...c}, app=X.initializeApp(CFG,"customer");   // its own sign-in: never mixed with a till or stock app open in the same browser
+      au=X.getAuth(app); try{db=X.initializeFirestore(app,{localCache:X.persistentLocalCache({tabManager:X.persistentMultipleTabManager()})})}catch(e){db=X.initializeFirestore(app,{})}
+      F=X; F.onAuthStateChanged(au,user); return true;
+    }catch(e){return false}finally{starting=null}
+  })();
+}
+function stop(){un.forEach(f=>f());un=[]}
+// The shop's name and logo, as set in the till or the stock app (settings/shop). The last ones received are kept on the phone
+const SHOP0={name:"Zitouna Market",nameAr:"سوق الزيتونة",logo:""}, HK="zitouna_shop_v1"; let SH=SHOP0, unS=()=>{};
+const okShop=o=>o&&typeof o.name==="string"&&o.name.trim()?{name:o.name.trim().slice(0,40),nameAr:String(o.nameAr||"").trim().slice(0,40),logo:/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(o.logo||"")?o.logo:""}:null;
+try{SH=okShop(JSON.parse(get(HK)))||SHOP0}catch(e){}
+function shop(){
+  const n=L==="ar"&&SH.nameAr||SH.name, i=n.indexOf(" "), w=document.createElement("i"), b=$("sname"); w.textContent=i<0?n:n.slice(0,i);
+  b.replaceChildren(w,i<0?"":n.slice(i)); $("slogo").hidden=!SH.logo; if(SH.logo)$("slogo").src=SH.logo; document.title=n;
+}
+function user(u){
+  unS(); unS=u?F.onSnapshot(F.doc(db,"settings","shop"),d=>{const o=d.exists()&&okShop(d.data().list); if(o){SH=o;put(HK,JSON.stringify(o));shop()}},()=>{}):()=>{};
+  unU();unU=()=>{};stop();me=null;
+  if(!u){if(C.live){C=SAMPLE;calc();loadV();$("msg").value="";draft();lang(L)} if(!inDemo)gate(gs==="up"?"up":"in");return}
+  inDemo=false; mail=u.email||""; if(gs!=="up")gate("load");
+  unU=F.onSnapshot(F.doc(db,"members",u.uid),d=>{
+    if(!d.exists()){if(d.metadata.fromCache||busy)return;stop();me=null;return gate("who")}
+    const was=me&&me.cid; me=d.data();
+    if(!me.cid){stop();return gate("pend")}
+    if(was!==me.cid||!un.length)live(me.cid);
+  },e=>{gate("in");say(why(e))});
+}
+let inDemo=false;
+function demo(){inDemo=true;C=SAMPLE;calc();loadV();$("gate").hidden=true;$("nav").hidden=false;$("demo").hidden=false;lang(L);view("card")}
+$("quit").onclick=()=>{inDemo=false;gate("in")};
+async function out(){try{if(au)await F.signOut(au)}catch(e){}}
+$("out").onclick=out;
+// Everything of the accepted customer. The screens appear once the account itself has arrived
+function live(cid){
+  stop();
+  const N={live:true,no:cid,name:me.name,limit:0,owe:0,pts:0,gifts:[],used:[],ops:[],offers:[],msgs:[[],[]]}; let ready=false;
+  const show=()=>{
+    if(!ready)return; C=N; calc(); loadV();
+    keepSheet=!$("sheet").hidden&&(shown==null||shown<V.length)&&shown!==null; lang(L); keepSheet=false;
+    if(!$("gate").hidden){$("gate").hidden=true;$("nav").hidden=false;$("demo").hidden=true;view("card");if(free()>=NEED&&get(PK)!=="1")confetti();put(PK,+(free()>=NEED))}
+  };
+  const no=e=>{if(String(e.code)==="permission-denied"&&!ready)gate("pend")}, on=(q,f,x)=>un.push(F.onSnapshot(q,f,x||(()=>{})));
+  on(F.doc(db,"customers",cid),d=>{
+    if(!d.exists()){if(!ready)gate("pend");return}
+    const v=d.data(); N.name=v.name||me.name; N.limit=+v.limit||0; N.owe=+v.balance||0; N.pts=Math.floor((+v.ptsM||0)/1000);
+    N.gifts=(v.gifts||[]).filter(g=>g&&!g.used&&/^98\d+$/.test(g.code)).map(g=>({c:g.code,a:g.amt/1000,until:g.until||""})); ready=true; show();
+  },no);
+  on(F.query(F.collection(db,"customers",cid,"ops"),F.orderBy("at","desc"),F.limit(60)),s=>{N.ops=s.docs.map(d=>d.data()); N.used=N.ops.filter(o=>!o.void).flatMap(o=>o.vc||[]); show()});
+  on(F.doc(db,"settings","offers"),d=>{N.offers=d.exists()&&Array.isArray(d.data().list)?d.data().list:[]; show()});
+  ["cmsgTill","cmsgMgr"].forEach((c,i)=>on(F.query(F.collection(db,c),F.where("cid","==",cid)),s=>{N.msgs[i]=s.docs.map(d=>({...d.data(),pend:d.metadata.hasPendingWrites})).sort((a,b)=>a.at-b.at); show()}));
+}
+function sendMsg(x,k){
+  F.setDoc(F.doc(F.collection(db,k?"cmsgMgr":"cmsgTill")),{cid:C.no,uid:au.currentUser.uid,name:C.name.slice(0,60),from:"c",by:"",text:x,at:Date.now(),server:F.serverTimestamp()})
+    .catch(()=>{if(!$("msg").value)$("msg").value=x;grow();alertBar(T[L].g.eSend)});
+}
+function alertBar(x){$("cnote").textContent=x;$("cnote").style.color="var(--owe)";setTimeout(()=>{$("cnote").style.color="";chat()},5000)}
+calc(); loadV();
+L=["fr","ar","en"].includes(get("zitouna_lang_v1"))?get("zitouna_lang_v1"):"fr";
+lang(L); gate("load");
+sdk().then(ok=>{if(!ok){gate("in");say(T[L].g.eNet)}});
+}
+</script>
+</body>
+</html>
