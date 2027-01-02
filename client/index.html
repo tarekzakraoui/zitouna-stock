@@ -39,7 +39,7 @@ header b{flex:1;overflow-wrap:anywhere;font-size:21px;font-weight:800;line-heigh
 header button{min-width:44px;border-radius:10px;font-size:15px}header button[aria-pressed=true]{background:#fff;color:var(--green);font-weight:700}
 .demo{background:var(--sun);color:#2b2300;font-size:14px;padding:3px 16px;text-align:center}
 </style>
-<header><img id="slogo" alt="" hidden><b id="sname"><i>Zitouna</i> Market</b><button data-l="fr">FR</button><button data-l="ar">عربي</button><button data-l="en">EN</button></header>
+<header><img id="slogo" alt="" hidden><b id="sname"><i>Zitouna</i> Market</b><button data-l="fr">FR</button><button data-l="ar">عربي</button><button data-l="en">EN</button><button data-v="chat" id="tchat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg></button><button id="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="6.6"/></svg></button></header>
 <p class="demo" id="demo"><span data-t="demo"></span> · <span class="ver"></span> <button id="quit" data-t="quit"></button></p>
 <style>
 .demo button{min-height:32px;text-decoration:underline;font-weight:700;margin-inline-start:8px}.demo[hidden],nav[hidden]{display:none!important}
@@ -91,7 +91,7 @@ header button{min-width:44px;border-radius:10px;font-size:15px}header button[ari
   </div>
   <div class="gifts" id="gifts"></div>
   <div class="pts"><div class="big"><strong id="pts"></strong><span data-t="points"></span></div><div class="bar"><i id="fill"></i></div><p id="togo"></p><button class="act" id="act"></button><div id="mine"></div>
-    <p class="soft" data-t="rule" style="margin-top:12px"></p><button class="snd" id="snd"></button></div>
+    <p class="soft" data-t="rule" style="margin-top:12px"></p></div>
 </section>
 
 <style>
@@ -115,7 +115,22 @@ h3{font-size:22px;margin:0 0 6px}
   <p class="tip" id="tip"></p>
   <div class="eco"><span aria-hidden="true">🌿</span><p><b data-t="ecoT"></b><span data-t="eco"></span></p></div>
   <h3 data-t="history"></h3><div id="ops"></div>
-  <button class="out" id="out" data-t="out"></button>
+</section>
+
+<style>
+/* Signed in: the language buttons are behind the gear. On the sign-in page they stay at the top, for people who have no account yet */
+body:has(#gate[hidden]) header [data-l],body:has(#gate:not([hidden])) :is(#gear,#tchat){display:none}
+#gear,#tchat{position:relative;display:grid;place-items:center;min-width:50px;min-height:46px}:is(#gear,#tchat) svg{width:31px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#gear[aria-pressed=true],#tchat[aria-current=page]{background:#fff;color:var(--green)}
+#tchat .nb{inset-block-start:-3px;inset-inline-start:auto;inset-inline-end:-3px;border-color:var(--green)}
+.set{margin-bottom:26px}.set h3{margin-bottom:10px}.set .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.set button{min-height:58px;width:100%;margin:0;padding:8px 14px;border:2px solid var(--line);border-radius:16px;font-size:18px;font-weight:700;text-align:center}
+.set .lg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.set #snd[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2b2300}.set #out{color:var(--owe);border-color:currentColor}
+</style>
+<section class="view pad" id="v-set" hidden>
+  <h2>⚙️ <span data-t="sets"></span></h2>
+  <div class="set"><h3 data-t="lng"></h3><div class="lg"><button data-l="fr">Français</button><button data-l="ar">عربي</button><button data-l="en">English</button></div></div>
+  <div class="set"><h3 data-t="snds"></h3><button id="snd"></button></div>
+  <div class="set" id="acct"><h3 data-t="myacc"></h3><p class="soft" id="amail" dir="ltr" style="margin-bottom:10px;text-align:start"></p><button id="out" data-t="out"></button></div>
   <p class="copyr"></p>
 </section>
 
@@ -142,7 +157,7 @@ h3{font-size:22px;margin:0 0 6px}
 </section>
 
 <style>
-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg);padding:6px 8px max(8px,env(safe-area-inset-bottom,0px))}
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--bg);padding:6px 8px max(8px,env(safe-area-inset-bottom,0px))}
 .nb{position:absolute;inset-block-start:0;inset-inline-start:calc(50% + 6px);min-width:22px;height:22px;padding:0 6px;border-radius:11px;border:2px solid var(--bg);background:#d3261b;color:#fff;font:800 13px/18px system-ui,sans-serif;text-align:center}
 #tops .nb{position:static;display:inline-block;margin-inline-start:6px;border-color:#fff}
 #newm{position:fixed;z-index:30;inset-block-start:max(10px,env(safe-area-inset-top,0px));left:10px;right:10px;max-width:480px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px;border:3px solid #142213;border-radius:16px;background:#ffd21f;color:#142213;text-align:start;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:17px;line-height:1.3}
@@ -155,7 +170,6 @@ nav button[aria-current=page]{background:var(--green);color:#fff;font-weight:700
   <button data-v="card"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v6h-6"/></svg><span data-t="card"></span></button>
   <button data-v="offers"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.01"/></svg><span data-t="offers"></span></button>
   <button data-v="account"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg><span data-t="account"></span></button>
-  <button data-v="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg><span data-t="chat"></span></button>
 </nav>
 </div>
 <div class="sheet" id="sheet" hidden><div class="tk" id="tk" role="dialog" aria-modal="true"></div></div>
@@ -180,7 +194,7 @@ const T = {
   g:{hi:"Bienvenue !",why:"Vos points, vos bons et vos offres, dans votre poche.",wait:"Un instant…",mail:"Email",pw:"Mot de passe",pw6:"Mot de passe (6 caractères au moins)",in:"Se connecter",up:"Créer mon compte",toUp:"Pas encore de compte ? En créer un",toIn:"J'ai déjà un compte",lost:"Mot de passe oublié ?",demo:"Voir un exemple",name:"Prénom et nom",tel:"Téléphone",who:"Encore une chose",ok:"Continuer",
    pend:"Merci {n} !",pendP:"La boutique va accepter votre compte. Cette page s'ouvrira toute seule : vous pouvez aussi le demander à la caisse.",ver:"Confirmez votre email : un lien a été envoyé à {e}. Regardez aussi dans les indésirables.",verOk:"J'ai confirmé mon email",notYet:"Pas encore confirmé. Touchez le lien reçu par email, puis réessayez.",typeM:"Écrivez d'abord votre email.",sent:"Si un compte existe, un lien vient d'être envoyé.",
    eNet:"Pas de connexion. Vérifiez Internet et réessayez.",eDup:"Cet email a déjà un compte. Connectez-vous.",ePw:"Mot de passe trop court : 6 caractères au moins.",eMail:"Cet email n'est pas valide.",eMany:"Trop d'essais. Attendez quelques minutes.",eIn:"Email ou mot de passe incorrect.",eShop:"La boutique n'a pas encore ouvert les inscriptions.",eSend:"Message non envoyé. Réessayez."},
-  win:"Bravo {n} !",win2:"Vous avez gagné 5 DT",again:"Rejouer la fête",snd:["🔇 Son de la fête : non","🔊 Son de la fête : oui"],demo:"Aperçu – données d'exemple",show:"Montrez ce code à la caisse",points:"points",rule:"1 dinar payé = 1 point. 100 points = 5 DT de remise.",togo:"Encore {n} points pour un bon de 5 DT",
+  win:"Bravo {n} !",win2:"Vous avez gagné 5 DT",again:"Rejouer la fête",sets:"Réglages",lng:"Langue",snds:"Sons",myacc:"Mon compte",snd:["🔇 Sons : non","🔊 Sons : oui"],demo:"Aperçu – données d'exemple",show:"Montrez ce code à la caisse",points:"points",rule:"1 dinar payé = 1 point. 100 points = 5 DT de remise.",togo:"Encore {n} points pour un bon de 5 DT",
   gift:"Un cadeau pour vous !",giftV:"Bon de {n} DT",giftP:"Merci pour votre fidélité. Ce bon ne coûte aucun point.",giftF:"Valable à partir de {n} DT d'achats",untl:"jusqu'au {d}",act:"🎁 Activer mon bon de 5 DT",vou:"Bon de 5 DT",showIt:"Montrer",from:"Valable à partir de 5 DT d'achats",ask:"Activer votre bon ?",askP:"100 points deviennent un bon de 5 DT. Utilisez-le quand vous voulez, à partir de 5 DT d'achats.",yes:"Oui, activer",no:"Pas maintenant",till:"Montrez ce code à la caisse. Il sert une seule fois.",close:"Fermer",undo:"Annuler le bon et garder mes points",resv:"100 points réservés",
   chat:"Messages",chatT:"Écrivez-nous",chatNote:"Aperçu : la boutique ne reçoit pas encore ces messages.",tops:["🛒 La caisse","👤 Le responsable"],hello:["Bonjour {n} ! Une question rapide : un produit, un prix, nos horaires ? La caisse vous répond ici.","Bonjour {n} ! Une réclamation ou une idée ? Ces messages vont directement au responsable, pas à la caisse."],ph:"Votre message…",send:"Envoyer",wait:"Gardé sur ce téléphone",
   card:"Ma carte",offers:"Offres",account:"Mon compte",youOwe:"Vous devez",limit:"Plafond de crédit",left:"Crédit disponible",history:"Historique",tip:"En payant ce montant, vous gagnez {n} points.",none:"Rien à payer",
@@ -191,7 +205,7 @@ const T = {
   g:{hi:"مرحبًا!",why:"نقاطك وقسائمك وعروضك في جيبك.",wait:"لحظة…",mail:"البريد الإلكتروني",pw:"كلمة السر",pw6:"كلمة السر (6 أحرف على الأقل)",in:"تسجيل الدخول",up:"إنشاء حسابي",toUp:"ليس لديك حساب؟ أنشئ واحدًا",toIn:"لدي حساب",lost:"نسيت كلمة السر؟",demo:"مشاهدة مثال",name:"الاسم واللقب",tel:"الهاتف",who:"شيء أخير",ok:"متابعة",
    pend:"شكرًا {n}!",pendP:"سيقبل المحل حسابك قريبًا. ستفتح هذه الصفحة وحدها، ويمكنك أيضًا أن تطلب ذلك عند الصندوق.",ver:"أكّد بريدك: أُرسل رابط إلى {e}. انظر أيضًا في الرسائل غير المرغوب فيها.",verOk:"لقد أكدت بريدي",notYet:"لم يتأكد بعد. المس الرابط في البريد ثم أعد المحاولة.",typeM:"اكتب بريدك أولاً.",sent:"إذا كان هناك حساب فقد أُرسل رابط.",
    eNet:"لا يوجد اتصال. تحقق من الإنترنت وأعد المحاولة.",eDup:"لهذا البريد حساب بالفعل. سجّل الدخول.",ePw:"كلمة السر قصيرة: 6 أحرف على الأقل.",eMail:"هذا البريد غير صالح.",eMany:"محاولات كثيرة. انتظر بضع دقائق.",eIn:"البريد أو كلمة السر غير صحيحة.",eShop:"لم يفتح المحل التسجيل بعد.",eSend:"لم تُرسل الرسالة. أعد المحاولة."},
-  win:"مبروك {n}!",win2:"لقد ربحت 5 دنانير",again:"إعادة الاحتفال",snd:["🔇 صوت الاحتفال: لا","🔊 صوت الاحتفال: نعم"],demo:"معاينة – بيانات تجريبية",show:"أظهر هذا الرمز عند الصندوق",points:"نقطة",rule:"كل دينار مدفوع = نقطة. 100 نقطة = تخفيض 5 دنانير.",togo:"بقي {n} نقطة للحصول على قسيمة 5 دنانير",
+  win:"مبروك {n}!",win2:"لقد ربحت 5 دنانير",again:"إعادة الاحتفال",sets:"الإعدادات",lng:"اللغة",snds:"الأصوات",myacc:"حسابي",snd:["🔇 الأصوات: لا","🔊 الأصوات: نعم"],demo:"معاينة – بيانات تجريبية",show:"أظهر هذا الرمز عند الصندوق",points:"نقطة",rule:"كل دينار مدفوع = نقطة. 100 نقطة = تخفيض 5 دنانير.",togo:"بقي {n} نقطة للحصول على قسيمة 5 دنانير",
   gift:"هدية لك!",giftV:"قسيمة {n} دنانير",giftP:"شكرًا على وفائك. هذه القسيمة لا تكلفك أي نقطة.",giftF:"صالحة ابتداءً من مشتريات بـ {n} دنانير",untl:"إلى غاية {d}",act:"🎁 تفعيل قسيمة 5 دنانير",vou:"قسيمة 5 دنانير",showIt:"إظهار",from:"صالحة ابتداءً من مشتريات بـ 5 دنانير",ask:"تفعيل القسيمة؟",askP:"تتحول 100 نقطة إلى قسيمة بقيمة 5 دنانير. استعملها متى شئت، ابتداءً من مشتريات بـ 5 دنانير.",yes:"نعم، تفعيل",no:"ليس الآن",till:"أظهر هذا الرمز عند الصندوق. يُستعمل مرة واحدة.",close:"إغلاق",undo:"إلغاء القسيمة والاحتفاظ بنقاطي",resv:"100 نقطة محجوزة",
   chat:"رسائل",chatT:"راسلونا",chatNote:"معاينة: لا تصل هذه الرسائل إلى المحل بعد.",tops:["🛒 الصندوق","👤 المسؤول"],hello:["مرحبًا {n}! سؤال سريع عن منتج أو سعر أو أوقات العمل؟ يجيبك الصندوق هنا.","مرحبًا {n}! شكوى أو اقتراح؟ تصل هذه الرسائل مباشرة إلى المسؤول وليس إلى الصندوق."],ph:"رسالتك…",send:"إرسال",wait:"محفوظة على هذا الهاتف",
   card:"بطاقتي",offers:"العروض",account:"حسابي",youOwe:"المبلغ المستحق عليك",limit:"سقف الدين",left:"الدين المتاح",history:"السجل",tip:"عند دفع هذا المبلغ تكسب {n} نقطة.",none:"لا شيء للدفع",
@@ -202,7 +216,7 @@ const T = {
   g:{hi:"Welcome!",why:"Your points, vouchers and offers, in your pocket.",wait:"One moment…",mail:"Email",pw:"Password",pw6:"Password (at least 6 characters)",in:"Sign in",up:"Create my account",toUp:"No account yet? Create one",toIn:"I already have an account",lost:"Forgotten your password?",demo:"See an example",name:"First and last name",tel:"Phone",who:"One more thing",ok:"Continue",
    pend:"Thank you {n}!",pendP:"The shop will accept your account. This page opens by itself, or you can ask at the till.",ver:"Confirm your email: a link was sent to {e}. Check your junk folder too.",verOk:"I've confirmed my email",notYet:"Not confirmed yet. Tap the link in the email, then try again.",typeM:"Type your email first.",sent:"If there is an account, a link is on its way.",
    eNet:"No connection. Check the internet and try again.",eDup:"This email already has an account. Sign in.",ePw:"Password too short: at least 6 characters.",eMail:"This email isn't valid.",eMany:"Too many tries. Wait a few minutes.",eIn:"Wrong email or password.",eShop:"The shop hasn't opened sign-up yet.",eSend:"Message not sent. Try again."},
-  win:"Well done {n}!",win2:"You've won 5 DT",again:"Play the party again",snd:["🔇 Party sound: off","🔊 Party sound: on"],demo:"Preview – sample data",show:"Show this code at the till",points:"points",rule:"1 dinar paid = 1 point. 100 points = 5 DT off.",togo:"{n} more points for a 5 DT voucher",
+  win:"Well done {n}!",win2:"You've won 5 DT",again:"Play the party again",sets:"Settings",lng:"Language",snds:"Sounds",myacc:"My account",snd:["🔇 Sounds: off","🔊 Sounds: on"],demo:"Preview – sample data",show:"Show this code at the till",points:"points",rule:"1 dinar paid = 1 point. 100 points = 5 DT off.",togo:"{n} more points for a 5 DT voucher",
   gift:"A gift for you!",giftV:"{n} DT voucher",giftP:"Thank you for your loyalty. This voucher costs you no points.",giftF:"Valid from {n} DT of shopping",untl:"until {d}",act:"🎁 Activate my 5 DT voucher",vou:"5 DT voucher",showIt:"Show",from:"Valid from 5 DT of shopping",ask:"Activate your voucher?",askP:"100 points become a 5 DT voucher. Use it whenever you like, from 5 DT of shopping.",yes:"Yes, activate",no:"Not now",till:"Show this code at the till. It works once.",close:"Close",undo:"Cancel the voucher and keep my points",resv:"100 points set aside",
   chat:"Messages",chatT:"Write to us",chatNote:"Preview: the shop doesn't receive these messages yet.",tops:["🛒 The till","👤 The manager"],hello:["Hello {n}! A quick question: a product, a price, our hours? The till answers you here.","Hello {n}! A complaint or an idea? These messages go straight to the manager, not to the till."],ph:"Your message…",send:"Send",wait:"Kept on this phone",
   card:"My card",offers:"Offers",account:"My account",youOwe:"You owe",limit:"Credit limit",left:"Credit available",history:"History",tip:"Paying this earns you {n} points.",none:"Nothing to pay",
@@ -372,14 +386,14 @@ function dot(b,n){let e=b.querySelector(".nb"); if(!n){if(e)e.remove();return} i
 function unread(){
   if(C.live&&reading(to)){const l=C.msgs[to].filter(m=>m.from==="s"); put(sk(to),Math.max(seen(to),...l.map(m=>m.at)))}
   const n=[fresh(0).length,fresh(1).length];
-  dot(document.querySelector('nav [data-v=chat]'),n[0]+n[1]); document.querySelectorAll("#tops button").forEach((b,i)=>dot(b,n[i]));
+  dot($("tchat"),n[0]+n[1]); document.querySelectorAll("#tops button").forEach((b,i)=>dot(b,n[i]));
   if(!n[nmK])$("newm").hidden=true;
 }
 let nmT=0, ding=null;
 document.addEventListener("pointerup",()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ding=ding||new A();if(ding.state!=="running")ding.resume().catch(()=>{})}catch(e){}},{passive:true});
 function chime(){
-  if(navigator.vibrate)try{navigator.vibrate([80,60,80])}catch(e){}
-  if(!ding||ding.state!=="running")return;
+  if(loud&&navigator.vibrate)try{navigator.vibrate([80,60,80])}catch(e){}
+  if(!loud||!ding||ding.state!=="running")return;
   [[880,0],[1175,.16]].forEach(([hz,d])=>{const o=ding.createOscillator(),g=ding.createGain(),a=ding.currentTime+d;o.frequency.value=hz;g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.5,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+.5);o.connect(g).connect(ding.destination);o.start(a);o.stop(a+.5)});
 }
 // Called when a thread changed on the server while the app is open
@@ -411,18 +425,21 @@ function lang(l){
   $("tip").textContent=t.tip.replace("{n}",Math.floor(owe/1000)); $("tip").hidden=owe<=0;
   const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])), day=new Date().toLocaleDateString("sv-SE"), dl=x=>new Date(x+"T12:00").toLocaleDateString(LOC[l],{day:"numeric",month:"long"});
   $("offers").innerHTML=!C.live?t.o.map(o=>`<div class="offer"><b>${o[0]}</b>${o[1]}</div>`).join(""):C.offers.filter(o=>o&&o[l]&&!(o.to&&day>o.to)).map(o=>`<div class="offer"><b>${esc(o[l][0])}</b>${esc(o[l][1])}${o.from&&day<o.from?"<br>"+t.fromD.replace("{d}",dl(o.from)):""}${o.to?"<br>"+t.untl.replace("{d}",dl(o.to)):""}${o.h1||o.h2?`<br><bdi dir="ltr">${esc(o.h1||"00:00")} – ${esc(o.h2||"24:00")}</bdi>`:""}</div>`).join("")||`<p>${t.noOff}</p>`;
-  document.querySelector("[data-t=eco]").textContent=C.live?t.ecoLive:t.eco; $("smp").hidden=!!C.live; $("out").hidden=!C.live;
+  document.querySelector("[data-t=eco]").textContent=C.live?t.ecoLive:t.eco; $("smp").hidden=!!C.live; $("acct").hidden=!C.live; $("amail").textContent=C.live?mail:""; $("gear").setAttribute("aria-label",t.sets); $("tchat").setAttribute("aria-label",t.chat);
   if(C.live)$("ops").innerHTML=C.ops.map((o,i)=>{const k=o.m==="debtpay"?"pay":o.m==="credit"?"credit":"cash", p=(o.pts||0)/1000;
     return `<div class="op${o.void?" no":""}"><b>${t[k]}</b><b style="color:var(--${k==="credit"?"owe":"ok"})">${dt(o.total)}</b><small>${new Date(o.at).toLocaleString(LOC[l],{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</small><small>${p?`<bdi dir="ltr">${p>0?"+":"−"}${Math.abs(p).toLocaleString(LOC[l])}</bdi> ${t.ptsS}`:""}</small>${(o.items||[]).length?`<small class="li">${esc(o.items.slice(0,6).map(x=>(l==="ar"&&x.a||l==="en"&&x.e||x.n)+(x.w?" "+(x.q<1000?x.q+" g":x.q/1000+" kg"):x.q>1?" × "+x.q:"")).join(", "))}${o.items.length>6?"…":""}</small>`:""}${o.rc?`<button class="rc" data-r="${i}">🧾 ${t.seeR}</button>`:""}${o.void?`</div><p class="soft">${t.voided}</p>`:"</div>"}`}).join("")||`<p class="soft">${t.noOps}</p>`;
   else $("ops").innerHTML=[...C.ops].reverse().map(o=>`<div class="op"><b>${t[o.k]}</b><b style="color:var(--${o.k==="credit"?"owe":"ok"})">${dt(o.a)}</b><small>${new Date(o.d+"T12:00").toLocaleDateString(LOC[l],{day:"numeric",month:"long"})} · ${t.by} ${o.by}</small><small>${o.k==="credit"?"":"+"+(o.a/1000).toLocaleString(LOC[l])+" "+t.ptsS}</small></div>`).join("");
 }
 function view(v){
-  for(const x of ["card","offers","account","chat"]) $("v-"+x).hidden=x!==v;
-  document.querySelectorAll("nav button").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  for(const x of ["card","offers","account","chat","set"]) $("v-"+x).hidden=x!==v;
+  $("gear").setAttribute("aria-pressed",v==="set");
+  document.querySelectorAll("[data-v]").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   if(v==="chat"){if(C.live&&!fresh(to).length&&fresh(1-to).length){to=1-to;chat()}else{down();unread()}}
 }
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{put("zitouna_lang_v1",b.dataset.l);lang(b.dataset.l)});
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>view(b.dataset.v));
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
+// The gear opens the settings; pressed again, it goes back to the card
+$("gear").onclick=()=>view($("v-set").hidden?"set":"card");
 
 // ---------- Real account (Firebase) ----------
 // Signing up opens nothing by itself: the shop accepts each person in the till (Gear > App customers) and links them to their
@@ -431,7 +448,7 @@ const FB="https://www.gstatic.com/firebasejs/10.12.2/", CFG={apiKey:"AIzaSyC6s4d
 let F=null, au=null, db=null, gs="load", unU=()=>{}, un=[], me=null, busy=false, errT="", mail="", newName="", newTel="";
 const E2=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // Online, the app looks for a newer version when it opens and when the customer comes back to it, and loads it by itself
-const VER="2.7";
+const VER="2.8";
 let upAt=0;
 async function update(){
   if(!/^https?:$/.test(location.protocol)||document.visibilityState!=="visible"||Date.now()-upAt<60000)return; upAt=Date.now();
@@ -446,7 +463,7 @@ document.addEventListener("visibilitychange",update); setTimeout(update,1500); s
 const COPY={fr:"<bdi>© 2026 Tarek Zakraoui</bdi> · Tous droits réservés",ar:"<bdi>© 2026 Tarek Zakraoui</bdi> · جميع الحقوق محفوظة",en:"<bdi>© 2026 Tarek Zakraoui</bdi> · All rights reserved"};
 function gate(st){
   const t=T[L], g=$("gate"), keepV={}; g.querySelectorAll("input").forEach(i=>keepV[i.id]=i.value);
-  gs=st; g.hidden=false; $("nav").hidden=true; $("demo").hidden=true; ["card","offers","account","chat"].forEach(x=>$("v-"+x).hidden=true); shut();
+  gs=st; g.hidden=false; $("nav").hidden=true; $("demo").hidden=true; ["card","offers","account","chat","set"].forEach(x=>$("v-"+x).hidden=true); shut();
   const f=(id,lab,type,ac,x="")=>`<label for="${id}">${lab}</label><input id="${id}" type="${type}" autocomplete="${ac}" ${x} required>`, go=x=>`<p class="err" id="gerr" role="alert">${E2(errT)}</p><button class="act" type="submit" ${busy?"disabled":""}>${busy?t.g.wait:x}</button>`, tx=(a,x)=>`<button type="button" class="txt" data-g="${a}">${x}</button>`;
   g.innerHTML=st==="load"?`<h2>${t.g.hi}</h2><p>${t.g.wait}</p>`
    :st==="in"?`<h2>${t.g.hi}</h2><p>${t.g.why}</p><form>${f("gm",t.g.mail,"email","username",'dir="ltr"')}${f("gp",t.g.pw,"password","current-password",'dir="ltr"')}${go(t.g.in)}</form>${tx("up",t.g.toUp)}${tx("lost",t.g.lost)}${tx("demo",t.g.demo)}`
