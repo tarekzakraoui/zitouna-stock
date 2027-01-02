@@ -40,7 +40,7 @@ header button{min-width:44px;border-radius:10px;font-size:15px}header button[ari
 .demo{background:var(--sun);color:#2b2300;font-size:14px;padding:3px 16px;text-align:center}
 </style>
 <header><img id="slogo" alt="" hidden><b id="sname"><i>Zitouna</i> Market</b><button data-l="fr">FR</button><button data-l="ar">عربي</button><button data-l="en">EN</button></header>
-<p class="demo" id="demo"><span data-t="demo"></span> · v2.5 <button id="quit" data-t="quit"></button></p>
+<p class="demo" id="demo"><span data-t="demo"></span> · v2.6 <button id="quit" data-t="quit"></button></p>
 <style>
 .demo button{min-height:32px;text-decoration:underline;font-weight:700;margin-inline-start:8px}.demo[hidden],nav[hidden]{display:none!important}
 #gate h2{font-size:32px;font-weight:800;line-height:1.05;margin:6px 0 8px}#gate form{margin-top:14px}#gate label{display:block;font-weight:700;margin:12px 0 4px}
@@ -143,7 +143,11 @@ h3{font-size:22px;margin:0 0 6px}
 
 <style>
 nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg);padding:6px 8px max(8px,env(safe-area-inset-bottom,0px))}
-nav button{display:grid;justify-items:center;border-radius:14px;padding:6px 2px;font-size:15px;line-height:1.2;color:var(--soft)}
+.nb{position:absolute;inset-block-start:0;inset-inline-start:calc(50% + 6px);min-width:22px;height:22px;padding:0 6px;border-radius:11px;border:2px solid var(--bg);background:#d3261b;color:#fff;font:800 13px/18px system-ui,sans-serif;text-align:center}
+#tops .nb{position:static;display:inline-block;margin-inline-start:6px;border-color:#fff}
+#newm{position:fixed;z-index:30;inset-block-start:max(10px,env(safe-area-inset-top,0px));left:10px;right:10px;max-width:480px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px;border:3px solid #142213;border-radius:16px;background:#ffd21f;color:#142213;text-align:start;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:17px;line-height:1.3}
+#newm[hidden]{display:none}#newm i{font-style:normal;font-size:28px}#newm b,#newm span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#newm div{min-width:0}
+nav button{position:relative;display:grid;justify-items:center;border-radius:14px;padding:6px 2px;font-size:15px;line-height:1.2;color:var(--soft)}
 nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 nav button[aria-current=page]{background:var(--green);color:#fff;font-weight:700}
 </style>
@@ -155,6 +159,7 @@ nav button[aria-current=page]{background:var(--green);color:#fff;font-weight:700
 </nav>
 </div>
 <div class="sheet" id="sheet" hidden><div class="tk" id="tk" role="dialog" aria-modal="true"></div></div>
+<button id="newm" hidden role="status"><i>💬</i><div><b id="nmT"></b><span id="nmX" dir="auto"></span></div></button>
 <canvas id="party" hidden aria-hidden="true"></canvas>
 <script>
 {
@@ -354,8 +359,37 @@ function chat(){
   else for(const m of M)if(m.to===to)bub("me","",m.x,wh(m)+" · "+t.wait);
   $("cnote").textContent=C.live?t.chatLive:t.chatNote;
   $("tops").innerHTML=t.tops.map((x,i)=>`<button data-k="${i}" aria-pressed="${i===to}">${x}</button>`).join("");
-  $("msg").placeholder=t.ph; $("msg").setAttribute("aria-label",t.ph); down();
+  $("msg").placeholder=t.ph; $("msg").setAttribute("aria-label",t.ph); down(); unread();
 }
+// New messages from the shop: a number on Messages and on each thread, and while the app is open a banner and a sound.
+// "Seen" is kept on this phone. The first time, whatever came after the customer's own last message counts as new.
+let nmK=0;
+const sk=k=>"zitouna_seen_"+C.no+"_"+k;
+function seen(k){const v=get(sk(k)); return v!==null?+v||0:C.msgs[k].reduce((n,m)=>m.from==="c"?Math.max(n,m.at):n,0)}
+const fresh=k=>C.live?C.msgs[k].filter(m=>m.from==="s"&&m.at>seen(k)):[];
+const reading=k=>to===k&&!$("v-chat").hidden&&$("gate").hidden&&document.visibilityState==="visible";
+function dot(b,n){let e=b.querySelector(".nb"); if(!n){if(e)e.remove();return} if(!e){e=document.createElement("em");e.className="nb";e.style.fontStyle="normal";b.append(e)} e.textContent=n>9?"9+":n}
+function unread(){
+  if(C.live&&reading(to)){const l=C.msgs[to].filter(m=>m.from==="s"); put(sk(to),Math.max(seen(to),...l.map(m=>m.at)))}
+  const n=[fresh(0).length,fresh(1).length];
+  dot(document.querySelector('nav [data-v=chat]'),n[0]+n[1]); document.querySelectorAll("#tops button").forEach((b,i)=>dot(b,n[i]));
+  if(!n[nmK])$("newm").hidden=true;
+}
+let nmT=0, ding=null;
+document.addEventListener("pointerup",()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ding=ding||new A();if(ding.state!=="running")ding.resume().catch(()=>{})}catch(e){}},{passive:true});
+function chime(){
+  if(navigator.vibrate)try{navigator.vibrate([80,60,80])}catch(e){}
+  if(!ding||ding.state!=="running")return;
+  [[880,0],[1175,.16]].forEach(([hz,d])=>{const o=ding.createOscillator(),g=ding.createGain(),a=ding.currentTime+d;o.frequency.value=hz;g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.5,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+.5);o.connect(g).connect(ding.destination);o.start(a);o.stop(a+.5)});
+}
+// Called when a thread changed on the server while the app is open
+function arrived(k,m){
+  chime(); if(reading(k))return;
+  nmK=k; $("nmT").textContent=T[L].tops[k].replace(/^\S+ /,""); $("nmX").textContent=m.text; $("newm").hidden=false;
+  clearTimeout(nmT); nmT=setTimeout(()=>{$("newm").hidden=true},9000);
+}
+$("newm").onclick=()=>{$("newm").hidden=true;shut();to=nmK;view("chat");chat()};
+document.addEventListener("visibilitychange",()=>unread());
 function grow(){const m=$("msg");m.style.height="50px";m.style.height=Math.min(120,Math.max(50,m.scrollHeight+4))+"px"}
 $("tops").onclick=e=>{const b=e.target.closest("[data-k]");if(b){to=+b.dataset.k;chat()}};
 $("msg").oninput=()=>{grow();draft()};
@@ -385,7 +419,7 @@ function lang(l){
 function view(v){
   for(const x of ["card","offers","account","chat"]) $("v-"+x).hidden=x!==v;
   document.querySelectorAll("nav button").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  if(v==="chat")down();
+  if(v==="chat"){if(C.live&&!fresh(to).length&&fresh(1-to).length){to=1-to;chat()}else{down();unread()}}
 }
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{put("zitouna_lang_v1",b.dataset.l);lang(b.dataset.l)});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>view(b.dataset.v));
@@ -486,7 +520,7 @@ function live(cid){
   },no);
   on(F.query(F.collection(db,"customers",cid,"ops"),F.orderBy("at","desc"),F.limit(60)),s=>{N.ops=s.docs.map(d=>d.data()); N.used=N.ops.filter(o=>!o.void).flatMap(o=>o.vc||[]); show()});
   on(F.doc(db,"settings","offers"),d=>{N.offers=d.exists()&&Array.isArray(d.data().list)?d.data().list:[]; show()});
-  ["cmsgTill","cmsgMgr"].forEach((c,i)=>on(F.query(F.collection(db,c),F.where("cid","==",cid)),s=>{N.msgs[i]=s.docs.map(d=>({...d.data(),pend:d.metadata.hasPendingWrites})).sort((a,b)=>a.at-b.at); show()}));
+  ["cmsgTill","cmsgMgr"].forEach((c,i)=>{let first=true; on(F.query(F.collection(db,c),F.where("cid","==",cid)),s=>{const old=new Set(N.msgs[i].map(m=>m.id)); N.msgs[i]=s.docs.map(d=>({...d.data(),id:d.id,pend:d.metadata.hasPendingWrites})).sort((a,b)=>a.at-b.at); show(); const m=N.msgs[i].filter(m=>m.from==="s"&&!old.has(m.id)).pop(); if(m&&!first&&C===N&&(m.at>seen(i)||reading(i)))arrived(i,m); first=false})});
 }
 function sendMsg(x,k){
   F.setDoc(F.doc(F.collection(db,k?"cmsgMgr":"cmsgTill")),{cid:C.no,uid:au.currentUser.uid,name:C.name.slice(0,60),from:"c",by:"",text:x,at:Date.now(),server:F.serverTimestamp()})
